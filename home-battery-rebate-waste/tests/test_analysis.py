@@ -3,7 +3,7 @@
     python -m unittest discover -s tests -v
 
 The data and helper tests take a second. The full reproduction test copies the
-repository to a temporary folder, runs steps 1-6, 8 and 9 there and takes about 1 minute.
+repository to a temporary folder, runs every step in run_all.py there and takes about 1 minute.
 Set SKIP_SLOW=1 to skip it.
 """
 import os
@@ -83,6 +83,17 @@ class TestBatterySpecs(unittest.TestCase):
         self.assertLess(f.max(), 10.9)
 
 
+class TestManifest(unittest.TestCase):
+    """The checksum manifest of the regulator's original files (data/regulator_files_manifest.csv)."""
+
+    def test_manifest_is_complete(self):
+        m = pd.read_csv(ROOT / "data" / "regulator_files_manifest.csv")
+        self.assertEqual(len(m), 7)
+        self.assertTrue(m.sha256.str.fullmatch(r"[0-9a-f]{64}").all())
+        self.assertFalse(m.retrieved_on.isna().any())
+        self.assertTrue((m.byte_identical_to_copy_supplied_2026_12_27 == "yes").all())
+
+
 class TestGridFactors(unittest.TestCase):
     """Official grid factors used by step 12 (data/raw/grid_emission_factors_nga.csv)."""
 
@@ -127,7 +138,7 @@ class TestHelpers(unittest.TestCase):
 
 @unittest.skipIf(os.environ.get("SKIP_SLOW") == "1", "SKIP_SLOW=1")
 class TestReproduction(unittest.TestCase):
-    """Run steps 1-6 from a clean copy and check every manuscript number."""
+    """Run the whole analysis from a clean copy and check every manuscript number."""
 
     def test_full_pipeline_reproduces_manuscript_numbers(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -137,10 +148,14 @@ class TestReproduction(unittest.TestCase):
                                  capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stdout[-3000:] + run.stderr[-3000:])
             check = pd.read_csv(dst / "results" / "paper_numbers_check.csv")
-            self.assertEqual(len(check), 81)
+            self.assertEqual(len(check), 206)
             self.assertTrue((check.match == "yes").all(), check[check.match != "yes"].to_string())
-            for f in ("paper_fig1.png", "paper_fig2.png"):
-                self.assertTrue((dst / "figures" / f).exists())
+            for f in ("fig_1_support_per_kwh.png", "fig_2_average_size.png", "fig_3_share_by_size_band.png",
+                      "fig_4_installations_by_band.png", "fig_5_change_by_band.png", "fig_6_capacity_installed.png",
+                      "fig_7_annual_waste.png", "fig_8_retirement_timing.png"):
+                self.assertTrue((dst / "figures" / f).exists(), f)
+            for f in ("size_band_installs_monthly.csv", "size_band_response_baselines.csv", "size_band_support_vs_installs.csv", "lifetime_spread_sensitivity.csv"):
+                self.assertTrue((dst / "results" / f).exists(), f)
             for f in ("cross_check_postcode_vs_report.csv", "sensitivity_postcode_snapshot.csv", "announcement_effect.csv", "official_benchmarks.csv", "mass_sensitivity.csv", "battery_kg_per_kwh_by_brand.csv", "net_carbon_headline.csv", "net_carbon_by_state.csv", "net_carbon_sensitivity.csv"):
                 self.assertTrue((dst / "results" / f).exists(), f)
             self.assertTrue((dst / "figures" / "paper_fig3_net_carbon.png").exists())

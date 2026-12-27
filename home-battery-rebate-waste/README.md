@@ -12,12 +12,14 @@ Authors: [to be completed]. Repository URL and archive DOI: [to be added on rele
 2. Measures how concentrated Western Australian batteries are across postcodes.
 3. Estimates the change in average battery size and in the share of batteries above 28 kWh when the rebate tiers started on 1 May 2026 (interrupted time series, Newey-West standard errors, 2 lags, t distribution), plus a two-step model for January and May and a comparison of April with May.
 4. Estimates the extra capacity installed because of the earlier rules, its carbon and mass, and when it retires (Weibull cohorts, Monte Carlo).
-5. Draws Figures 1 and 2.
-6. Compares every number quoted in the manuscript (81 of them) with what the code reproduces.
+5. Counts installations by size band, tests how the timing result depends on the spread of battery lifetimes, and draws the manuscript's eight figures (steps 13 and 14).
+6. Compares every number quoted in the manuscript (206 of them, including every table) with what the code reproduces.
 7. (Optional) builds national monthly totals from the regulator's two postcode files.
 8. Cross-checks the report against those later files and tests how much the results change.
 9. Measures the announcement effect: what buyers did between the first signal (15 December 2025), the published tiers (17 February 2026) and the rule change (1 May 2026), which we treat as a consumer mindset shift caused by the regulation.
 10. Compares our numbers with 14 figures stated in official publications.
+11. Compares battery weight per kWh across brands (datasheets) and tests the mass assumption.
+12. Estimates the operational carbon of the batteries (household and system views), its payback by state and size, and its sensitivity (manuscript Table 6).
 
 ## Quick start
 
@@ -42,9 +44,10 @@ Everything runs in 20 to 30 seconds on a laptop. Python 3.13 with the versions i
 |---|---|
 | `data/raw/` | Input tables: the regulator's figures (verified against its official downloads), the national monthly totals built from its postcode files, and the German annual figures in manuscript Table 2 |
 | `data/data_sources.csv`, `data/DATA_SOURCES.md` | Links and notes for every source |
-| `src/` | Analysis steps 0 to 6, run in order by `run_all.py` |
+| `data/regulator_files_manifest.csv` | SHA-256 checksum, size, source page and use of each original file downloaded from the regulator |
+| `src/` | Analysis steps 0 to 14, run in the order `run_all.py` lists (steps 13 and 14 run before step 6) |
 | `results/` | Tables and `numbers_*.json` written by the steps |
-| `figures/` | Figures 1 and 2 and the exploratory figure |
+| `figures/` | The eight manuscript figures (`fig_1_...` to `fig_8_...`), the net-carbon figure (not in the manuscript) and the exploratory figure |
 | `exploratory/` | Western Australia against Germany per head; a further comparison that is not in the manuscript |
 | `tests/` | Data checks, helper tests and a full reproduction test |
 | `docs/OFFICIAL_MAPPING.md` | Each policy rule and data definition mapped to the official page that states it |
@@ -63,14 +66,15 @@ Everything runs in 20 to 30 seconds on a laptop. Python 3.13 with the versions i
 | 2 | `src/02_wa_postcodes.py` | `data/raw/cer_wa_postcode_battery_capacity_kWh.csv`, Figure 3.1 file | `results/wa_postcode_summary.csv` |
 | 3 | `src/03_size_step_its.py` | step 1 table, `data/raw/qcmr-q3-2026-figure-3-6.csv` | `rebate_certificates.csv`, `its_size_step.csv`, `its_two_step.csv`, `state_ratios.csv`, `paper_monthly_data.csv` |
 | 4 | `src/04_extra_capacity_and_waste.py` | step 1 table | `paper_monte_carlo_results.csv` (Table 1 and the timing results), `retirement_scenarios_fixed.csv`, `retirement_curves_12y.csv`, `waste_kt_by_year.csv` |
-| 5 | `src/05_figures.py` | the tables above | `figures/paper_fig1.png`, `figures/paper_fig2.png` |
-| 6 | `src/06_check_paper_numbers.py` | `results/numbers_*.json` | `results/paper_numbers_check.csv` |
+| 6 | `src/06_check_paper_numbers.py` | `results/numbers_*.json`, the tables from steps 12 and 13, `data/raw/grid_emission_factors_nga.csv` | `results/paper_numbers_check.csv` |
 | 7 (optional) | `src/07_derive_postcode_totals.py <folder>` | the two national postcode CSV files from the regulator | `data/raw/cer_national_monthly_from_postcode_files.csv` |
 | 8 | `src/08_cross_check_and_sensitivity.py` | step 1 table, the step 7 file | `cross_check_postcode_vs_report.csv`, `sensitivity_postcode_snapshot.csv` |
 | 9 | `src/09_announcement_effect.py` | step 1 table, the step 7 file | `announcement_effect.csv`, `numbers_09.json` |
 | 10 | `src/10_check_against_official_statements.py` | step 1 table, the step 7 file, Figure 3.6 file | `official_benchmarks.csv` |
 | 11 | `src/11_battery_specs_and_mass.py` | `data/raw/battery_product_specs.csv` (typed from datasheets), step 1 table | `battery_kg_per_kwh_by_brand.csv`, `mass_sensitivity.csv` |
 | 12 | `src/12_net_carbon_outcome.py` | step 1 table, `data/raw/grid_emission_factors_nga.csv`, Table 1 results | `net_carbon_headline.csv`, `net_carbon_by_state.csv`, `net_carbon_by_size.csv`, `net_carbon_breakeven_cycles.csv`, `net_carbon_sensitivity.csv`, `figures/paper_fig3_net_carbon.png` |
+| 13 | `src/13_size_bands_and_lifetime_spread.py` | step 1 table, `results/numbers_03.json` | `size_band_installs_monthly.csv`, `size_band_response_baselines.csv`, `size_band_support_vs_installs.csv`, `lifetime_spread_sensitivity.csv`, `numbers_13.json` (manuscript Tables 3 and 5) |
+| 14 | `src/14_paper_figures.py` | the tables from steps 1, 4 and 13 | `figures/fig_1_support_per_kwh.png` to `figures/fig_8_retirement_timing.png`, one file per manuscript figure, 3.5 inches wide |
 | exploratory | `exploratory/wa_vs_germany.py` | `exploratory/inputs_wa_vs_germany.csv` | `results/exploratory_wa_vs_germany_home_batteries.csv`, `figures/exploratory_wa_vs_germany_home_batteries.png` |
 
 Files in `results/` and `figures/` are regenerated each run and can be deleted.
@@ -84,7 +88,7 @@ Files in `results/` and `figures/` are regenerated each run and can be deleted.
 
 ## Data caveats
 
-- **Checked against the official files on 20 December 2026.** The regulator's files were downloaded from its website and compared with every file in `data/raw/` using step 0: all match, including the hand-typed size-band file. The original zip is kept outside the repository (`../official_downloads/`) because the regulator states no reuse licence.
+- **Checked against the official files on 20 December 2026.** The regulator's files were downloaded from its website and compared with every file in `data/raw/` using step 0: all match, including the hand-typed size-band file. The original zip is kept outside the repository (`../official_downloads/`) because the regulator states no reuse licence. `data/regulator_files_manifest.csv` lists the SHA-256 checksum of each original file. Copies of the same files attached to the author's chat on 27 December 2026 are byte-identical to the zip's.
 - **The September-quarter report was a snapshot that the regulator later revised.** The later postcode files (current to 31 October 2026) show August 8.6% and September 102% higher in capacity. Average size is unaffected. Fleet totals in the manuscript are about 3.5% low. Step 8 reports the effect (`results/sensitivity_postcode_snapshot.csv`); the headline extra-capacity result moves from 2.38 to 2.39 GWh.
 - **All assumptions are listed in [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md), and [`docs/OFFICIAL_MAPPING.md`](docs/OFFICIAL_MAPPING.md) maps each policy rule and data definition to the government or company page that states it.** Our totals agree with 14 figures stated in the regulator's and the department's own publications (`results/official_benchmarks.csv`).
 - The Western Australian postcode file is revised by the regulator. Our copy is current to 31 October 2026 (1,424.5 MWh over 310 postcodes). An older copy gave lower totals, so shares can move on a later download.

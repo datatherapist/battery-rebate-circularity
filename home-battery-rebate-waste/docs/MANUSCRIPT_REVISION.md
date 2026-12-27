@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript was rebuilt in standard order on 27 December 2026 and these changes are in it. Kept for the record.
+
 # Manuscript revision notes (draft of 17 December 2026 to the 20 December 2026 analysis)
 
 The manuscript is the Claude doc "Rebate design and future home battery waste". **Applied on 20 December 2026** (new title, abstract sentence, Results section and Figure 3, Methods subsection "Operational carbon", scope and revision notes, limitations, availability statements, six new sources). Not applied: widening Table 1's mass rows (a caveat and a sensitivity were added instead), and the open items listed in section 6. Below is every change the new analysis requires, with replacement text ready to paste. Every number comes from `results/` and passes `run_all.py`.

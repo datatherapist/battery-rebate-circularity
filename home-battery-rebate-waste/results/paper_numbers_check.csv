@@ -1,14 +1,39 @@
 where,statement,manuscript,reproduced,match
-"Methods, Data",program total (GWh),15.3,15.288,yes
+"Methods, Data",program total (GWh),15.29,15.2878,yes
+"Methods, Data","program total, as published (GWh)",15.3,15.288,yes
+"Methods, Data",state capacities sum to (MWh),15288.0,15287.8,yes
 "Methods, Data",implied installations Jan-Sep 2026,339320.0,339320.32,yes
 "Methods, Data",WA postcode total (MWh),1424.0,1424.49,yes
 "Methods, Data",WA state series to end of September (MWh),1323.0,1322.9,yes
 "Methods, Data",WA postcodes,310.0,310.0,yes
+"Methods, Data","size-band shares sum, lowest month (%)",99.9,99.9,yes
+"Methods, Data","size-band shares sum, highest month (%)",100.1,100.1,yes
+"Methods, Monte Carlo","draws for capacity, carbon and weight",50000.0,50000.0,yes
+"Methods, Monte Carlo",draws for retirement,10000.0,10000.0,yes
+"Methods, Monte Carlo",random seed,20261217.0,20261217.0,yes
+"Methods, retirement",midpoint of the benchmark range (kWh),23.95,23.95,yes
+"Methods, retirement",extra capacity at that midpoint (GWh),2.38,2.3809,yes
+"Methods, grid factors",Scope 2 factor NSW (kg CO2e per kWh),0.6,0.6,yes
+"Methods, grid factors",Scope 2 factor ACT (kg CO2e per kWh),0.6,0.6,yes
+"Methods, grid factors",Scope 2 factor VIC (kg CO2e per kWh),0.74,0.74,yes
+"Methods, grid factors",Scope 2 factor QLD (kg CO2e per kWh),0.65,0.65,yes
+"Methods, grid factors",Scope 2 factor SA (kg CO2e per kWh),0.21,0.21,yes
+"Methods, grid factors",Scope 2 factor WA (kg CO2e per kWh),0.45,0.45,yes
+"Methods, grid factors",Scope 2 factor TAS (kg CO2e per kWh),0.21,0.21,yes
+"Methods, grid factors",Scope 2 factor NT (kg CO2e per kWh),0.55,0.55,yes
+"Methods, grid factors",national factor fell between editions (%),5.0,4.84,yes
 "Results, rules","support change, first band (%)",19.0,19.05,yes
 "Results, rules","support change, second band (%)",51.0,51.43,yes
 "Results, rules","support change, third band (%)",88.0,87.86,yes
 "Results, rules",10 kWh battery loses (% of certificates),19.0,19.05,yes
 "Results, rules",40 kWh battery loses (% of certificates),51.0,51.02,yes
+"Results, rules","total support change, 7 kWh battery (%)",19.0,19.05,yes
+"Results, rules","total support change, 21 kWh battery (%)",30.0,29.84,yes
+"Results, rules","total support change, 39 kWh battery (%)",50.0,50.08,yes
+"Results, rules","total support change, 60 kWh battery (%)",58.0,58.39,yes
+"Results, rules",May cut in the base rate (%),19.0,19.05,yes
+"Results, rules",January flat cut (%),9.7,9.677,yes
+"Results, size",average size July 2025 (kWh),17.5,17.5,yes
 "Results, size",size trend (kWh per month),2.0,2.027,yes
 "Results, size",average size April 2026 (kWh),36.8,36.8,yes
 "Results, size",average size May 2026 (kWh),21.9,21.9,yes
@@ -24,9 +49,11 @@ where,statement,manuscript,reproduced,match
 "Results, size","size step range when months left out, most negative",-15.9,-15.877,yes
 "Methods, size","Durbin-Watson, lowest",1.6,1.6,yes
 "Methods, size","Durbin-Watson, highest",1.88,1.8831,yes
-"Results, January",installations December to January (%),-37.0,-36.88,yes
+"Methods, size","Durbin-Watson, two-step model",2.43,2.4337,yes
+"Results, January",installations December to January (%),-36.9,-36.882,yes
 "Results, January",average size December (kWh),30.4,30.4,yes
 "Results, January",average size January (kWh),29.3,29.3,yes
+"Results, January",average size fell by (kWh),1.1,1.1,yes
 "Results, January",January step (kWh),-3.4,-3.361,yes
 "Results, January","January step, lower limit",-4.4,-4.364,yes
 "Results, January","January step, upper limit",-2.4,-2.358,yes
@@ -34,48 +61,146 @@ where,statement,manuscript,reproduced,match
 "Results, January","May step, lower limit",-17.5,-17.509,yes
 "Results, January","May step, upper limit",-15.2,-15.209,yes
 "Results, January",proportional effect of May's base-rate cut (kWh),6.6,6.616,yes
-"Methods, size","Durbin-Watson, two-step model",2.43,2.4337,yes
+Table 3,"installations a month Feb-Mar, 0-14 kWh",4555.0,4555.0,yes
+Table 3,"installations a month May-Aug, 0-14 kWh",4430.0,4430.0,yes
+Table 3,"change, 0-14 kWh (%)",-2.7,-2.738,yes
+Table 3,"change across baselines, 0-14 kWh, lowest (%)",-2.7,-2.7,yes
+Table 3,"change across baselines, 0-14 kWh, highest (%)",3.1,3.1,yes
+Table 3,"installations a month Feb-Mar, 14-28 kWh",14651.0,14651.0,yes
+Table 3,"installations a month May-Aug, 14-28 kWh",16028.0,16028.0,yes
+Table 3,"change, 14-28 kWh (%)",9.4,9.403,yes
+Table 3,"change across baselines, 14-28 kWh, lowest (%)",8.0,8.0,yes
+Table 3,"change across baselines, 14-28 kWh, highest (%)",20.3,20.3,yes
+Table 3,"installations a month Feb-Mar, 28-50 kWh",26872.0,26872.0,yes
+Table 3,"installations a month May-Aug, 28-50 kWh",7531.0,7531.0,yes
+Table 3,"change, 28-50 kWh (%)",-72.0,-71.975,yes
+Table 3,"change across baselines, 28-50 kWh, lowest (%)",-74.7,-74.7,yes
+Table 3,"change across baselines, 28-50 kWh, highest (%)",-63.9,-63.9,yes
+Table 3,"installations a month Feb-Mar, 50 or more kWh",1955.0,1955.0,yes
+Table 3,"installations a month May-Aug, 50 or more kWh",187.0,187.0,yes
+Table 3,"change, 50 or more kWh (%)",-90.4,-90.445,yes
+Table 3,"change across baselines, 50 or more kWh, lowest (%)",-92.4,-92.4,yes
+Table 3,"change across baselines, 50 or more kWh, highest (%)",-88.2,-88.2,yes
+Table 3,"installations a month Feb-Mar, all",48005.0,48005.42,yes
+Table 3,"installations a month May-Aug, all",28172.0,28171.63,yes
+Table 3,"change, all (%)",-41.3,-41.316,yes
+Table 3,"change across baselines, all, lowest (%)",-45.2,-45.2,yes
+Table 3,"change across baselines, all, highest (%)",-30.9,-30.9,yes
+"Results, bands",28 kWh or more bands: installations lost a month,21100.0,21109.51,yes
+"Results, bands",bands below 28 kWh: installations gained a month,1300.0,1252.94,yes
+"Results, bands","share of installations 28 kWh or more, Feb-Mar (%)",60.1,60.05,yes
+"Results, bands","share of installations 28 kWh or more, May-Aug (%)",27.4,27.396,yes
+"Results, bands","January against December, 0-14 kWh (%)",26.9,26.916,yes
+"Results, bands","January against December, 50 kWh or more (%)",54.1,54.096,yes
+"Results, bands",January against December fell in every band (bands that fell),4.0,4.0,yes
+Figure 4,"28-50 kWh installations, April",59536.0,59536.1,yes
+Figure 4,"28-50 kWh installations, May",4611.0,4611.4,yes
 "Results, capacity",April capacity (GWh),3.21,3.2078,yes
 "Results, capacity",May capacity (GWh),0.52,0.5179,yes
-"Results, capacity",capacity fall April to May (%),84.0,83.85,yes
-"Results, capacity",installation fall April to May (%),73.0,72.87,yes
-"Results, capacity",average size fall April to May (%),40.0,40.49,yes
-"Results, capacity",share of the fall explained by size (%),28.0,28.46,yes
-"Results, capacity",calmer periods: size fall (%),16.0,15.58,yes
-"Results, capacity",calmer periods: installation fall (%),23.0,22.66,yes
+"Results, capacity",capacity fall April to May (%),83.9,83.855,yes
+"Results, capacity",installation fall April to May (%),72.9,72.87,yes
+"Results, capacity",average size fall April to May (%),40.5,40.489,yes
+"Results, capacity",share of the fall explained by size (%),28.5,28.461,yes
+"Results, capacity",calmer periods: size fall (%),15.6,15.579,yes
+"Results, capacity",calmer periods: installation fall (%),22.7,22.657,yes
 Limitations,retrofit share April (%),54.7,54.7,yes
 Limitations,retrofit share May (%),43.2,43.2,yes
-"Results, extra capacity",extra capacity (GWh),2.4,2.382,yes
-"Results, extra capacity","extra capacity, lower",1.9,1.88,yes
-"Results, extra capacity","extra capacity, upper",2.9,2.881,yes
-"Results, extra capacity",share of December-April capacity (%),28.0,27.89,yes
-"Results, extra capacity",share of program to date (%),16.0,15.58,yes
-Table 1,extra carbon (Mt CO2e),0.15,0.147,yes
-Table 1,"extra carbon, lower",0.11,0.111,yes
-Table 1,"extra carbon, upper",0.19,0.191,yes
-Table 1,extra mass (kt),29.0,29.41,yes
-Table 1,"extra mass, lower",22.0,22.0,yes
-Table 1,"extra mass, upper",38.0,37.88,yes
-Table 1,fleet carbon (Mt CO2e),0.95,0.948,yes
-Table 1,"fleet carbon, lower",0.82,0.82,yes
-Table 1,"fleet carbon, upper",1.1,1.097,yes
-Table 1,fleet mass (kt),190.0,189.64,yes
-Table 1,"fleet mass, lower",168.0,167.78,yes
-Table 1,"fleet mass, upper",211.0,211.35,yes
-Table 1,peak annual waste (kt),23.0,23.16,yes
-Table 1,"peak annual waste, lower",15.0,14.59,yes
-Table 1,"peak annual waste, upper",35.0,35.12,yes
-Table 1,peak year,2038.0,2038.0,yes
-Table 1,"peak year, lower",2036.0,2036.0,yes
-Table 1,"peak year, upper",2041.0,2041.0,yes
-"Results, timing",rush changes the peak by (%),0.2,0.2,yes
-"Results, timing","rush, lower",0.1,0.069,yes
-"Results, timing","rush, upper",0.5,0.523,yes
-"Results, timing",spreading to 2029 lowers the peak by (%),7.0,6.93,yes
-"Results, timing","spreading, smaller fall (%)",3.0,2.71,yes
-"Results, timing","spreading, larger fall (%)",15.0,14.53,yes
+"Results, extra capacity",extra capacity (GWh),2.38,2.382,yes
+"Results, extra capacity","extra capacity, lower",1.88,1.88,yes
+"Results, extra capacity","extra capacity, upper",2.88,2.881,yes
+"Results, extra capacity",share of December-April capacity (%),27.9,27.89,yes
+"Results, extra capacity",share of program to date (%),15.6,15.58,yes
+Table 4,extra carbon (Mt CO2e),0.15,0.147,yes
+Table 4,"extra carbon, lower",0.11,0.111,yes
+Table 4,"extra carbon, upper",0.19,0.191,yes
+Table 4,extra mass (thousand tonnes),29.41,29.412,yes
+Table 4,"extra mass, lower",22.0,22.004,yes
+Table 4,"extra mass, upper",37.88,37.882,yes
+Table 4,fleet carbon (Mt CO2e),0.95,0.948,yes
+Table 4,"fleet carbon, lower",0.82,0.82,yes
+Table 4,"fleet carbon, upper",1.1,1.097,yes
+Table 4,fleet mass (thousand tonnes),189.64,189.644,yes
+Table 4,"fleet mass, lower",167.78,167.777,yes
+Table 4,"fleet mass, upper",211.35,211.352,yes
+Table 4,peak annual waste (thousand tonnes),23.16,23.162,yes
+Table 4,"peak annual waste, lower",14.59,14.591,yes
+Table 4,"peak annual waste, upper",35.12,35.124,yes
+Table 4,peak year,2038.0,2038.0,yes
+Table 4,"peak year, lower",2036.0,2036.0,yes
+Table 4,"peak year, upper",2041.0,2041.0,yes
+Figure 7,highest point of the yearly median (thousand tonnes),20.5,20.4952,yes
+Figure 7,year of that highest point,2038.0,2038.0,yes
+"Results, timing",pre-deadline purchasing changes the peak by (%),0.2,0.2,yes
+"Results, timing","pre-deadline purchasing, lower",0.1,0.069,yes
+"Results, timing","pre-deadline purchasing, upper",0.5,0.523,yes
+"Results, timing",spreading to 2029 lowers the peak by (%),6.9,6.926,yes
+"Results, timing","spreading, smaller fall (%)",2.7,2.709,yes
+"Results, timing","spreading, larger fall (%)",14.5,14.532,yes
 "Results, timing",spreading delays the peak (years),2.0,2.0,yes
-"Results, timing",removing the extra capacity lowers the peak by (%),16.0,15.59,yes
+"Results, timing",removing the extra capacity lowers the peak by about (%),16.0,15.59,yes
+Table 5,shape 3: standard deviation of life (years),4.4,4.4,yes
+Table 5,shape 3: pre-deadline purchasing (%),0.1,0.1,yes
+Table 5,shape 3: same capacity over 54 months (%),-3.1,-3.1,yes
+Table 5,shape 3: extra capacity removed (%),-15.6,-15.6,yes
+Table 5,shape 4: standard deviation of life (years),3.4,3.4,yes
+Table 5,shape 4: pre-deadline purchasing (%),0.2,0.2,yes
+Table 5,shape 4: same capacity over 54 months (%),-6.8,-6.8,yes
+Table 5,shape 4: extra capacity removed (%),-15.6,-15.6,yes
+Table 5,shape 6: standard deviation of life (years),2.3,2.3,yes
+Table 5,shape 6: pre-deadline purchasing (%),0.4,0.4,yes
+Table 5,shape 6: same capacity over 54 months (%),-13.8,-13.8,yes
+Table 5,shape 6: extra capacity removed (%),-15.6,-15.6,yes
+Table 5,shape 8: standard deviation of life (years),1.8,1.8,yes
+Table 5,shape 8: pre-deadline purchasing (%),0.7,0.7,yes
+Table 5,shape 8: same capacity over 54 months (%),-22.8,-22.8,yes
+Table 5,shape 8: extra capacity removed (%),-15.7,-15.7,yes
+Table 5,shape 12: standard deviation of life (years),1.2,1.2,yes
+Table 5,shape 12: pre-deadline purchasing (%),1.7,1.7,yes
+Table 5,shape 12: same capacity over 54 months (%),-37.3,-37.3,yes
+Table 5,shape 12: extra capacity removed (%),-16.0,-16.0,yes
+Table 5,shape 20: standard deviation of life (years),0.7,0.7,yes
+Table 5,shape 20: pre-deadline purchasing (%),5.3,5.3,yes
+Table 5,shape 20: same capacity over 54 months (%),-55.0,-55.0,yes
+Table 5,shape 20: extra capacity removed (%),-16.9,-16.9,yes
+Table 5,shape 200: standard deviation of life (years),0.1,0.1,yes
+Table 5,shape 200: pre-deadline purchasing (%),13.3,13.3,yes
+Table 5,shape 200: same capacity over 54 months (%),-67.3,-67.3,yes
+Table 5,shape 200: extra capacity removed (%),-20.3,-20.3,yes
+"Results, timing","extra capacity removed, shapes 2 to 20, smallest fall (%)",15.6,15.6,yes
+"Results, timing","extra capacity removed, shapes 2 to 20, largest fall (%)",16.9,16.9,yes
+"Results, timing",pre-deadline purchasing when lives are almost identical (%),13.0,13.3,yes
+"Results, timing","mean lives 10 and 15, shapes 3 to 6: smallest change (%)",0.0,0.0,yes
+"Results, timing","mean lives 10 and 15, shapes 3 to 6: largest change (%)",0.6,0.6,yes
+Table 6,"all batteries avoided, household view (Mt CO2e)",8.8,8.769,yes
+Table 6,"all batteries avoided, household view, lower",4.8,4.839,yes
+Table 6,"all batteries avoided, household view, upper",14.7,14.695,yes
+Table 6,"all batteries avoided, system view (Mt CO2e)",2.4,2.391,yes
+Table 6,"all batteries avoided, system view, lower",-0.7,-0.689,yes
+Table 6,"all batteries avoided, system view, upper",7.4,7.353,yes
+Table 6,"all batteries: share of draws above manufacturing carbon, household (%)",100.0,100.0,yes
+Table 6,"all batteries: share of draws above manufacturing carbon, system (%)",73.0,72.98,yes
+Table 6,"all batteries: typical payback, household (years)",1.3,1.346,yes
+Table 6,"all batteries: typical payback, system (years)",4.2,4.248,yes
+Table 6,"extra capacity: return, household view (times)",3.1,3.06,yes
+Table 6,"extra capacity: return, system view (times)",0.66,0.655,yes
+Table 6,"extra capacity: share of draws with a net benefit, household (%)",88.0,88.45,yes
+Table 6,"extra capacity: share of draws with a net benefit, system (%)",37.0,37.35,yes
+"Results, carbon",manufacturing carbon of all batteries (Mt CO2e),0.95,0.948,yes
+"Results, carbon",manufacturing carbon of the extra capacity (Mt CO2e),0.15,0.147,yes
+"Results, carbon","extra capacity if cycled like the first 10 kWh, system view (times, about)",5.0,5.24,yes
+"Results, carbon","fleet return in South Australia, system view (times)",0.9,0.919,yes
+"Results, carbon","fleet return in Tasmania, system view (times)",0.9,0.921,yes
+"Results, carbon","fleet return in Victoria, system view (times)",3.2,3.157,yes
+"Results, carbon","cycles a year to repay cells, Victoria (12.5-year life)",9.0,9.08,yes
+"Results, carbon","cycles a year to repay cells, Western Australia",15.0,14.93,yes
+"Results, carbon","cycles a year to repay cells, Queensland",10.0,10.34,yes
+"Results, carbon","cycles a year to repay cells, New South Wales",11.0,11.2,yes
+"Results, carbon","cycles a year to repay cells, Northern Territory",12.0,12.22,yes
+"Results, carbon","cycles a year to repay cells, South Australia",32.0,31.99,yes
+"Results, carbon","cycles a year to repay cells, Tasmania",32.0,31.99,yes
+"Results, carbon",manufacturing carbon retiring in the peak year (Mt CO2e),0.12,0.116,yes
+"Results, carbon","manufacturing carbon retiring in the peak year, lower",0.07,0.073,yes
+"Results, carbon","manufacturing carbon retiring in the peak year, upper",0.18,0.176,yes
 "Results, Western Australia",postcodes holding 45% of capacity (top 20),45.0,44.85,yes
 "Results, Western Australia",share in postcodes 6000-6199 (%),86.0,85.87,yes
 "Results, Western Australia",share outside 6000-6199 (%),14.0,14.13,yes

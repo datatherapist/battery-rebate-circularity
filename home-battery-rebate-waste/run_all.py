@@ -1,6 +1,6 @@
 """Run the whole analysis in order.
 
-    python run_all.py                  # steps 1-6, 8-12 and the exploratory figure
+    python run_all.py                  # steps 1-4, 13, 14, 12, 6, then 8-11 and the exploratory figure
     python run_all.py --no-exploratory # without the exploratory figure
 
 Step 7 (building the postcode totals from the regulator's large downloads) is optional and run by hand.
@@ -19,13 +19,14 @@ PAPER_STEPS = [
     "src/02_wa_postcodes.py",
     "src/03_size_step_its.py",
     "src/04_extra_capacity_and_waste.py",
-    "src/05_figures.py",
+    "src/13_size_bands_and_lifetime_spread.py",      # size bands (Table 3) and lifetime spread (Table 5); before the figures
+    "src/14_paper_figures.py",                       # the eight figures
+    "src/12_net_carbon_outcome.py",                  # operational carbon (Table 6); before the number check
     "src/06_check_paper_numbers.py",
-    "src/08_cross_check_and_sensitivity.py",   # supplementary: not part of the 81-number check
+    "src/08_cross_check_and_sensitivity.py",   # supplementary (cross-checks, not manuscript numbers)
     "src/09_announcement_effect.py",           # supplementary
     "src/10_check_against_official_statements.py",   # supplementary
     "src/11_battery_specs_and_mass.py",              # supplementary: mass-per-kWh by brand, mass sensitivity
-    "src/12_net_carbon_outcome.py",                  # supplementary: net carbon result, payback, by state and size
 ]
 EXPLORATORY_STEPS = ["exploratory/wa_vs_germany.py"]
 

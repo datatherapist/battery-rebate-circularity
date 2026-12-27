@@ -67,7 +67,7 @@ table = [
     ("Peak GWh/yr", s3(pk)),
     ("Peak kt/yr", s3(pk * kg[:M])),
     ("Peak year", s3(py)),
-    ("Rush vs even 15mo peak %", s3((pk / pu - 1) * 100)),
+    ("Pre-deadline purchasing vs even 15mo peak %", s3((pk / pu - 1) * 100)),
     ("Spread to 2029 peak change %", s3((ps / pk - 1) * 100)),
     ("Spread peak delay yr", s3(ys - py)),
     ("Peak kt if extra removed", s3(pk * kg[:M] * (1 - ex[:M] / tot))),
