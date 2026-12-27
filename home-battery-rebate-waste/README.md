@@ -45,7 +45,7 @@ Everything runs in 20 to 30 seconds on a laptop. Python 3.13 with the versions i
 
 | Path | Contents |
 |---|---|
-| `data/raw/` | Input tables: the regulator's figures (verified against its official downloads), the national monthly totals built from its postcode files, and the German annual figures in manuscript Table 2 |
+| `data/raw/` | Input tables: the regulator's figures (verified against its official downloads), the national monthly totals built from its postcode files, and the German annual home-battery figures for the planned Supplementary Information comparison (no calculation in the paper uses them) |
 | `data/data_sources.csv`, `data/DATA_SOURCES.md` | Links and notes for every source |
 | `data/regulator_files_manifest.csv` | SHA-256 checksum, size, source page and use of each original file downloaded from the regulator |
 | `src/` | Analysis steps 0 to 17, run in the order `run_all.py` lists (steps 12 to 14, 16 and 17 run before steps 8 and 6) |
@@ -99,7 +99,7 @@ Files in `results/` and `figures/` are regenerated each run and can be deleted.
 - **All assumptions are listed in [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md), and [`docs/OFFICIAL_MAPPING.md`](docs/OFFICIAL_MAPPING.md) maps each policy rule and data definition to the government or company page that states it.** Our totals agree with 14 figures stated in the regulator's and the department's own publications (`results/official_benchmarks.csv`).
 - The Western Australian postcode file is revised by the regulator. Our copy is current to 31 October 2026 (1,424.5 MWh over 310 postcodes). An older copy gave lower totals, so shares can move on a later download.
 - The regulator's pages state no reuse licence. Check its Copyright notice before making `data/raw/` public.
-- The German figures in manuscript Table 2 (`data/raw/germany_home_batteries_manuscript_table2.csv`) were copied by hand from the sources listed in `data/DATA_SOURCES.md`; each was checked against its source on 17 December 2026. No script reads this file. The sources do not say whether the average capacity is usable or nominal.
+- The German annual figures (`data/raw/germany_home_batteries_annual.csv`), for the German sales comparison planned for the Supplementary Information (not in the paper's tables), were copied by hand from the sources listed in `data/DATA_SOURCES.md`; each was checked against its source on 17 December 2026. No script reads this file. The sources do not say whether the average capacity is usable or nominal.
 - Inputs for the exploratory figure are hand-entered. The 2017 to 2020 German values came from a market review that cites a market-research firm; populations and the Western Australian solar series have no recorded source, and none of them is in the manuscript (see `data/DATA_SOURCES.md`). The 65,733 Western Australian program installations (22,793 in 2025 and 42,940 in 2026) are probably derived from the regulator's installations-by-postcode file, but that was not recorded.
 - Announced changes from 1 March and 1 April 2027 (11 December 2026, subject to regulations) are not in the analysis.
 

@@ -24,7 +24,7 @@ Code locations are given as `file:step`. The numbers quoted here come from `resu
 | D5 | The 15-month series covers **every approved** battery in the program, in every state. It includes **small commercial batteries** (1.4–3.2% of installations in the months the report cites) as well as households. | Verified | 15.29 GWh against 15.3 GWh published. The program covers "households, businesses and community organisations" (DCCEEW). We therefore call them small-scale batteries, not home batteries. |
 | D6 | **Western Australia = the 310 postcodes** in the regulator's WA file. | Verified | All 310 appear in the installations file. They hold 22,793 installations in July–December 2025 and 42,940 in January–October 2026, a total of 65,733. |
 | D7 | **Metro Perth = postcodes 6000 to 6199.** | Assumed | A rough rule, not an official boundary. It drives the "86% metro" figure only. |
-| D8 | German figures (manuscript Table 2) are **new home batteries per year from industry estimates**. | Assumed | Sources change in 2023 and don't say whether size is usable or nominal. Not used in any calculation. |
+| D8 | German figures (for the Supplementary Information comparison, not a table in the paper) are **new home batteries per year from industry estimates**. | Assumed | Sources change in 2023 and don't say whether size is usable or nominal. Not used in any calculation. |
 
 ## 2. Policy rules
 

@@ -58,23 +58,23 @@ The copies under `data/raw/` were first read through a web reader on 17 December
 ## Germany and battery specification
 
 - **ESS-NEWS-2025**: [Germany's battery storage fleet surges to 19 GWh](https://www.ess-news.com/2025/01/31/germanys-battery-storage-fleet-surges-to-19-gwh/)
-  - Publisher: ESS News. Used for: German home battery additions in 2023, manuscript Table 2 (also exploratory).
-  - Local copy: `data/raw/germany_home_batteries_manuscript_table2.csv`.
+  - Publisher: ESS News. Used for: German home battery additions in 2023, the German annual sales comparison planned for the Supplementary Information, not yet prepared (also exploratory).
+  - Local copy: `data/raw/germany_home_batteries_annual.csv`.
   - Last checked: 2026-12-17. Article gives about 594,000 for 2023 and 580,000 for 2024 (preliminary), citing German Solar Association figures.
 - **BSW-2022**: [Fact sheet: solar storage (German), 2022](https://www.solarwirtschaft.de/datawall/uploads/2022/08/bsw_faktenblatt_stromspeicher.pdf)
-  - Publisher: German Solar Association (BSW-Solar). Used for: German home battery additions and average size in 2022, manuscript Table 2 (also exploratory).
-  - Local copy: `data/raw/germany_home_batteries_manuscript_table2.csv`.
+  - Publisher: German Solar Association (BSW-Solar). Used for: German home battery additions and average size in 2022, the German annual sales comparison planned for the Supplementary Information, not yet prepared (also exploratory).
+  - Local copy: `data/raw/germany_home_batteries_annual.csv`.
   - Last checked: 2026-12-17. Gives 214,000 new home storage systems and 9 kWh average capacity for 2022, rounded. The sheet does not say whether capacity is usable or nominal.
 - **BSW-2024**: [Fact sheet: solar storage and e-mobility, 2024 edition](https://www.solarwirtschaft.de/datawall/uploads/2020/08/2025_BSW_Solar_Fact_Sheet_solar_storage_and_e_mobility_25_03_03.pdf)
-  - Publisher: German Solar Association (BSW-Solar). Used for: German home battery additions and average size in 2024, manuscript Table 2 (also exploratory).
-  - Local copy: `data/raw/germany_home_batteries_manuscript_table2.csv`.
+  - Publisher: German Solar Association (BSW-Solar). Used for: German home battery additions and average size in 2024, the German annual sales comparison planned for the Supplementary Information, not yet prepared (also exploratory).
+  - Local copy: `data/raw/germany_home_batteries_annual.csv`.
   - Last checked: 2026-12-17. Gives 580,000 new home storage systems and 8.5 kWh average capacity for 2024 (BSW-Solar estimate); no figure for 2023. Usable or nominal capacity is not stated.
 - **BSW-2025**: [Fact sheet: solar storage and e-mobility, 2025 edition](https://www.solarwirtschaft.de/datawall/uploads/2025/10/BSW-Solar_Fact_Sheet_solar_storage_and_e_mobility.pdf)
-  - Publisher: German Solar Association (BSW-Solar). Used for: German home battery additions and average size in 2025, manuscript Table 2 (also exploratory).
-  - Local copy: `data/raw/germany_home_batteries_manuscript_table2.csv`.
+  - Publisher: German Solar Association (BSW-Solar). Used for: German home battery additions and average size in 2025, the German annual sales comparison planned for the Supplementary Information, not yet prepared (also exploratory).
+  - Local copy: `data/raw/germany_home_batteries_annual.csv`.
   - Last checked: 2026-12-17. Gives 560,000 new residential systems and 7.9 kWh average capacity for 2025, preliminary BSW-Solar estimates, rounded. Usable or nominal capacity is not stated.
 - **PV-MAG-2022**: [Germany introduces tax breaks for rooftop PV](https://www.pv-magazine.com/2022/09/16/germany-introduces-tax-breaks-for-rooftop-pv/)
-  - Publisher: pv magazine. Used for: Date of the German sales-tax removal on home storage, manuscript Results text and exploratory figure.
+  - Publisher: pv magazine. Used for: Date of the German sales-tax removal on home storage, the planned Supplementary Information comparison (not yet prepared; not cited in the paper's references) and the exploratory figure.
   - Last checked: earlier, not re-checked 2026-12-17.
 - **SUNGROW-SBR**: [SBR064-SBR256 battery datasheet](https://uk.sungrowpower.com/upload/file/20240827/EN_DS_SBR064_SBR096_SBR128_SBR160_SBR192_SBR224_SBR256_Datasheet.pdf)
   - Publisher: Sungrow. Used for: Battery mass per kWh range used in the Monte Carlo (paper reference Sungrow 2024).
