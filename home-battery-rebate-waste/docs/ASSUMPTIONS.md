@@ -76,15 +76,17 @@ Code locations are given as `file:step`. The numbers quoted here come from `resu
 
 ## 6. How much do the data revisions matter?
 
-Step 8 reruns the Monte Carlo with the regulator's later numbers (`results/sensitivity_postcode_snapshot.csv`). Medians:
+Steps 8 and 15 rerun the Monte Carlo with the regulator's later numbers (`results/sensitivity_postcode_snapshot.csv`; manuscript Table 8). Medians:
 
-| Version | Fleet (GWh) | Extra capacity (GWh) | Extra mass (kt) | Fleet mass (kt) | Peak waste (kt/yr) | Peak year |
+| Version | Fleet (GWh) | Extra capacity (GWh) | Extra mass (kt) | Fleet mass (kt) | Peak waste (kt/yr) | Peak year (95% range) |
 |---|---|---|---|---|---|---|
-| Manuscript (report, 15 months) | 15.29 | 2.38 | 29.4 | 189.6 | 23.2 | 2038 |
-| Later files, same 15 months | 15.83 | 2.39 | 29.6 | 196.3 | 24.0 | 2038 |
-| Later files, 16 months to October (October incomplete) | 16.24 | 2.39 | 29.6 | 201.5 | 24.6 | 2039 |
+| Report, as used in the manuscript (15 months to September 2026) | 15.29 | 2.38 | 29.4 | 189.6 | 23.16 | 2038 (2036-2041) |
+| 31 Oct 2026 postcode files: size = capacity / installations (Table 8) | 15.83 | 2.39 | 29.5 | 196.3 | 23.97 | 2038 (2036-2041) |
+| 30 Nov 2026 capacity workbook, 31 Oct installations (Table 8) | 15.96 | 2.42 | 29.9 | 198.0 | 24.18 | 2038 (2036-2041) |
+| Exploratory: files with report sizes and file installations, same 15 months | 15.83 | 2.40 | 29.6 | 196.3 | 23.97 | 2038 (2036-2041) |
+| Exploratory: files, 16 months to October (October incomplete) | 16.24 | 2.40 | 29.6 | 201.5 | 24.59 | 2039 (2036-2041) |
 
-**Reading:** the headline extra-capacity result barely moves (2.38 to 2.39 GWh). Using the same 15 months, the fleet total and the peak waste each rise by 3.5%, and the peak stays at 2038. Adding October (incomplete) raises them by about 6%, and the median peak year becomes 2039. Conclusions don't change, but the manuscript's totals should say they use the report's September snapshot, and the final version should be rerun on the latest data.
+**Reading:** against the report, the later versions raise the fleet total and the peak waste by 3.5% (31 Oct files) and 4.4% (30 Nov workbook), and the extra capacity by 0.4% and 1.6%. The peak year stays 2038. September 2026 capacity is 385 MWh in the report, 779 in the 31 Oct files and 842 in the 30 Nov workbook. The 30 Nov workbook holds capacity only, so installation counts for that version stay at the 31 Oct counts. The manuscript's totals should say they use the report's September snapshot.
 
 ## 7. What is still not checked
 
@@ -97,7 +99,7 @@ Step 8 reruns the Monte Carlo with the regulator's later numbers (`results/sensi
 
 | # | Assumption | Value | Status | Effect and note |
 |---|---|---|---|---|
-| N1 | **Grid factor by state** (Scope 2, location-based, annual average) | NSW/ACT 0.60, VIC 0.74, QLD 0.65, SA 0.21, WA SWIS 0.45, TAS 0.21, NT 0.55 kg CO2e/kWh (NGA Factors 2026) | Supported, **third-party transcription**; the DCCEEW file blocked automated reading and was not downloaded | Drives the state differences. Average, not marginal, factors. Verify against the workbook. |
+| N1 | **Grid factor by state** (Scope 2, location-based, annual average) | NSW/ACT 0.60, VIC 0.74, QLD 0.65, SA 0.21, WA SWIS 0.45, TAS 0.21, NT 0.55 kg CO2e/kWh (NGA Factors 2026) | **Verified** on 27 Dec 2026 against Table 1 of the department's NGA Factors 2026 workbook (first read from a third-party page on 20 Dec) | Drives the state differences. Average, not marginal, factors. |
 | N2 | **Grid factor falls each year** | 2–8% a year (observed national fall 0.62 to 0.59, about 5%) | Supported for the central value | No fall: returns about 35% higher. 8% fall: about 15% lower. |
 | N3 | **Cycling of usable capacity** | 0.4–0.8 full cycles a day | **Assumed.** Centred near what the Victorian C4NET smart-meter study of 4,400 homes implies (self-consumption 29% to 57%); AEMC models 1.0 | Linear effect on avoided carbon. |
 | N4 | **Saturation size** S* | Uniform 8–16 kWh | **Assumed**, no measured throughput by size found | **The biggest driver for the extra capacity.** |
@@ -108,3 +110,13 @@ Step 8 reruns the Monte Carlo with the regulator's later numbers (`results/sensi
 | N9 | **Band representative sizes** | 9, 21, 38, 62 kWh, rescaled each month so the mean equals the published average | Assumed | Only affects how saturation applies. |
 | N10 | **Manufacturing carbon** | Cells only, 62 kg CO2e/kWh as Table 1 | As W4 | Pack and enclosure at +30% or +60% lowers returns by 20–40%. |
 | N11 | **No end-of-life credit or burden** | – | Assumed | Recycling or reuse would change the net result. |
+
+## 9. Added on 27 December 2026 (second review round)
+
+| # | Assumption | Value | Status | Effect and note |
+|---|---|---|---|---|
+| F1 | **Full-system manufacturing footprint** (cells, packs, electronics, enclosure) | 210 ± 31 kg CO2e/kWh (Fett et al. 2023); scenarios 179, 241 and 105 | Assumed from one study, read as a working paper; check the published version | At 210 kg the extra capacity returns 0.90 times its manufacturing carbon (household view) and 0.19 (system view), against 3.1 and 0.66 at the 62 kg cell footprint. This reverses the carbon conclusion in most draws. |
+| F2 | **September 2026 is in the benchmark range** (average size 26.0 kWh) | Benchmark 21.9 to 26.0 kWh | Assumed | Without September (21.9 to 25.5 kWh) the extra capacity is 2.45 GWh (2.01 to 2.88). |
+| F3 | **Postcode test sample and rules** | Postcodes with at least 20 installations in every window (990), seven states, Northern Territory dropped (one qualifying postcode) | Assumed | The 20-installation rule was set before any slope was seen. The five-postcode rule for states was added after the first run. |
+| F4 | **Postcode test inference** | Stacked regression, state-by-period fixed effects, CR1 cluster errors, wild cluster bootstrap (Webb weights, null imposed, 9,999 draws) | Assumed | Only seven state clusters, so the bootstrap p (0.16) is the safer reading than the CR1 p (0.01). |
+| F5 | **Thresholds for the 2027 predictions** | P1 above 4.0, P2 below 24.8 kWh, P3 below 29.2%, P4 within 25% | Derived from the May to September 2026 series | A prediction counts as met only if the observed value lies beyond the whole range of the reference months. Written 27 December 2026; to be registered before the March 2027 data are published. |
