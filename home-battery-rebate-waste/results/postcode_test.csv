@@ -1,0 +1,25 @@
+specification,estimate,slope,se,ci_low,ci_high,p_cluster_t,p_wild_bootstrap,postcodes
+main: at least 20 installations in each window,policy,-0.0874,0.014323,-0.122448,-0.052353,0.000883,0.028403,990
+main: at least 20 installations in each window,placebo,0.037502,0.026464,-0.027251,0.102256,0.206215,0.574457,990
+main: at least 20 installations in each window,policy minus placebo,-0.124903,0.033964,-0.208009,-0.041796,0.010361,0.158616,990
+at least 10 installations,policy,-0.072267,0.008737,-0.092927,-0.051606,7.4e-05,0.019502,1273
+at least 10 installations,placebo,0.019178,0.02843,-0.048048,0.086403,0.521601,0.825183,1273
+at least 10 installations,policy minus placebo,-0.091444,0.031147,-0.165095,-0.017794,0.02184,0.286329,1273
+at least 40 installations,policy,-0.099522,0.005525,-0.113724,-0.085319,1e-05,0.0047,653
+at least 40 installations,placebo,0.068612,0.018146,0.021965,0.115259,0.012876,0.117012,653
+at least 40 installations,policy minus placebo,-0.168134,0.019809,-0.219054,-0.117214,0.000373,0.034903,653
+weighted by installations,policy,-0.100143,0.009514,-0.123423,-0.076862,4.3e-05,0.021202,990
+weighted by installations,placebo,0.069553,0.014337,0.034471,0.104634,0.002848,0.071407,990
+weighted by installations,policy minus placebo,-0.169696,0.021468,-0.222227,-0.117164,0.000217,0.036804,990
+regressor in logs,policy,-0.207002,0.032935,-0.287591,-0.126413,0.000755,0.025703,990
+regressor in logs,placebo,0.091009,0.059119,-0.053649,0.235668,0.174625,0.440444,990
+regressor in logs,policy minus placebo,-0.298011,0.077375,-0.48734,-0.108682,0.008445,0.113411,990
+no state fixed effects,policy,-0.085477,0.018957,-0.131863,-0.039091,0.004065,0.054805,990
+no state fixed effects,placebo,0.078383,0.043501,-0.02806,0.184826,0.121636,0.372137,990
+no state fixed effects,policy minus placebo,-0.16386,0.056072,-0.301062,-0.026657,0.026551,0.123812,990
+exploratory: regressor from the first window of each pair,policy,-0.129018,0.017121,-0.170912,-0.087124,0.000283,0.029703,990
+exploratory: regressor from the first window of each pair,placebo,-0.125537,0.055605,-0.261598,0.010523,0.064756,0.017002,990
+exploratory: regressor from the first window of each pair,policy minus placebo,-0.003481,0.039524,-0.100193,0.093231,0.93269,0.953395,990
+exploratory: placebo that does not overlap the regressor window,policy,-0.102818,0.011907,-0.133428,-0.072209,0.000344,0.024902,793
+exploratory: placebo that does not overlap the regressor window,placebo,0.030242,0.013496,-0.00445,0.064933,0.075135,0.182618,793
+exploratory: placebo that does not overlap the regressor window,policy minus placebo,-0.13306,0.024745,-0.196669,-0.069451,0.002997,0.040204,793

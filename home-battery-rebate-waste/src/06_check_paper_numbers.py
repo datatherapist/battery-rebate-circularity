@@ -1,11 +1,11 @@
 """Step 6. Compare every number quoted in the manuscript with what the scripts reproduce.
-  Input : results/numbers_*.json and the results tables written by steps 1-4, 12 and 13, data/raw/ for the grid factors
+  Input : results/numbers_*.json and the results tables written by steps 1-4, 8, 12, 13, 16 and 17, data/raw/ for the grid factors
   Output: results/paper_numbers_check.csv ; prints MISMATCH for any number that differs
 
 A number matches when the reproduced value, rounded to the decimals the manuscript prints, equals the printed value.
 The decimals follow the manuscript's rounding convention (Data and methods): energy, carbon and mass to two decimals,
 percentages and battery sizes to one decimal, counts to whole numbers; rule-based percentages whole; operational-carbon
-results to two significant figures. Run steps 1-4, 12 and 13 first (run_all.py does).
+results to two significant figures. Run steps 1-4, 8, 12, 13, 16 and 17 first (run_all.py does).
 """
 import sys
 from pathlib import Path
@@ -244,6 +244,127 @@ chk("Results, Western Australia", "postcodes holding 45% of capacity (top 20)", 
 chk("Results, Western Australia", "share in postcodes 6000-6199 (%)", N["share_6000_6199_pct"], 86, 0)
 chk("Results, Western Australia", "share outside 6000-6199 (%)", N["share_outside_6000_6199_pct"], 14, 0)
 chk("Results, Western Australia", "postcodes outside 6000-6199", N["n_postcodes_outside_6000_6199"], 188, 0)
+
+# ---- Data versions, benchmark range, postcode test, system-level footprint, prediction thresholds -------
+snap = pd.read_csv(RESULTS / "sensitivity_postcode_snapshot.csv").set_index("version")
+V_REP = "report as used in the manuscript (15 months to Sept 2026)"
+V_OCT = "31 Oct 2026 files only: size = capacity / installations, 15 months"
+V_NOV = "30 Nov 2026 capacity, 31 Oct installations: size = capacity / installations, 15 months"
+xc = pd.read_csv(RESULTS / "cross_check_postcode_vs_report.csv", index_col=0)
+later = pd.read_csv(RAW / "cer_national_monthly_capacity_later_version.csv", index_col="month")
+oct_ = pd.read_csv(RAW / "cer_national_monthly_from_postcode_files.csv", index_col="month")
+chk("Methods, Data", "31 October files, total for the same 15 months (MWh)", snap.loc[V_OCT, "total_GWh"] * 1000, 15827, 0)
+chk("Methods, Data", "31 October files against the report (%)", (snap.loc[V_OCT, "total_GWh"] / snap.loc[V_REP, "total_GWh"] - 1) * 100, 3.5, 1)
+chk("Methods, Data", "30 November capacity file, total for the same 15 months (MWh)", snap.loc[V_NOV, "total_GWh"] * 1000, 15963, 0)
+chk("Methods, Data", "30 November capacity file against the report (%)", (snap.loc[V_NOV, "total_GWh"] / snap.loc[V_REP, "total_GWh"] - 1) * 100, 4.4, 1)
+chk("Methods, Data", "September 2026 in the report (MWh)", xc.loc["2026-09", "report_MWh"], 385, 0)
+chk("Methods, Data", "September 2026 in the 30 November file (MWh)", later.loc["2026-09", "national_usable_MWh"], 842, 0)
+chk("Methods, Data", "Western Australian total to October, 30 November file against 31 October file (%)",
+    (later.loc[:"2026-10", "WA_usable_MWh_postcodes_in_31_Oct_file"].sum() / oct_.loc[:"2026-10", "WA_usable_MWh"].sum() - 1) * 100, 3.6, 1)
+chk("Methods, extra capacity", "average size of September 2026 in the report (kWh)", d.avg_size_kWh.loc["2026-09"], 26.0, 1)
+chk("Methods, extra capacity", "average size of September 2026 in the 31 October files (kWh)", xc.loc["2026-09", "avg_size_postcode_files_kWh"], 26.2, 1)
+bmk = pd.read_csv(RESULTS / "sensitivity_benchmark_range.csv").set_index("benchmark")
+mayaug = bmk.iloc[1]
+chk("Methods, extra capacity", "upper end of the benchmark without September (kWh)", d.avg_size_kWh.loc["2026-05":"2026-08"].max(), 25.5, 1)
+chk("Methods, extra capacity", "extra capacity with the May-August benchmark (GWh)", mayaug.extra_capacity_GWh, 2.45, 2)
+chk("Methods, extra capacity", "extra capacity with the May-August benchmark, lower (GWh)", mayaug.lo_2_5, 2.01, 2)
+chk("Methods, extra capacity", "extra capacity with the May-August benchmark, upper (GWh)", mayaug.hi_97_5, 2.88, 2)
+
+chk("Table 8", "31 October files: total (GWh)", snap.loc[V_OCT, "total_GWh"], 15.83, 2)
+chk("Table 8", "31 October files: extra capacity (GWh)", snap.loc[V_OCT, "extra_capacity_GWh"], 2.39, 2)
+chk("Table 8", "31 October files: peak annual waste (thousand tonnes)", snap.loc[V_OCT, "peak_kt_per_year"], 23.97, 2)
+chk("Table 8", "31 October files: peak year", snap.loc[V_OCT, "peak_year"], 2038, 0)
+chk("Table 8", "30 November capacity: total (GWh)", snap.loc[V_NOV, "total_GWh"], 15.96, 2)
+chk("Table 8", "30 November capacity: extra capacity (GWh)", snap.loc[V_NOV, "extra_capacity_GWh"], 2.42, 2)
+chk("Table 8", "30 November capacity: peak annual waste (thousand tonnes)", snap.loc[V_NOV, "peak_kt_per_year"], 24.18, 2)
+chk("Table 8", "30 November capacity: peak year", snap.loc[V_NOV, "peak_year"], 2038, 0)
+chk("Table 8", "30 November capacity: peak year, lower", snap.loc[V_NOV, "peak_year_2_5"], 2036, 0)
+chk("Table 8", "30 November capacity: peak year, upper", snap.loc[V_NOV, "peak_year_97_5"], 2041, 0)
+chk("Results, data versions", "extra capacity, 31 October files against the report (%)", (snap.loc[V_OCT, "extra_capacity_GWh"] / snap.loc[V_REP, "extra_capacity_GWh"] - 1) * 100, 0.4, 1)
+chk("Results, data versions", "extra capacity, 30 November file against the report (%)", (snap.loc[V_NOV, "extra_capacity_GWh"] / snap.loc[V_REP, "extra_capacity_GWh"] - 1) * 100, 1.6, 1)
+chk("Results, data versions", "peak annual waste, 31 October files against the report (%)", (snap.loc[V_OCT, "peak_kt_per_year"] / snap.loc[V_REP, "peak_kt_per_year"] - 1) * 100, 3.5, 1)
+chk("Results, data versions", "peak annual waste, 30 November file against the report (%)", (snap.loc[V_NOV, "peak_kt_per_year"] / snap.loc[V_REP, "peak_kt_per_year"] - 1) * 100, 4.4, 1)
+
+# Table 7: postcode test (shown values as printed in the manuscript)
+pt = pd.read_csv(RESULTS / "postcode_test.csv")
+TABLE7 = [
+    ("main: at least 20 installations in each window", 990, [-0.087, -0.122, -0.052, 0.038, -0.027, 0.102, -0.125, -0.208, -0.042], 0.16),
+    ("at least 10 installations", 1273, [-0.072, -0.093, -0.052, 0.019, -0.048, 0.086, -0.091, -0.165, -0.018], 0.29),
+    ("at least 40 installations", 653, [-0.100, -0.114, -0.085, 0.069, 0.022, 0.115, -0.168, -0.219, -0.117], 0.03),
+    ("weighted by installations", 990, [-0.100, -0.123, -0.077, 0.070, 0.034, 0.105, -0.170, -0.222, -0.117], 0.04),
+    ("regressor in logs", 990, [-0.207, -0.288, -0.126, 0.091, -0.054, 0.236, -0.298, -0.487, -0.109], 0.11),
+    ("no state fixed effects", 990, [-0.085, -0.132, -0.039, 0.078, -0.028, 0.185, -0.164, -0.301, -0.027], 0.12),
+    ("exploratory: regressor from the first window of each pair", 990, [-0.129, -0.171, -0.087, -0.126, -0.262, 0.011, -0.003, -0.100, 0.093], 0.95),
+    ("exploratory: placebo that does not overlap the regressor window", 793, [-0.103, -0.133, -0.072, 0.030, -0.004, 0.065, -0.133, -0.197, -0.069], 0.04),
+]
+for spec, npc, vals, pshown in TABLE7:
+    g = pt[pt.specification == spec].set_index("estimate")
+    chk("Table 7", f"{spec}: postcodes", g.loc["policy", "postcodes"], npc, 0)
+    got = [g.loc[e, c] for e in ("policy", "placebo", "policy minus placebo") for c in ("slope", "ci_low", "ci_high")]
+    for lab, v, shown in zip(("policy slope", "policy lower", "policy upper", "placebo slope", "placebo lower", "placebo upper",
+                              "difference", "difference lower", "difference upper"), got, vals):
+        chk("Table 7", f"{spec}: {lab}", v, shown, 3)
+    chk("Table 7", f"{spec}: bootstrap p, difference", g.loc["policy minus placebo", "p_wild_bootstrap"], pshown, 2)
+chk("Results, postcode test", "postcodes in the files", N["n_postcodes_total"], 2501, 0)
+chk("Results, postcode test", "postcodes in the main sample", N["n_postcodes_main"], 990, 0)
+chk("Results, postcode test", "states in the main sample", N["n_states"], 7, 0)
+chk("Results, postcode test", "bootstrap p, policy slope", N["postcode_pol_p_wild"], 0.03, 2)
+chk("Results, postcode test", "cluster-robust p, difference", N["postcode_diff_p_t"], 0.01, 2)
+
+# Table 6 extension: system-level footprint of 210 kg per kWh (Fett et al. 2023)
+fp = pd.read_csv(RESULTS / "net_carbon_system_footprint.csv")
+
+
+def FP(kg, group, view, col):
+    r_ = fp[(fp.kg_per_kWh == kg) & (fp.group == group) & (fp.view == view)].iloc[0]
+    return float(r_[col])
+
+
+XT, AL = "extra capacity", "all batteries"
+HH, SY = "household view", "system view"
+for tag, kg_, group, view, med_, lo_, hi_, share_ in (
+        ("extra, household, 210", 210.0, XT, HH, 0.90, 0.15, 2.2, 44), ("extra, system, 210", 210.0, XT, SY, 0.19, -0.078, 1.0, 3),
+        ("all, household, 210", 210.0, AL, HH, 2.7, 1.5, 4.7, 100), ("all, system, 210", 210.0, AL, SY, 0.74, -0.22, 2.3, 37)):
+    dd = 3 if lo_ == -0.078 else (2 if abs(med_) < 1 else 1)
+    chk("Table 6", f"{tag}: return", FP(kg_, group, view, "return_median"), med_, 2 if med_ < 1 else 1)
+    chk("Table 6", f"{tag}: lower", FP(kg_, group, view, "return_lo_2_5"), lo_, 3 if lo_ == -0.078 else (2 if abs(lo_) < 1 else 1))
+    chk("Table 6", f"{tag}: upper", FP(kg_, group, view, "return_hi_97_5"), hi_, 1)
+    chk("Table 6", f"{tag}: share of draws with a net benefit (%)", FP(kg_, group, view, "share_of_draws_net_benefit_pct"), share_, 0)
+chk("Results, carbon", "extra capacity, cells at 105 kg per kWh, household view (times)", FP(105.0, XT, HH, "return_median"), 1.8, 1)
+chk("Results, carbon", "extra capacity, cells at 105 kg per kWh, system view (times)", FP(105.0, XT, SY, "return_median"), 0.39, 2)
+chk("Results, carbon", "extra capacity at 179 kg per kWh, household view (times)", FP(179.0, XT, HH, "return_median"), 1.1, 1)
+chk("Results, carbon", "extra capacity at 241 kg per kWh, household view (times)", FP(241.0, XT, HH, "return_median"), 0.79, 2)
+chk("Results, carbon", "system-level footprint of 210 against 62 (times)", 210 / 62, 3.4, 1)
+chk("Methods, carbon", "cells at half of 210 (kg per kWh)", 210 / 2, 105, 0)
+chk("Limitations", "extra capacity household return with 30% added to the footprint (times)", sens.loc["pack and enclosure add 30% to manufacturing carbon", "extra_return_household"], 2.4, 1)
+chk("Limitations", "extra capacity household return with 60% added to the footprint (times)", sens.loc["pack and enclosure add 60% to manufacturing carbon", "extra_return_household"], 1.9, 1)
+chk("Results, carbon", "extra capacity at 179 kg per kWh, system view (times)", FP(179.0, XT, SY, "return_median"), 0.23, 2)
+chk("Results, carbon", "extra capacity at 241 kg per kWh, system view (times)", FP(241.0, XT, SY, "return_median"), 0.17, 2)
+chk("Methods, carbon", "full-system footprint less one standard deviation (kg per kWh)", 210 - 31, 179, 0)
+chk("Methods, carbon", "full-system footprint plus one standard deviation (kg per kWh)", 210 + 31, 241, 0)
+chk("Methods, extra capacity", "September 2026 capacity in the 31 October files (MWh)", xc.loc["2026-09", "postcode_files_MWh"], 779, 0)
+chk("Table 8", "31 October files: peak year, lower", snap.loc[V_OCT, "peak_year_2_5"], 2036, 0)
+chk("Table 8", "31 October files: peak year, upper", snap.loc[V_OCT, "peak_year_97_5"], 2041, 0)
+
+# Table 2: reference values and thresholds
+chk("Table 2", "P1 ratio of May-Aug means", N["p1_ratio_of_means"], 3.6, 1)
+chk("Table 2", "P1 lowest monthly ratio", N["p1_ratio_monthly_min"], 3.0, 1)
+chk("Table 2", "P1 highest monthly ratio (threshold)", N["p1_ratio_monthly_max"], 4.0, 1)
+chk("Table 2", "P2 lowest monthly average size Jul-Sep (kWh, threshold)", N["p2_size_min"], 24.8, 1)
+chk("Table 2", "P2 highest monthly average size Jul-Sep (kWh)", N["p2_size_max"], 26.0, 1)
+chk("Table 2", "P2 rise in average size May to September (kWh a month)", N["p2_size_slope_may_sep"], 0.95, 2)
+chk("Table 2", "P3 lowest share above 28 kWh Jul-Sep (%, threshold)", N["p3_share_min"], 29.2, 1)
+chk("Table 2", "P3 highest share above 28 kWh Jul-Sep (%)", N["p3_share_max"], 32.8, 1)
+chk("Table 2", "P4 mean monthly installations below 14 kWh", N["p4_mean_under14"], 4430, 0)
+chk("Table 2", "P4 largest monthly fall from the mean (%)", N["p4_dev_min_pct"], -15.6, 1)
+chk("Table 2", "P4 largest monthly rise above the mean (%)", N["p4_dev_max_pct"], 6.8, 1)
+chk("Table 2", "P4 band (%)", N["p4_band_pct"], 25, 0)
+
+# Conclusions and abstract: ranges across the four baselines, rounded to whole percentages
+chk("Conclusions", "28-50 kWh, smallest fall across baselines (%)", -N["band_28_50_change_max_pct"], 64, 0)
+chk("Conclusions", "28-50 kWh, largest fall across baselines (%)", -N["band_28_50_change_min_pct"], 75, 0)
+chk("Conclusions", "50 kWh or more, smallest fall across baselines (%)", -N["band_50plus_change_max_pct"], 88, 0)
+chk("Conclusions", "50 kWh or more, largest fall across baselines (%)", -N["band_50plus_change_min_pct"], 92, 0)
 
 T = pd.DataFrame(rows)
 T.to_csv(RESULTS / "paper_numbers_check.csv", index=False)

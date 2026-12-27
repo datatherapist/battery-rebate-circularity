@@ -205,3 +205,170 @@ Table 6,"extra capacity: share of draws with a net benefit, system (%)",37.0,37.
 "Results, Western Australia",share in postcodes 6000-6199 (%),86.0,85.87,yes
 "Results, Western Australia",share outside 6000-6199 (%),14.0,14.13,yes
 "Results, Western Australia",postcodes outside 6000-6199,188.0,188.0,yes
+"Methods, Data","31 October files, total for the same 15 months (MWh)",15827.0,15827.0,yes
+"Methods, Data",31 October files against the report (%),3.5,3.526,yes
+"Methods, Data","30 November capacity file, total for the same 15 months (MWh)",15963.0,15963.0,yes
+"Methods, Data",30 November capacity file against the report (%),4.4,4.415,yes
+"Methods, Data",September 2026 in the report (MWh),385.0,385.4,yes
+"Methods, Data",September 2026 in the 30 November file (MWh),842.0,841.92,yes
+"Methods, Data","Western Australian total to October, 30 November file against 31 October file (%)",3.6,3.634,yes
+"Methods, extra capacity",average size of September 2026 in the report (kWh),26.0,26.0,yes
+"Methods, extra capacity",average size of September 2026 in the 31 October files (kWh),26.2,26.22,yes
+"Methods, extra capacity",upper end of the benchmark without September (kWh),25.5,25.5,yes
+"Methods, extra capacity",extra capacity with the May-August benchmark (GWh),2.45,2.446,yes
+"Methods, extra capacity","extra capacity with the May-August benchmark, lower (GWh)",2.01,2.006,yes
+"Methods, extra capacity","extra capacity with the May-August benchmark, upper (GWh)",2.88,2.884,yes
+Table 8,31 October files: total (GWh),15.83,15.827,yes
+Table 8,31 October files: extra capacity (GWh),2.39,2.391,yes
+Table 8,31 October files: peak annual waste (thousand tonnes),23.97,23.972,yes
+Table 8,31 October files: peak year,2038.0,2038.0,yes
+Table 8,30 November capacity: total (GWh),15.96,15.963,yes
+Table 8,30 November capacity: extra capacity (GWh),2.42,2.419,yes
+Table 8,30 November capacity: peak annual waste (thousand tonnes),24.18,24.176,yes
+Table 8,30 November capacity: peak year,2038.0,2038.0,yes
+Table 8,"30 November capacity: peak year, lower",2036.0,2036.0,yes
+Table 8,"30 November capacity: peak year, upper",2041.0,2041.0,yes
+"Results, data versions","extra capacity, 31 October files against the report (%)",0.4,0.378,yes
+"Results, data versions","extra capacity, 30 November file against the report (%)",1.6,1.553,yes
+"Results, data versions","peak annual waste, 31 October files against the report (%)",3.5,3.497,yes
+"Results, data versions","peak annual waste, 30 November file against the report (%)",4.4,4.378,yes
+Table 7,main: at least 20 installations in each window: postcodes,990.0,990.0,yes
+Table 7,main: at least 20 installations in each window: policy slope,-0.087,-0.0874,yes
+Table 7,main: at least 20 installations in each window: policy lower,-0.122,-0.12245,yes
+Table 7,main: at least 20 installations in each window: policy upper,-0.052,-0.05235,yes
+Table 7,main: at least 20 installations in each window: placebo slope,0.038,0.0375,yes
+Table 7,main: at least 20 installations in each window: placebo lower,-0.027,-0.02725,yes
+Table 7,main: at least 20 installations in each window: placebo upper,0.102,0.10226,yes
+Table 7,main: at least 20 installations in each window: difference,-0.125,-0.1249,yes
+Table 7,main: at least 20 installations in each window: difference lower,-0.208,-0.20801,yes
+Table 7,main: at least 20 installations in each window: difference upper,-0.042,-0.0418,yes
+Table 7,"main: at least 20 installations in each window: bootstrap p, difference",0.16,0.1586,yes
+Table 7,at least 10 installations: postcodes,1273.0,1273.0,yes
+Table 7,at least 10 installations: policy slope,-0.072,-0.07227,yes
+Table 7,at least 10 installations: policy lower,-0.093,-0.09293,yes
+Table 7,at least 10 installations: policy upper,-0.052,-0.05161,yes
+Table 7,at least 10 installations: placebo slope,0.019,0.01918,yes
+Table 7,at least 10 installations: placebo lower,-0.048,-0.04805,yes
+Table 7,at least 10 installations: placebo upper,0.086,0.0864,yes
+Table 7,at least 10 installations: difference,-0.091,-0.09144,yes
+Table 7,at least 10 installations: difference lower,-0.165,-0.1651,yes
+Table 7,at least 10 installations: difference upper,-0.018,-0.01779,yes
+Table 7,"at least 10 installations: bootstrap p, difference",0.29,0.2863,yes
+Table 7,at least 40 installations: postcodes,653.0,653.0,yes
+Table 7,at least 40 installations: policy slope,-0.1,-0.09952,yes
+Table 7,at least 40 installations: policy lower,-0.114,-0.11372,yes
+Table 7,at least 40 installations: policy upper,-0.085,-0.08532,yes
+Table 7,at least 40 installations: placebo slope,0.069,0.06861,yes
+Table 7,at least 40 installations: placebo lower,0.022,0.02196,yes
+Table 7,at least 40 installations: placebo upper,0.115,0.11526,yes
+Table 7,at least 40 installations: difference,-0.168,-0.16813,yes
+Table 7,at least 40 installations: difference lower,-0.219,-0.21905,yes
+Table 7,at least 40 installations: difference upper,-0.117,-0.11721,yes
+Table 7,"at least 40 installations: bootstrap p, difference",0.03,0.0349,yes
+Table 7,weighted by installations: postcodes,990.0,990.0,yes
+Table 7,weighted by installations: policy slope,-0.1,-0.10014,yes
+Table 7,weighted by installations: policy lower,-0.123,-0.12342,yes
+Table 7,weighted by installations: policy upper,-0.077,-0.07686,yes
+Table 7,weighted by installations: placebo slope,0.07,0.06955,yes
+Table 7,weighted by installations: placebo lower,0.034,0.03447,yes
+Table 7,weighted by installations: placebo upper,0.105,0.10463,yes
+Table 7,weighted by installations: difference,-0.17,-0.1697,yes
+Table 7,weighted by installations: difference lower,-0.222,-0.22223,yes
+Table 7,weighted by installations: difference upper,-0.117,-0.11716,yes
+Table 7,"weighted by installations: bootstrap p, difference",0.04,0.0368,yes
+Table 7,regressor in logs: postcodes,990.0,990.0,yes
+Table 7,regressor in logs: policy slope,-0.207,-0.207,yes
+Table 7,regressor in logs: policy lower,-0.288,-0.28759,yes
+Table 7,regressor in logs: policy upper,-0.126,-0.12641,yes
+Table 7,regressor in logs: placebo slope,0.091,0.09101,yes
+Table 7,regressor in logs: placebo lower,-0.054,-0.05365,yes
+Table 7,regressor in logs: placebo upper,0.236,0.23567,yes
+Table 7,regressor in logs: difference,-0.298,-0.29801,yes
+Table 7,regressor in logs: difference lower,-0.487,-0.48734,yes
+Table 7,regressor in logs: difference upper,-0.109,-0.10868,yes
+Table 7,"regressor in logs: bootstrap p, difference",0.11,0.1134,yes
+Table 7,no state fixed effects: postcodes,990.0,990.0,yes
+Table 7,no state fixed effects: policy slope,-0.085,-0.08548,yes
+Table 7,no state fixed effects: policy lower,-0.132,-0.13186,yes
+Table 7,no state fixed effects: policy upper,-0.039,-0.03909,yes
+Table 7,no state fixed effects: placebo slope,0.078,0.07838,yes
+Table 7,no state fixed effects: placebo lower,-0.028,-0.02806,yes
+Table 7,no state fixed effects: placebo upper,0.185,0.18483,yes
+Table 7,no state fixed effects: difference,-0.164,-0.16386,yes
+Table 7,no state fixed effects: difference lower,-0.301,-0.30106,yes
+Table 7,no state fixed effects: difference upper,-0.027,-0.02666,yes
+Table 7,"no state fixed effects: bootstrap p, difference",0.12,0.1238,yes
+Table 7,exploratory: regressor from the first window of each pair: postcodes,990.0,990.0,yes
+Table 7,exploratory: regressor from the first window of each pair: policy slope,-0.129,-0.12902,yes
+Table 7,exploratory: regressor from the first window of each pair: policy lower,-0.171,-0.17091,yes
+Table 7,exploratory: regressor from the first window of each pair: policy upper,-0.087,-0.08712,yes
+Table 7,exploratory: regressor from the first window of each pair: placebo slope,-0.126,-0.12554,yes
+Table 7,exploratory: regressor from the first window of each pair: placebo lower,-0.262,-0.2616,yes
+Table 7,exploratory: regressor from the first window of each pair: placebo upper,0.011,0.01052,yes
+Table 7,exploratory: regressor from the first window of each pair: difference,-0.003,-0.00348,yes
+Table 7,exploratory: regressor from the first window of each pair: difference lower,-0.1,-0.10019,yes
+Table 7,exploratory: regressor from the first window of each pair: difference upper,0.093,0.09323,yes
+Table 7,"exploratory: regressor from the first window of each pair: bootstrap p, difference",0.95,0.9534,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: postcodes,793.0,793.0,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: policy slope,-0.103,-0.10282,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: policy lower,-0.133,-0.13343,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: policy upper,-0.072,-0.07221,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: placebo slope,0.03,0.03024,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: placebo lower,-0.004,-0.00445,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: placebo upper,0.065,0.06493,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: difference,-0.133,-0.13306,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: difference lower,-0.197,-0.19667,yes
+Table 7,exploratory: placebo that does not overlap the regressor window: difference upper,-0.069,-0.06945,yes
+Table 7,"exploratory: placebo that does not overlap the regressor window: bootstrap p, difference",0.04,0.0402,yes
+"Results, postcode test",postcodes in the files,2501.0,2501.0,yes
+"Results, postcode test",postcodes in the main sample,990.0,990.0,yes
+"Results, postcode test",states in the main sample,7.0,7.0,yes
+"Results, postcode test","bootstrap p, policy slope",0.03,0.0284,yes
+"Results, postcode test","cluster-robust p, difference",0.01,0.0104,yes
+Table 6,"extra, household, 210: return",0.9,0.904,yes
+Table 6,"extra, household, 210: lower",0.15,0.151,yes
+Table 6,"extra, household, 210: upper",2.2,2.171,yes
+Table 6,"extra, household, 210: share of draws with a net benefit (%)",44.0,44.13,yes
+Table 6,"extra, system, 210: return",0.19,0.193,yes
+Table 6,"extra, system, 210: lower",-0.078,-0.078,yes
+Table 6,"extra, system, 210: upper",1.0,1.026,yes
+Table 6,"extra, system, 210: share of draws with a net benefit (%)",3.0,2.78,yes
+Table 6,"all, household, 210: return",2.7,2.728,yes
+Table 6,"all, household, 210: lower",1.5,1.482,yes
+Table 6,"all, household, 210: upper",4.7,4.673,yes
+Table 6,"all, household, 210: share of draws with a net benefit (%)",100.0,99.97,yes
+Table 6,"all, system, 210: return",0.74,0.741,yes
+Table 6,"all, system, 210: lower",-0.22,-0.215,yes
+Table 6,"all, system, 210: upper",2.3,2.325,yes
+Table 6,"all, system, 210: share of draws with a net benefit (%)",37.0,37.19,yes
+"Results, carbon","extra capacity, cells at 105 kg per kWh, household view (times)",1.8,1.807,yes
+"Results, carbon","extra capacity, cells at 105 kg per kWh, system view (times)",0.39,0.387,yes
+"Results, carbon","extra capacity at 179 kg per kWh, household view (times)",1.1,1.06,yes
+"Results, carbon","extra capacity at 241 kg per kWh, household view (times)",0.79,0.787,yes
+"Results, carbon",system-level footprint of 210 against 62 (times),3.4,3.387,yes
+"Methods, carbon",cells at half of 210 (kg per kWh),105.0,105.0,yes
+Limitations,extra capacity household return with 30% added to the footprint (times),2.4,2.354,yes
+Limitations,extra capacity household return with 60% added to the footprint (times),1.9,1.913,yes
+"Results, carbon","extra capacity at 179 kg per kWh, system view (times)",0.23,0.227,yes
+"Results, carbon","extra capacity at 241 kg per kWh, system view (times)",0.17,0.169,yes
+"Methods, carbon",full-system footprint less one standard deviation (kg per kWh),179.0,179.0,yes
+"Methods, carbon",full-system footprint plus one standard deviation (kg per kWh),241.0,241.0,yes
+"Methods, extra capacity",September 2026 capacity in the 31 October files (MWh),779.0,778.5,yes
+Table 8,"31 October files: peak year, lower",2036.0,2036.0,yes
+Table 8,"31 October files: peak year, upper",2041.0,2041.0,yes
+Table 2,P1 ratio of May-Aug means,3.6,3.618,yes
+Table 2,P1 lowest monthly ratio,3.0,3.01,yes
+Table 2,P1 highest monthly ratio (threshold),4.0,3.985,yes
+Table 2,"P2 lowest monthly average size Jul-Sep (kWh, threshold)",24.8,24.8,yes
+Table 2,P2 highest monthly average size Jul-Sep (kWh),26.0,26.0,yes
+Table 2,P2 rise in average size May to September (kWh a month),0.95,0.95,yes
+Table 2,"P3 lowest share above 28 kWh Jul-Sep (%, threshold)",29.2,29.2,yes
+Table 2,P3 highest share above 28 kWh Jul-Sep (%),32.8,32.8,yes
+Table 2,P4 mean monthly installations below 14 kWh,4430.0,4430.18,yes
+Table 2,P4 largest monthly fall from the mean (%),-15.6,-15.622,yes
+Table 2,P4 largest monthly rise above the mean (%),6.8,6.761,yes
+Table 2,P4 band (%),25.0,25.0,yes
+Conclusions,"28-50 kWh, smallest fall across baselines (%)",64.0,63.9,yes
+Conclusions,"28-50 kWh, largest fall across baselines (%)",75.0,74.7,yes
+Conclusions,"50 kWh or more, smallest fall across baselines (%)",88.0,88.2,yes
+Conclusions,"50 kWh or more, largest fall across baselines (%)",92.0,92.4,yes

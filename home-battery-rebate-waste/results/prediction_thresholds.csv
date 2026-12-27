@@ -1,0 +1,5 @@
+prediction,reference,reference_low,reference_high,reference_mean,threshold,direction
+P1,"monthly ratios of 14-28 kWh to under-14 kWh installations, May-Aug 2026",3.01,3.985,3.618,3.985,above
+P2,"monthly average size, Jul-Sep 2026 (kWh)",24.8,26.0,25.433,24.8,below
+P3,"share of installations above 28 kWh, Jul-Sep 2026 (%)",29.2,32.8,31.433,29.2,below
+P4,"monthly installations below 14 kWh, May-Aug 2026",3738.1,4729.7,4430.175,25.0,within +/- %

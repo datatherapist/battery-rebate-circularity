@@ -32,8 +32,9 @@ The copies under `data/raw/` were first read through a web reader on 17 December
   - Local copy: `data/raw/cer_wa_postcode_battery_capacity_kWh.csv`.
   - Last checked: 2026-12-20. Our local copy holds the 310 Western Australian postcodes only, total 1,424.5 MWh, and matches the official download. The national file (all 2,501 postcodes) was used in step 7. The file is revised over time, so shares can change on a later download.
 - **CER-POSTCODE-CAPACITY-XLSX**: [Same data as workbook (capacity, 2011 to present and totals)](https://cer.gov.au/document/sres-postcode-data-capacity-2011-to-present-and-totals)
-  - Publisher: Clean Energy Regulator. Used for: Alternative format of the file above.
-  - Last checked: listing seen 2026-12-17.
+  - Publisher: Clean Energy Regulator. Used for: the later version of the postcode capacity data, as at **30 November 2026** (step 15, manuscript Table 8).
+  - Local copy: `data/raw/cer_national_monthly_capacity_later_version.csv` (national and Western Australian monthly capacity, July 2025 to November 2026, built by `src/15_derive_later_postcode_capacity.py <workbook>`).
+  - Last checked: workbook supplied 2026-12-27 (sheet `SGU-Battery`, 2,512 postcodes, states "Data as at 30/11/2026"; file properties give a creation date of 2026-12-19; the download date was not recorded). Its SHA-256 checksum is in the manifest. The workbook holds capacity only, so installations for this version stay at the 31 October counts. Postcodes 0800 to 0899 lose their leading zero in the workbook; step 15 restores it. Total to September 2026: 15,963 MWh, 4.4% above the report; the 31 October files give 15,827 MWh, 3.5% above.
 - **CER-POSTCODE-INSTALLATIONS-CSV**: [SGU-Battery installations by postcode, 2011 to present and totals](https://cer.gov.au/document/sgu-battery-installations-2011-to-present-and-totals)
   - Publisher: Clean Energy Regulator. Used for: Real monthly installation counts, national and Western Australian (steps 7 to 9). Confirmed source of the 65,733 Western Australian program installations in the exploratory input file (22,793 in July to December 2025 and 42,940 in January to October 2026).
   - Last checked: 2026-12-20. Downloaded and summed.

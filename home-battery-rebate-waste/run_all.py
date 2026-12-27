@@ -1,9 +1,10 @@
 """Run the whole analysis in order.
 
-    python run_all.py                  # steps 1-4, 13, 14, 12, 6, then 8-11 and the exploratory figure
+    python run_all.py                  # steps 1-4, 13, 14, 12, 16, 17, 8, 6, then 9-11 and the exploratory figure
     python run_all.py --no-exploratory # without the exploratory figure
 
-Step 7 (building the postcode totals from the regulator's large downloads) is optional and run by hand.
+Steps 7 and 15 (building the postcode totals from the regulator's large downloads) and the folder form of step 16 are
+optional and run by hand; their small outputs are committed in data/raw.
 
 Stops at the first step that fails. Step 6 fails if any number quoted in the
 manuscript no longer matches what the code reproduces.
@@ -22,8 +23,10 @@ PAPER_STEPS = [
     "src/13_size_bands_and_lifetime_spread.py",      # size bands (Table 3) and lifetime spread (Table 5); before the figures
     "src/14_paper_figures.py",                       # the eight figures
     "src/12_net_carbon_outcome.py",                  # operational carbon (Table 6); before the number check
+    "src/16_postcode_test.py",                       # postcode test (Table 7), from the committed postcode windows
+    "src/17_prediction_thresholds.py",               # reference values and thresholds for Table 2
+    "src/08_cross_check_and_sensitivity.py",         # later data versions (Table 8), benchmark range; before the number check
     "src/06_check_paper_numbers.py",
-    "src/08_cross_check_and_sensitivity.py",   # supplementary (cross-checks, not manuscript numbers)
     "src/09_announcement_effect.py",           # supplementary
     "src/10_check_against_official_statements.py",   # supplementary
     "src/11_battery_specs_and_mass.py",              # supplementary: mass-per-kWh by brand, mass sensitivity

@@ -1,0 +1,14 @@
+{
+ "p1_ratio_of_means": 3.6180060607086624,
+ "p1_ratio_monthly_min": 3.0099794912996596,
+ "p1_ratio_monthly_max": 3.9853401460635083,
+ "p2_size_min": 24.8,
+ "p2_size_max": 26.0,
+ "p2_size_slope_may_sep": 0.9500000000000001,
+ "p3_share_min": 29.2,
+ "p3_share_max": 32.8,
+ "p4_mean_under14": 4430.175,
+ "p4_dev_min_pct": -15.62184338090482,
+ "p4_dev_max_pct": 6.761019598548579,
+ "p4_band_pct": 25.0
+}

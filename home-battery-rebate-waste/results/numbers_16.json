@@ -1,0 +1,20 @@
+{
+ "n_postcodes_total": 2501.0,
+ "n_postcodes_main": 990.0,
+ "n_states": 7.0,
+ "postcode_pol_slope": -0.08740047014046406,
+ "postcode_pol_lo": -0.12244843553925257,
+ "postcode_pol_hi": -0.05235250474167556,
+ "postcode_pol_p_t": 0.0008827560069740155,
+ "postcode_pol_p_wild": 0.028402840284028404,
+ "postcode_pla_slope": 0.03750249196877139,
+ "postcode_pla_lo": -0.027251496348080502,
+ "postcode_pla_hi": 0.10225648028562329,
+ "postcode_pla_p_t": 0.20621505763519232,
+ "postcode_pla_p_wild": 0.5744574457445745,
+ "postcode_diff_slope": -0.12490296210923205,
+ "postcode_diff_lo": -0.20800943621793283,
+ "postcode_diff_hi": -0.04179648800053126,
+ "postcode_diff_p_t": 0.010361050819009034,
+ "postcode_diff_p_wild": 0.15861586158615862
+}

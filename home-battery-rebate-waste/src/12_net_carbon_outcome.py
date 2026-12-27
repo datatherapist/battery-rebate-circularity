@@ -2,7 +2,7 @@
   Input : results/australia_home_batteries_monthly.csv (step 1), data/raw/grid_emission_factors_nga.csv,
           results/paper_monte_carlo_results.csv (to check consistency with Table 1)
   Output: results/net_carbon_headline.csv, net_carbon_by_state.csv, net_carbon_by_size.csv,
-          net_carbon_breakeven_cycles.csv, net_carbon_sensitivity.csv, numbers_12.json
+          net_carbon_breakeven_cycles.csv, net_carbon_sensitivity.csv, net_carbon_system_footprint.csv, numbers_12.json
 
 Question: does the capacity the rebate bought repay its manufacturing carbon, and does the EXTRA capacity
 bought under the old tiers (the paper's 2.4 GWh) repay it?
@@ -226,6 +226,32 @@ SE.index.name = "scenario"
 SE.to_csv(RESULTS / "net_carbon_sensitivity.csv")
 print(SE.to_string())
 
+# ---- full-system footprint -------------------------------------------------------------------------
+# Fett et al. (2023) give 210 +- 31 kg CO2e per kWh at system level for lithium iron phosphate batteries, with cells about
+# half of that. The main analysis uses the cell footprint of Peiseler et al. (2024), median 62. Each row multiplies the
+# same cell-footprint draws by footprint / 62, so the draws, the cycling and the grid factors stay as in the main analysis.
+FOOT = [("cells only, main analysis (62 kg per kWh)", 62.0),
+        ("cells at half of Fett's system figure (105 kg per kWh)", 105.0),
+        ("system level, low end of Fett's range (179 kg per kWh)", 179.0),
+        ("system level (210 kg per kWh)", 210.0),
+        ("system level, high end of Fett's range (241 kg per kWh)", 241.0)]
+fr = []
+for lab, kgk in FOOT:
+    Q = {k: v.copy() for k, v in P.items()}
+    Q["uplift"] = np.full(N, kgk / 62.0)
+    o = run(Q)
+    for tag, glab in (("fleet", "all batteries"), ("extra", "extra capacity")):
+        emb = o[f"emb_{tag}"]
+        for v, vlab in (("hh", "household view"), ("sys", "system view")):
+            ratio = o[f"{tag}_{v}"] / emb
+            fr.append(dict(footprint=lab, kg_per_kWh=kgk, group=glab, view=vlab,
+                           manufacturing_Mt_median=np.median(emb), avoided_Mt_median=np.median(o[f"{tag}_{v}"]),
+                           return_median=np.median(ratio), return_lo_2_5=np.percentile(ratio, 2.5),
+                           return_hi_97_5=np.percentile(ratio, 97.5), share_of_draws_net_benefit_pct=(ratio > 1).mean() * 100))
+FR = pd.DataFrame(fr).round(3)
+FR.to_csv(RESULTS / "net_carbon_system_footprint.csv", index=False)
+print(FR.to_string(index=False))
+
 # ---- carbon locked in the batteries that retire at the peak (circularity link) -----
 M = M_DRAWS
 t0 = 2025.5 + np.arange(15) / 12 + 1 / 24
@@ -276,4 +302,8 @@ num = {}
 for _, r_ in head.iterrows():
     key = "".join(ch if ch.isalnum() else "_" for ch in r_.quantity.lower())[:90]
     num[key + "_med"], num[key + "_lo"], num[key + "_hi"] = r_["median"], r_["low_2.5"], r_["high_97.5"]
+for _, r_ in FR.iterrows():
+    if r_.kg_per_kWh in (105.0, 210.0, 179.0, 241.0):
+        k_ = f"fp{int(r_.kg_per_kWh)}_{'fleet' if r_.group == 'all batteries' else 'extra'}_{'hh' if r_.view == 'household view' else 'sys'}"
+        num[k_ + "_med"], num[k_ + "_lo"], num[k_ + "_hi"], num[k_ + "_share"] = r_.return_median, r_.return_lo_2_5, r_.return_hi_97_5, r_.share_of_draws_net_benefit_pct
 save_numbers("12", num)

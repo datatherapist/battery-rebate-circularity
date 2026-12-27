@@ -1,0 +1,21 @@
+footprint,kg_per_kWh,group,view,manufacturing_Mt_median,avoided_Mt_median,return_median,return_lo_2_5,return_hi_97_5,share_of_draws_net_benefit_pct
+"cells only, main analysis (62 kg per kWh)",62.0,all batteries,household view,0.948,8.769,9.239,5.018,15.827,100.0
+"cells only, main analysis (62 kg per kWh)",62.0,all batteries,system view,0.948,2.391,2.51,-0.727,7.876,72.98
+"cells only, main analysis (62 kg per kWh)",62.0,extra capacity,household view,0.147,0.446,3.06,0.511,7.352,88.448
+"cells only, main analysis (62 kg per kWh)",62.0,extra capacity,system view,0.147,0.096,0.655,-0.263,3.476,37.352
+cells at half of Fett's system figure (105 kg per kWh),105.0,all batteries,household view,1.605,8.769,5.456,2.963,9.345,100.0
+cells at half of Fett's system figure (105 kg per kWh),105.0,all batteries,system view,1.605,2.391,1.482,-0.429,4.651,62.22
+cells at half of Fett's system figure (105 kg per kWh),105.0,extra capacity,household view,0.25,0.446,1.807,0.302,4.341,75.31
+cells at half of Fett's system figure (105 kg per kWh),105.0,extra capacity,system view,0.25,0.096,0.387,-0.155,2.053,19.916
+"system level, low end of Fett's range (179 kg per kWh)",179.0,all batteries,household view,2.736,8.769,3.2,1.738,5.482,100.0
+"system level, low end of Fett's range (179 kg per kWh)",179.0,all batteries,system view,2.736,2.391,0.869,-0.252,2.728,44.488
+"system level, low end of Fett's range (179 kg per kWh)",179.0,extra capacity,household view,0.426,0.446,1.06,0.177,2.546,53.194
+"system level, low end of Fett's range (179 kg per kWh)",179.0,extra capacity,system view,0.426,0.096,0.227,-0.091,1.204,5.4
+system level (210 kg per kWh),210.0,all batteries,household view,3.21,8.769,2.728,1.482,4.673,99.972
+system level (210 kg per kWh),210.0,all batteries,system view,3.21,2.391,0.741,-0.215,2.325,37.19
+system level (210 kg per kWh),210.0,extra capacity,household view,0.499,0.446,0.904,0.151,2.171,44.128
+system level (210 kg per kWh),210.0,extra capacity,system view,0.499,0.096,0.193,-0.078,1.026,2.782
+"system level, high end of Fett's range (241 kg per kWh)",241.0,all batteries,household view,3.684,8.769,2.377,1.291,4.072,99.792
+"system level, high end of Fett's range (241 kg per kWh)",241.0,all batteries,system view,3.684,2.391,0.646,-0.187,2.026,30.242
+"system level, high end of Fett's range (241 kg per kWh)",241.0,extra capacity,household view,0.573,0.446,0.787,0.132,1.891,35.106
+"system level, high end of Fett's range (241 kg per kWh)",241.0,extra capacity,system view,0.573,0.096,0.169,-0.068,0.894,1.344

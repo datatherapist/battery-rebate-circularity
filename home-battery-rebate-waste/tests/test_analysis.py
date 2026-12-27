@@ -23,6 +23,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from common import RAW, ols, prof  # noqa: E402
 
 
+CHECK_COUNT = 373  # number of manuscript values that step 6 compares (results/paper_numbers_check.csv)
+
+
 class TestRawData(unittest.TestCase):
     """Basic sanity checks on the input files in data/raw."""
 
@@ -52,6 +55,26 @@ class TestRawData(unittest.TestCase):
         self.assertEqual(int(t.WA_installations.iloc[:6].sum()), 22793)
         self.assertEqual(int(t.WA_installations.iloc[6:].sum()), 42940)
         self.assertAlmostEqual(t.WA_usable_MWh.sum(), 1424.5, delta=0.1)   # same total as the WA postcode file
+
+    def test_later_version_capacity(self):
+        """Workbook as at 30 November 2026 (step 15): 17 months, July 2025 to November 2026, and a September 2026 total above the report's."""
+        v = pd.read_csv(RAW / "cer_national_monthly_capacity_later_version.csv", index_col="month")
+        self.assertEqual(len(v), 17)
+        self.assertEqual(v.index[0], "2025-07")
+        self.assertEqual(v.index[-1], "2026-11")
+        self.assertTrue((v.national_usable_MWh > 0).all())
+        self.assertGreater(v.loc["2026-09", "national_usable_MWh"], 800)   # 842 MWh against 385 in the report
+        self.assertAlmostEqual(v.loc["2025-07":"2026-09", "national_usable_MWh"].sum(), 15963, delta=3)
+
+    def test_postcode_windows(self):
+        """Windows used by the postcode test (step 16): leading zeros kept, no duplicates, capacity and installations non-negative."""
+        w = pd.read_csv(RAW / "cer_postcode_windows.csv", dtype={"postcode": str})
+        self.assertEqual(len(w), 2501)
+        self.assertFalse(w.postcode.duplicated().any())
+        self.assertTrue((w.postcode.str.len() == 4).all())
+        self.assertTrue((w.state[w.postcode.str.startswith("08")] == "NT").all())
+        for c in w.columns[2:]:
+            self.assertTrue((w[c] >= 0).all(), c)
 
     def test_retrofit_shares_sum_to_100(self):
         r = pd.read_csv(RAW / "qcmr-q3-2026-figure-3-6.csv").set_index("Year - Month")
@@ -88,10 +111,13 @@ class TestManifest(unittest.TestCase):
 
     def test_manifest_is_complete(self):
         m = pd.read_csv(ROOT / "data" / "regulator_files_manifest.csv")
-        self.assertEqual(len(m), 7)
+        self.assertEqual(len(m), 8)
         self.assertTrue(m.sha256.str.fullmatch(r"[0-9a-f]{64}").all())
         self.assertFalse(m.retrieved_on.isna().any())
-        self.assertTrue((m.byte_identical_to_copy_supplied_2026_12_27 == "yes").all())
+        col = m.byte_identical_to_copy_supplied_2026_12_27
+        # seven files were compared byte for byte; the 30 November workbook is the only copy, so nothing to compare
+        self.assertEqual((col == "yes").sum(), 7)
+        self.assertTrue(col[col != "yes"].str.startswith("not applicable").all())
 
 
 class TestGridFactors(unittest.TestCase):
@@ -148,13 +174,15 @@ class TestReproduction(unittest.TestCase):
                                  capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stdout[-3000:] + run.stderr[-3000:])
             check = pd.read_csv(dst / "results" / "paper_numbers_check.csv")
-            self.assertEqual(len(check), 206)
+            self.assertEqual(len(check), CHECK_COUNT)
             self.assertTrue((check.match == "yes").all(), check[check.match != "yes"].to_string())
             for f in ("fig_1_support_per_kwh.png", "fig_2_average_size.png", "fig_3_share_by_size_band.png",
                       "fig_4_installations_by_band.png", "fig_5_change_by_band.png", "fig_6_capacity_installed.png",
                       "fig_7_annual_waste.png", "fig_8_retirement_timing.png"):
                 self.assertTrue((dst / "figures" / f).exists(), f)
             for f in ("size_band_installs_monthly.csv", "size_band_response_baselines.csv", "size_band_support_vs_installs.csv", "lifetime_spread_sensitivity.csv"):
+                self.assertTrue((dst / "results" / f).exists(), f)
+            for f in ("postcode_test.csv", "prediction_thresholds.csv", "net_carbon_system_footprint.csv", "sensitivity_benchmark_range.csv", "numbers_16.json", "numbers_17.json"):
                 self.assertTrue((dst / "results" / f).exists(), f)
             for f in ("cross_check_postcode_vs_report.csv", "sensitivity_postcode_snapshot.csv", "announcement_effect.csv", "official_benchmarks.csv", "mass_sensitivity.csv", "battery_kg_per_kwh_by_brand.csv", "net_carbon_headline.csv", "net_carbon_by_state.csv", "net_carbon_sensitivity.csv"):
                 self.assertTrue((dst / "results" / f).exists(), f)
