@@ -116,8 +116,14 @@ See `docs/OFFICIAL_MAPPING.md` for how each is used.
   - Last checked: 2026-12-20. Used in step 10 as an independent check on our totals.
 - **CER-SOLAR-BATTERIES**: [Solar batteries (eligibility and STC calculation)](https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme/small-scale-renewable-energy-systems/solar-batteries)
   - Publisher: Clean Energy Regulator. Used for: STC factor table (8.4 for Jan-Apr 2026, 6.8 from May 2026), tiers, 50 kWh cap, usable vs nominal capacity.
-  - Last checked: 2026-12-20. Page updated 18 Dec 2026. The table starts in 2026, so the 2025 factor of 9.3 is not confirmed.
+  - Last checked: 2026-12-20. Page updated 18 Dec 2026. The table starts in 2026, so the 2025 factor of 9.3 is not on this page; it is confirmed in the 2026 Explanatory Statement (LEG-F2026L00093-ES).
 - **CER-COPYRIGHT**: [Copyright statement](https://cer.gov.au/about-us/our-policies/copyright)
   - Publisher: Clean Energy Regulator. Used for: Reuse licence for the regulator's content.
   - Last checked: 2026-12-20. CC BY 4.0 unless marked otherwise (page updated 28 Jan 2026). Does not name data files. Attribution: 'Based on Clean Energy Regulator material licensed under a Creative Commons Attribution 4.0 licence.'
 - **SUNGROW-SBR** (updated): read on 2026-12-20; weights and usable energy confirm 10.90 to 13.91 kg per usable kWh. One brand, LFP only.
+- **LEG-F2026L00093-ES**: [Explanatory Statement, Renewable Energy Legislation Amendment (2026 Measures No. 1) Regulations 2026](https://www.legislation.gov.au/F2026L00093/asmade/2026-02-09/es/original/pdf)
+  - Publisher: Commonwealth of Australia (Federal Register of Legislation). Used for: the STC factor values 9.3 (2025), 8.4 (to 30 April 2026) and 6.8 (from 1 May 2026) (paper reference Commonwealth of Australia 2026).
+  - Last checked: 2026-12-27, read through the fetch tool's summary, not in full. Page 2 states the 2025 factor of 9.3 and the 8.4 factor before 1 May 2026; Table 1 starts at 6.8 from 1 May 2026. Check against the table in subregulation 20(7) of the Renewable Energy (Electricity) Regulations 2001 as in force.
+- **LEG-F2025L00765-ES**: [Explanatory Statement, Renewable Energy (Electricity) Amendment (Cheaper Home Batteries Program) Regulations 2025](https://www.legislation.gov.au/F2025L00765/asmade/2025-06-27/es/original/epub/OEBPS/document_1/document_1.html)
+  - Publisher: Commonwealth of Australia (Federal Register of Legislation). Used for: worked examples with 9.3 (2025) and 8.4 (2026); the 50 kWh cap (paper reference Commonwealth of Australia 2025).
+  - Last checked: 2026-12-27, read through the fetch tool's summary, not in full. The factors appear only as worked examples (10 x 9.3 = 93 certificates). The instrument is shown as no longer in force because it was folded into the principal regulations.

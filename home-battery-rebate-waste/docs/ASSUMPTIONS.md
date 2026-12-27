@@ -31,7 +31,7 @@ Code locations are given as `file:step`. The numbers quoted here come from `resu
 | # | Assumption | Status | Evidence and effect |
 |---|---|---|---|
 | P1 | The new tiers apply **from 1 May 2026**: certificate factor at 100% up to 14 kWh, 60% from 14 to 28 kWh, 15% from 28 to 50 kWh, borders inclusive. | Verified | DCCEEW and CER pages and the regulator's notice of 17 February 2026, all read on 20 December 2026. A 14 kWh battery sits in the lower band. |
-| P2 | Certificate factors per kWh: **8.4** (January–April 2026) and **6.8** (from May 2026) are **verified**. **9.3** (July–December 2025) is **not found** in any official source we could read. | Partly verified | CER solar batteries page. The 9.3 value only affects Figure 1a, the "flat January cut" (−9.7%) and the "proportional" May effect (6.6 kWh). Find it in the amending regulations before submission. |
+| P2 | Certificate factors per kWh: **8.4** (January–April 2026) and **6.8** (from May 2026) are **verified**. **9.3** (July–December 2025) is stated in the Explanatory Statement to the 2026 regulations (F2026L00093, page 2 and page 5), read on 27 Dec 2026. | Verified (secondary check pending) | CER solar batteries page for 8.4 and 6.8; the 2026 Explanatory Statement for all three. It was read through a summary, so check the table in subregulation 20(7) of the Renewable Energy (Electricity) Regulations 2001 before submission. The 9.3 value only affects Figure 1a, the "flat January cut" (−9.7%) and the "proportional" May effect (6.6 kWh). |
 | P3 | **No certificates above 50 kWh.** Batteries up to 100 kWh are eligible but only the first 50 kWh counts. | Verified | DCCEEW and CER: "STCs will only be provided for the first 50 kWh of usable capacity". About 0.4–6% of installations are in the 50–100 kWh band. |
 | P4 | There were **two announcements**: the department said on **15 December 2025** that adjustments would start on 1 May 2026, and the regulator published the tiers on **17 February 2026**. The January 2026 factor cut started on 1 January 2026. | Verified | DCCEEW news (15 Dec 2025), CER notice, and the CER report ("the January 2026 reduction in the STC factor"). Step 9 now uses both dates. |
 | P5 | The stated aims are that "the discount is encouraging households to get the **right-sized battery** for their needs" and that "the program remains sustainable", keeping the discount at **about 30%** as costs fall. | Verified | DCCEEW news (15 Dec 2025) and CER notice. A smaller average size is therefore the policy's **intended** outcome. Part of the change is also cost alignment, which we can't separate from falling prices (`docs/ISSUES.md`, B4). |
@@ -90,7 +90,7 @@ Steps 8 and 15 rerun the Monte Carlo with the regulator's later numbers (`result
 
 ## 7. What is still not checked
 
-- The 2025 certificate factor of 9.3 (P2), and the amending regulations themselves.
+- The regulation's own table of STC factors (subregulation 20(7)): the 2025 factor of 9.3 (P2) is confirmed in the 2026 Explanatory Statement, read through a summary only.
 - Battery life, the chemistry mix of the market and the carbon footprint (re-read of Peiseler 2024).
 - Whether the regulator's CC BY 4.0 licence covers its data files (probable; see `OFFICIAL_MAPPING.md`, row 27).
 - Everything in sections 4 and 5 is an assumption by design. The planned tests are in `docs/ISSUES.md`.
