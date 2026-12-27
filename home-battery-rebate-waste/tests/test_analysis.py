@@ -1,0 +1,156 @@
+"""Tests for the analysis. Run from the repository root:
+
+    python -m unittest discover -s tests -v
+
+The data and helper tests take a second. The full reproduction test copies the
+repository to a temporary folder, runs steps 1-6, 8 and 9 there and takes about 1 minute.
+Set SKIP_SLOW=1 to skip it.
+"""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from math import gamma
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from common import RAW, ols, prof  # noqa: E402
+
+
+class TestRawData(unittest.TestCase):
+    """Basic sanity checks on the input files in data/raw."""
+
+    def test_capacity_by_state_is_cumulative(self):
+        d = pd.read_csv(RAW / "qcmr-q3-2026-figure-3-1.csv").set_index("Year - Month")
+        self.assertEqual(len(d), 15)                       # July 2025 to September 2026
+        self.assertTrue((d.diff().dropna() >= 0).all().all(), "cumulative capacity should never fall")
+        self.assertAlmostEqual(d.iloc[-1].sum() / 1000, 15.3, delta=0.05)   # published 15.3 GWh
+
+    def test_size_band_shares_sum_to_100(self):
+        s = pd.read_csv(RAW / "cer_size_bands_transcribed.csv")
+        total = s[["share_0_14_kWh", "share_14_28_kWh", "share_28_50_kWh", "share_50_100_kWh"]].sum(axis=1)
+        self.assertTrue(((total - 100).abs() <= 0.2).all(), f"band shares do not sum to 100: {total.tolist()}")
+        self.assertEqual(len(s), 15)
+
+    def test_wa_postcodes(self):
+        wa = pd.read_csv(RAW / "cer_wa_postcode_battery_capacity_kWh.csv", dtype={"postcode": str})
+        self.assertEqual(len(wa), 310)
+        self.assertFalse(wa.postcode.duplicated().any())
+        self.assertTrue(wa.postcode.astype(int).between(6000, 6999).all(), "WA postcodes start with 6")
+        self.assertTrue((wa.usable_kWh >= 0).all())
+
+    def test_national_postcode_totals(self):
+        t = pd.read_csv(RAW / "cer_national_monthly_from_postcode_files.csv", index_col="month")
+        self.assertEqual(len(t), 16)                      # July 2025 to October 2026
+        self.assertEqual(int(t.WA_installations.sum()), 65733)   # matches the WA program installations quoted
+        self.assertEqual(int(t.WA_installations.iloc[:6].sum()), 22793)
+        self.assertEqual(int(t.WA_installations.iloc[6:].sum()), 42940)
+        self.assertAlmostEqual(t.WA_usable_MWh.sum(), 1424.5, delta=0.1)   # same total as the WA postcode file
+
+    def test_retrofit_shares_sum_to_100(self):
+        r = pd.read_csv(RAW / "qcmr-q3-2026-figure-3-6.csv").set_index("Year - Month")
+        self.assertTrue(((r.sum(axis=1) - 100).abs() <= 0.2).all())
+
+
+class TestBatterySpecs(unittest.TestCase):
+    """The datasheet table behind the mass assumption (data/raw/battery_product_specs.csv)."""
+
+    def setUp(self):
+        self.s = pd.read_csv(RAW / "battery_product_specs.csv")
+        self.s["ratio"] = self.s.weight_kg / self.s.usable_kWh
+
+    def test_table_is_complete(self):
+        self.assertEqual(self.s[["brand", "product", "usable_kWh", "weight_kg", "source", "status"]].isna().sum().sum(), 0)
+        self.assertTrue((self.s.usable_kWh > 0).all() and (self.s.weight_kg > 0).all())
+        self.assertFalse(self.s["product"].duplicated().any())
+
+    def test_sungrow_range_is_the_manuscript_mass_assumption(self):
+        r = self.s[self.s.brand == "Sungrow"].ratio
+        self.assertAlmostEqual(r.min(), 10.9, delta=0.01)
+        self.assertAlmostEqual(r.max(), 13.9, delta=0.02)
+
+    def test_other_brands_lie_outside_the_manuscript_range(self):
+        # the reason the sensitivity in step 11 exists: GoodWe is heavier, Fox ESS lighter
+        g = self.s[self.s.brand == "GoodWe"].ratio
+        f = self.s[self.s.brand == "Fox ESS"].ratio
+        self.assertGreater(g.min(), 13.9)
+        self.assertLess(f.max(), 10.9)
+
+
+class TestGridFactors(unittest.TestCase):
+    """Official grid factors used by step 12 (data/raw/grid_emission_factors_nga.csv)."""
+
+    def test_factors_are_complete_and_sane(self):
+        g = pd.read_csv(RAW / "grid_emission_factors_nga.csv").set_index("state")
+        for s in ("NSW", "ACT", "VIC", "QLD", "SA", "WA", "TAS", "NT", "National"):
+            self.assertIn(s, g.index)
+        f = g["scope2_2026_kgCO2e_per_kWh"]
+        self.assertTrue(f.between(0.1, 1.0).all())
+        self.assertEqual(f["NSW"], f["ACT"])                       # one grid for NSW and the ACT
+        self.assertAlmostEqual(f["National"], 0.59)
+        self.assertGreater(f["VIC"], f["SA"])                       # brown coal against a wind and solar grid
+
+
+class TestHelpers(unittest.TestCase):
+    """The regression and retirement helpers in src/common.py."""
+
+    def test_ols_coefficients_match_numpy(self):
+        rng = np.random.default_rng(1)
+        X = np.c_[np.ones(40), rng.normal(size=(40, 2))]
+        y = X @ np.array([1.0, 2.0, -0.5]) + rng.normal(scale=0.1, size=40)
+        b, se, e, df = ols(X, y)
+        np.testing.assert_allclose(b, np.linalg.lstsq(X, y, rcond=None)[0], rtol=1e-10)
+        self.assertEqual(df, 37)
+        self.assertTrue((se > 0).all())
+
+    def test_weibull_retires_everything_by_2060(self):
+        t = 2025.5 + np.arange(15) / 12 + 1 / 24
+        w = np.ones(15)
+        for L, k in ((10, 3), (12, 4), (15, 6)):
+            _, A = prof(t, w, L, k)
+            self.assertAlmostEqual(A.sum(), 15, places=2)
+
+    def test_weibull_mean_life(self):
+        # one cohort installed at the start of 2026: mean retirement age should be close to L
+        L, k = 12.0, 4.0
+        _, A = prof(np.array([2026.0]), np.array([1.0]), L, k)
+        mid_age = np.arange(2026, 2061) + 0.5 - 2026.0
+        self.assertAlmostEqual((A * mid_age).sum(), L, delta=0.1)
+        self.assertAlmostEqual(L / gamma(1 + 1 / k) * gamma(1 + 1 / k), L)
+
+
+@unittest.skipIf(os.environ.get("SKIP_SLOW") == "1", "SKIP_SLOW=1")
+class TestReproduction(unittest.TestCase):
+    """Run steps 1-6 from a clean copy and check every manuscript number."""
+
+    def test_full_pipeline_reproduces_manuscript_numbers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp) / "repo"
+            shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns("results", "figures", "__pycache__", ".git"))
+            run = subprocess.run([sys.executable, "run_all.py", "--no-exploratory"], cwd=dst,
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stdout[-3000:] + run.stderr[-3000:])
+            check = pd.read_csv(dst / "results" / "paper_numbers_check.csv")
+            self.assertEqual(len(check), 81)
+            self.assertTrue((check.match == "yes").all(), check[check.match != "yes"].to_string())
+            for f in ("paper_fig1.png", "paper_fig2.png"):
+                self.assertTrue((dst / "figures" / f).exists())
+            for f in ("cross_check_postcode_vs_report.csv", "sensitivity_postcode_snapshot.csv", "announcement_effect.csv", "official_benchmarks.csv", "mass_sensitivity.csv", "battery_kg_per_kwh_by_brand.csv", "net_carbon_headline.csv", "net_carbon_by_state.csv", "net_carbon_sensitivity.csv"):
+                self.assertTrue((dst / "results" / f).exists(), f)
+            self.assertTrue((dst / "figures" / "paper_fig3_net_carbon.png").exists())
+            h = pd.read_csv(dst / "results" / "net_carbon_headline.csv").set_index("quantity")["median"]
+            fleet = "Fleet (all batteries installed July 2025 to September 2026)"
+            self.assertAlmostEqual(h[fleet + ": manufacturing carbon (cells)"], 0.948, places=3)   # same as Table 1
+            self.assertGreater(h[fleet + ": avoided, household view"], h[fleet + ": avoided, system view"])
+            bench = pd.read_csv(dst / "results" / "official_benchmarks.csv")
+            self.assertTrue((bench.agrees == "yes").all(), bench[bench.agrees != "yes"].to_string())
+
+
+if __name__ == "__main__":
+    unittest.main()

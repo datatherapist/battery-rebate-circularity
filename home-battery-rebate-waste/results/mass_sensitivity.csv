@@ -1,0 +1,6 @@
+mass_assumption,mean_kg_per_kWh,fleet_kt_median,fleet_kt_low_2.5,fleet_kt_high_97.5,extra_kt_median,peak_kt_per_year_median
+manuscript: uniform 10.9-13.9 (Sungrow only),12.4,189.64,167.78,211.35,29.41,23.16
+full range seen in datasheets: uniform 8.5-17.6,13.04,199.56,133.43,265.03,30.57,23.73
+"mixture of 4 brands, equal weights (placeholder)",11.81,166.91,130.68,264.42,26.01,20.96
+Fox ESS range only (lightest),8.73,133.47,130.13,136.8,20.8,16.35
+GoodWe range only (heaviest),16.23,248.08,228.82,267.43,38.57,30.33

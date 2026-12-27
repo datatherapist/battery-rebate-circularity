@@ -1,0 +1,103 @@
+# Home battery rebate design and future battery waste: analysis code
+
+**Data attribution:** Based on Clean Energy Regulator material licensed under a Creative Commons Attribution 4.0 licence (<https://cer.gov.au/about-us/our-policies/copyright>). The regulator's statement does not name data files; confirm with the regulator before public release.
+
+Code and input data behind the manuscript "Rebate design is linked to the size, not the timing, of future home battery waste" (Australia's Cheaper Home Batteries Program, July 2025 to September 2026).
+
+Authors: [to be completed]. Repository URL and archive DOI: [to be added on release]. Licence: [to be chosen]. Citation: [to be added].
+
+## What the code does
+
+1. Builds a monthly national table of home battery capacity, average size and size bands from the Clean Energy Regulator's published figures.
+2. Measures how concentrated Western Australian batteries are across postcodes.
+3. Estimates the change in average battery size and in the share of batteries above 28 kWh when the rebate tiers started on 1 May 2026 (interrupted time series, Newey-West standard errors, 2 lags, t distribution), plus a two-step model for January and May and a comparison of April with May.
+4. Estimates the extra capacity installed because of the earlier rules, its carbon and mass, and when it retires (Weibull cohorts, Monte Carlo).
+5. Draws Figures 1 and 2.
+6. Compares every number quoted in the manuscript (81 of them) with what the code reproduces.
+7. (Optional) builds national monthly totals from the regulator's two postcode files.
+8. Cross-checks the report against those later files and tests how much the results change.
+9. Measures the announcement effect: what buyers did between the first signal (15 December 2025), the published tiers (17 February 2026) and the rule change (1 May 2026), which we treat as a consumer mindset shift caused by the regulation.
+10. Compares our numbers with 14 figures stated in official publications.
+
+## Quick start
+
+```
+pip install -r requirements.txt
+python run_all.py                    # all steps, about 1 minute
+python run_all.py --no-exploratory   # only what the manuscript uses
+python -m unittest discover -s tests -v
+```
+
+The tests check the input files, the helper functions, and run the whole analysis from a clean copy. Set `SKIP_SLOW=1` to skip the 30-second full run.
+
+**Before relying on the results, read [`docs/ISSUES.md`](docs/ISSUES.md)**, the list of known problems with the data, models and science, with fixes and priorities.
+
+Everything runs in 20 to 30 seconds on a laptop. Python 3.13 with the versions in `requirements-tested.txt` was used; Python 3.11 with numpy 1.26, pandas 2.2, scipy 1.13 and matplotlib 3.9 gives identical results. The scripts need only numpy, pandas, scipy and matplotlib, and no network access.
+
+`results/paper_numbers_check.csv` should end with every row marked `yes`. A row marked `MISMATCH` means a number in the manuscript no longer matches the code; step 6 then exits with an error and `run_all.py` stops.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `data/raw/` | Input tables: the regulator's figures (verified against its official downloads), the national monthly totals built from its postcode files, and the German annual figures in manuscript Table 2 |
+| `data/data_sources.csv`, `data/DATA_SOURCES.md` | Links and notes for every source |
+| `src/` | Analysis steps 0 to 6, run in order by `run_all.py` |
+| `results/` | Tables and `numbers_*.json` written by the steps |
+| `figures/` | Figures 1 and 2 and the exploratory figure |
+| `exploratory/` | Western Australia against Germany per head; a further comparison that is not in the manuscript |
+| `tests/` | Data checks, helper tests and a full reproduction test |
+| `docs/OFFICIAL_MAPPING.md` | Each policy rule and data definition mapped to the official page that states it |
+| `docs/ENVIRONMENTAL_OUTCOME.md` | The environmental outcome: net carbon result, payback by size and state, sensitivity, what is assumed |
+| `docs/MANUSCRIPT_REVISION.md` | Every change the manuscript needs after the latest analysis, with replacement text |
+| `docs/BATTERY_MARKET_AND_SPECS.md` | Which brands lead the market, datasheet specifications and weights, warranty and expected life, recycling arrangements, and what the paper does and does not say about decarbonisation and ASRS |
+| `docs/ASSUMPTIONS.md` | Every assumption, with its status (verified, supported, assumed) and its effect |
+| `docs/ISSUES.md` | Known problems and open questions, ranked, with fixes |
+
+## Steps
+
+| Step | Script | Reads | Writes |
+|---|---|---|---|
+| 0 (optional) | `src/00_compare_with_download.py <folder>` | freshly downloaded regulator CSV files | a printed comparison only |
+| 1 | `src/01_build_monthly_dataset.py` | `data/raw/qcmr-q3-2026-figure-3-1.csv`, `data/raw/cer_size_bands_transcribed.csv` | `results/australia_home_batteries_monthly.csv` |
+| 2 | `src/02_wa_postcodes.py` | `data/raw/cer_wa_postcode_battery_capacity_kWh.csv`, Figure 3.1 file | `results/wa_postcode_summary.csv` |
+| 3 | `src/03_size_step_its.py` | step 1 table, `data/raw/qcmr-q3-2026-figure-3-6.csv` | `rebate_certificates.csv`, `its_size_step.csv`, `its_two_step.csv`, `state_ratios.csv`, `paper_monthly_data.csv` |
+| 4 | `src/04_extra_capacity_and_waste.py` | step 1 table | `paper_monte_carlo_results.csv` (Table 1 and the timing results), `retirement_scenarios_fixed.csv`, `retirement_curves_12y.csv`, `waste_kt_by_year.csv` |
+| 5 | `src/05_figures.py` | the tables above | `figures/paper_fig1.png`, `figures/paper_fig2.png` |
+| 6 | `src/06_check_paper_numbers.py` | `results/numbers_*.json` | `results/paper_numbers_check.csv` |
+| 7 (optional) | `src/07_derive_postcode_totals.py <folder>` | the two national postcode CSV files from the regulator | `data/raw/cer_national_monthly_from_postcode_files.csv` |
+| 8 | `src/08_cross_check_and_sensitivity.py` | step 1 table, the step 7 file | `cross_check_postcode_vs_report.csv`, `sensitivity_postcode_snapshot.csv` |
+| 9 | `src/09_announcement_effect.py` | step 1 table, the step 7 file | `announcement_effect.csv`, `numbers_09.json` |
+| 10 | `src/10_check_against_official_statements.py` | step 1 table, the step 7 file, Figure 3.6 file | `official_benchmarks.csv` |
+| 11 | `src/11_battery_specs_and_mass.py` | `data/raw/battery_product_specs.csv` (typed from datasheets), step 1 table | `battery_kg_per_kwh_by_brand.csv`, `mass_sensitivity.csv` |
+| 12 | `src/12_net_carbon_outcome.py` | step 1 table, `data/raw/grid_emission_factors_nga.csv`, Table 1 results | `net_carbon_headline.csv`, `net_carbon_by_state.csv`, `net_carbon_by_size.csv`, `net_carbon_breakeven_cycles.csv`, `net_carbon_sensitivity.csv`, `figures/paper_fig3_net_carbon.png` |
+| exploratory | `exploratory/wa_vs_germany.py` | `exploratory/inputs_wa_vs_germany.csv` | `results/exploratory_wa_vs_germany_home_batteries.csv`, `figures/exploratory_wa_vs_germany_home_batteries.png` |
+
+Files in `results/` and `figures/` are regenerated each run and can be deleted.
+
+## Settings that matter
+
+- One random seed, 20261217, set in `src/common.py`. Draws: 50,000 for extra capacity, carbon and mass; 10,000 for retirement.
+- Carbon intensity: lognormal with median 62 kg CO2e per kWh. Its spread is set from the stated 54 to 69 range as a 90% interval, sigma = log(69/54) / (2 x 1.645). Mass per kWh: uniform from 10.9 to 13.9 kg. Benchmark size without the earlier rules: uniform from 21.9 to 26.0 kWh. Mean life: uniform from 10 to 15 years. Weibull shape: uniform from 3 to 6.
+- The monthly table is rounded to 0.1 in the regulator's files. All downstream numbers use the rounded values, so an exact re-derivation from unrounded data would differ in the last digit.
+- Installations are not published monthly. They are estimated as capacity divided by average size (January to September 2026: 339,320, against about 340,000 published).
+
+## Data caveats
+
+- **Checked against the official files on 20 December 2026.** The regulator's files were downloaded from its website and compared with every file in `data/raw/` using step 0: all match, including the hand-typed size-band file. The original zip is kept outside the repository (`../official_downloads/`) because the regulator states no reuse licence.
+- **The September-quarter report was a snapshot that the regulator later revised.** The later postcode files (current to 31 October 2026) show August 8.6% and September 102% higher in capacity. Average size is unaffected. Fleet totals in the manuscript are about 3.5% low. Step 8 reports the effect (`results/sensitivity_postcode_snapshot.csv`); the headline extra-capacity result moves from 2.38 to 2.39 GWh.
+- **All assumptions are listed in [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md), and [`docs/OFFICIAL_MAPPING.md`](docs/OFFICIAL_MAPPING.md) maps each policy rule and data definition to the government or company page that states it.** Our totals agree with 14 figures stated in the regulator's and the department's own publications (`results/official_benchmarks.csv`).
+- The Western Australian postcode file is revised by the regulator. Our copy is current to 31 October 2026 (1,424.5 MWh over 310 postcodes). An older copy gave lower totals, so shares can move on a later download.
+- The regulator's pages state no reuse licence. Check its Copyright notice before making `data/raw/` public.
+- The German figures in manuscript Table 2 (`data/raw/germany_home_batteries_manuscript_table2.csv`) were copied by hand from the sources listed in `data/DATA_SOURCES.md`; each was checked against its source on 17 December 2026. No script reads this file. The sources do not say whether the average capacity is usable or nominal.
+- Inputs for the exploratory figure are hand-entered. The 2017 to 2020 German values came from a market review that cites a market-research firm; populations and the Western Australian solar series have no recorded source, and none of them is in the manuscript (see `data/DATA_SOURCES.md`). The 65,733 Western Australian program installations (22,793 in 2025 and 42,940 in 2026) are probably derived from the regulator's installations-by-postcode file, but that was not recorded.
+- Announced changes from 1 March and 1 April 2027 (11 December 2026, subject to regulations) are not in the analysis.
+
+## Notes on earlier versions
+
+- An early check compared a national 2024 total of 31,305 batteries with a 72,500 figure. The source of the 72,500 was not recorded; the check is in neither the manuscript nor this repository. The 31,305 is the regulator's historical voluntary total and is in `data/raw/`.
+- The carbon spread uses sigma = log(69/54) / (2 x 1.645). An earlier step used a different value and was corrected before the numbers in the manuscript were produced.
+
+## Use of AI
+
+The code was drafted and run with the assistance of Claude (Anthropic) and has to be reviewed by the authors before release. Disclose this in the manuscript according to the target journal's policy.

@@ -1,0 +1,82 @@
+where,statement,manuscript,reproduced,match
+"Methods, Data",program total (GWh),15.3,15.288,yes
+"Methods, Data",implied installations Jan-Sep 2026,339320.0,339320.32,yes
+"Methods, Data",WA postcode total (MWh),1424.0,1424.49,yes
+"Methods, Data",WA state series to end of September (MWh),1323.0,1322.9,yes
+"Methods, Data",WA postcodes,310.0,310.0,yes
+"Results, rules","support change, first band (%)",19.0,19.05,yes
+"Results, rules","support change, second band (%)",51.0,51.43,yes
+"Results, rules","support change, third band (%)",88.0,87.86,yes
+"Results, rules",10 kWh battery loses (% of certificates),19.0,19.05,yes
+"Results, rules",40 kWh battery loses (% of certificates),51.0,51.02,yes
+"Results, size",size trend (kWh per month),2.0,2.027,yes
+"Results, size",average size April 2026 (kWh),36.8,36.8,yes
+"Results, size",average size May 2026 (kWh),21.9,21.9,yes
+"Results, size",size step against trend (kWh),-15.7,-15.687,yes
+"Results, size","size step, lower limit",-17.4,-17.392,yes
+"Results, size","size step, upper limit",-14.0,-13.981,yes
+"Results, size","share above 28 kWh, April (%)",74.6,74.6,yes
+"Results, size","share above 28 kWh, May (%)",19.9,19.9,yes
+"Results, size","share above 28 kWh, step (pp)",-57.9,-57.94,yes
+"Results, size","share above 28 kWh, step lower limit",-63.5,-63.486,yes
+"Results, size","share above 28 kWh, step upper limit",-52.4,-52.394,yes
+"Results, size","size step range when months left out, least negative",-14.3,-14.324,yes
+"Results, size","size step range when months left out, most negative",-15.9,-15.877,yes
+"Methods, size","Durbin-Watson, lowest",1.6,1.6,yes
+"Methods, size","Durbin-Watson, highest",1.88,1.8831,yes
+"Results, January",installations December to January (%),-37.0,-36.88,yes
+"Results, January",average size December (kWh),30.4,30.4,yes
+"Results, January",average size January (kWh),29.3,29.3,yes
+"Results, January",January step (kWh),-3.4,-3.361,yes
+"Results, January","January step, lower limit",-4.4,-4.364,yes
+"Results, January","January step, upper limit",-2.4,-2.358,yes
+"Results, January",May step with both dates (kWh),-16.4,-16.359,yes
+"Results, January","May step, lower limit",-17.5,-17.509,yes
+"Results, January","May step, upper limit",-15.2,-15.209,yes
+"Results, January",proportional effect of May's base-rate cut (kWh),6.6,6.616,yes
+"Methods, size","Durbin-Watson, two-step model",2.43,2.4337,yes
+"Results, capacity",April capacity (GWh),3.21,3.2078,yes
+"Results, capacity",May capacity (GWh),0.52,0.5179,yes
+"Results, capacity",capacity fall April to May (%),84.0,83.85,yes
+"Results, capacity",installation fall April to May (%),73.0,72.87,yes
+"Results, capacity",average size fall April to May (%),40.0,40.49,yes
+"Results, capacity",share of the fall explained by size (%),28.0,28.46,yes
+"Results, capacity",calmer periods: size fall (%),16.0,15.58,yes
+"Results, capacity",calmer periods: installation fall (%),23.0,22.66,yes
+Limitations,retrofit share April (%),54.7,54.7,yes
+Limitations,retrofit share May (%),43.2,43.2,yes
+"Results, extra capacity",extra capacity (GWh),2.4,2.382,yes
+"Results, extra capacity","extra capacity, lower",1.9,1.88,yes
+"Results, extra capacity","extra capacity, upper",2.9,2.881,yes
+"Results, extra capacity",share of December-April capacity (%),28.0,27.89,yes
+"Results, extra capacity",share of program to date (%),16.0,15.58,yes
+Table 1,extra carbon (Mt CO2e),0.15,0.147,yes
+Table 1,"extra carbon, lower",0.11,0.111,yes
+Table 1,"extra carbon, upper",0.19,0.191,yes
+Table 1,extra mass (kt),29.0,29.41,yes
+Table 1,"extra mass, lower",22.0,22.0,yes
+Table 1,"extra mass, upper",38.0,37.88,yes
+Table 1,fleet carbon (Mt CO2e),0.95,0.948,yes
+Table 1,"fleet carbon, lower",0.82,0.82,yes
+Table 1,"fleet carbon, upper",1.1,1.097,yes
+Table 1,fleet mass (kt),190.0,189.64,yes
+Table 1,"fleet mass, lower",168.0,167.78,yes
+Table 1,"fleet mass, upper",211.0,211.35,yes
+Table 1,peak annual waste (kt),23.0,23.16,yes
+Table 1,"peak annual waste, lower",15.0,14.59,yes
+Table 1,"peak annual waste, upper",35.0,35.12,yes
+Table 1,peak year,2038.0,2038.0,yes
+Table 1,"peak year, lower",2036.0,2036.0,yes
+Table 1,"peak year, upper",2041.0,2041.0,yes
+"Results, timing",rush changes the peak by (%),0.2,0.2,yes
+"Results, timing","rush, lower",0.1,0.069,yes
+"Results, timing","rush, upper",0.5,0.523,yes
+"Results, timing",spreading to 2029 lowers the peak by (%),7.0,6.93,yes
+"Results, timing","spreading, smaller fall (%)",3.0,2.71,yes
+"Results, timing","spreading, larger fall (%)",15.0,14.53,yes
+"Results, timing",spreading delays the peak (years),2.0,2.0,yes
+"Results, timing",removing the extra capacity lowers the peak by (%),16.0,15.59,yes
+"Results, Western Australia",postcodes holding 45% of capacity (top 20),45.0,44.85,yes
+"Results, Western Australia",share in postcodes 6000-6199 (%),86.0,85.87,yes
+"Results, Western Australia",share outside 6000-6199 (%),14.0,14.13,yes
+"Results, Western Australia",postcodes outside 6000-6199,188.0,188.0,yes

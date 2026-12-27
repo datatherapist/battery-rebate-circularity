@@ -1,0 +1,11 @@
+{
+ "n_postcodes": 310.0,
+ "duplicate_postcodes": 0.0,
+ "postcode_total_MWh": 1424.4918220000002,
+ "state_series_sep_2026_MWh": 1322.9,
+ "top10_share_pct": 30.69958544135467,
+ "top20_share_pct": 44.8464485463364,
+ "share_6000_6199_pct": 85.86564437293062,
+ "share_outside_6000_6199_pct": 14.134355627069366,
+ "n_postcodes_outside_6000_6199": 188.0
+}

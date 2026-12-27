@@ -1,0 +1,15 @@
+statement,source,published,ours,agrees,how_we_computed
+Total capacity since program start (GWh),"CER Quarterly Carbon Market Report, Sept quarter 2026, consumer energy resources",15.3,15.29,yes,sum of Figure 3.1 monthly additions
+"Capacity installed in 2026, approved to end Q3 (GWh)","CER Quarterly Carbon Market Report, Sept quarter 2026, consumer energy resources",10.3,10.27,yes,"Figure 3.1, January to September 2026"
+"Installations in 2026, approved to end Q3","CER Quarterly Carbon Market Report, Sept quarter 2026, consumer energy resources",340000.0,339320.32,yes,capacity / average size (our estimate)
+"Share of installations above 28 kWh, April 2026 (%)","CER Quarterly Carbon Market Report, Sept quarter 2026, consumer energy resources",75.0,74.6,yes,"Figure 3.2, 28-50 plus 50-100 bands"
+"Share above 28 kWh, May to September 2026 (%)","CER Quarterly Carbon Market Report, Sept quarter 2026, consumer energy resources",28.0,28.02,yes,Figure 3.2 weighted by implied installations
+"Average usable capacity, April 2026 (kWh)","CER Quarterly Carbon Market Report, Sept quarter 2026, consumer energy resources",36.0,36.8,yes,Figure 3.2 (report text gives 36; file gives 36.8)
+"Average usable capacity, May 2026 (kWh)","CER Quarterly Carbon Market Report, Sept quarter 2026, consumer energy resources",22.0,21.9,yes,Figure 3.2
+"Batteries installed with new or upgraded solar, April 2026 (%, 'around 45%')","CER Quarterly Carbon Market Report, Sept quarter 2026, consumer energy resources",45.0,45.3,yes,100 minus the retrofit share in Figure 3.6
+"Batteries installed with new or upgraded solar, May to Sept 2026 (%, 'around 59%')","CER Quarterly Carbon Market Report, Sept quarter 2026, consumer energy resources",59.0,59.37,yes,Figure 3.6 weighted by implied installations
+"Solar battery systems installed, total to Oct 2026",CER small-scale installation postcode data page (current to 31 Oct 2026),582649.0,582649.0,yes,sum of the installations file
+Solar battery systems installed in 2025,CER small-scale installation postcode data page (current to 31 Oct 2026),207606.0,207606.0,yes,"installations file, July to December 2025"
+Solar battery systems installed in 2026,CER small-scale installation postcode data page (current to 31 Oct 2026),375043.0,375043.0,yes,"installations file, January to October 2026"
+"Installations since launch, as of mid-December 2025 ('over 160,000')","DCCEEW news 'Six months of the Cheaper Home Batteries Program', 15 Dec 2025",160000.0,161766.24,yes,our July to November 2025 total; must be at least the published floor
+"Capacity since launch, as of mid-December 2025 ('over 3.6 GWh')","DCCEEW news 'Six months of the Cheaper Home Batteries Program', 15 Dec 2025",3.6,3.63,yes,our July to November 2025 total; must be at least the published floor

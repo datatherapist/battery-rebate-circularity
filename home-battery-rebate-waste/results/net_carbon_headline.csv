@@ -1,0 +1,24 @@
+quantity,unit,median,low_2.5,high_97.5
+Fleet (all batteries installed July 2025 to September 2026): manufacturing carbon (cells),Mt CO2e,0.948,0.82,1.097
+"Fleet (all batteries installed July 2025 to September 2026): avoided, household view",Mt CO2e,8.769,4.839,14.695
+"Fleet (all batteries installed July 2025 to September 2026): avoided, system view",Mt CO2e,2.391,-0.689,7.353
+"Fleet (all batteries installed July 2025 to September 2026): NET, household view",Mt CO2e,7.819,3.884,13.753
+"Fleet (all batteries installed July 2025 to September 2026): NET, system view",Mt CO2e,1.439,-1.649,6.403
+"Fleet (all batteries installed July 2025 to September 2026): carbon return, household view",ratio (avoided / manufacturing),9.239,5.018,15.827
+"Fleet (all batteries installed July 2025 to September 2026): carbon return, system view",ratio (avoided / manufacturing),2.51,-0.727,7.876
+"Fleet (all batteries installed July 2025 to September 2026): payback time, household view",years,1.346,0.803,2.442
+"Fleet (all batteries installed July 2025 to September 2026): payback time, system view",years (never repaid in 12% of draws),4.248,1.575,87.626
+"Fleet (all batteries installed July 2025 to September 2026): share of draws with net benefit, household view",% of draws,100.0,100.0,100.0
+"Fleet (all batteries installed July 2025 to September 2026): share of draws with net benefit, system view",% of draws,72.98,72.98,72.98
+Extra capacity (bought above the new benchmark size): manufacturing carbon (cells),Mt CO2e,0.147,0.111,0.191
+"Extra capacity (bought above the new benchmark size): avoided, household view",Mt CO2e,0.446,0.073,1.113
+"Extra capacity (bought above the new benchmark size): avoided, system view",Mt CO2e,0.096,-0.039,0.516
+"Extra capacity (bought above the new benchmark size): NET, household view",Mt CO2e,0.301,-0.072,0.953
+"Extra capacity (bought above the new benchmark size): NET, system view",Mt CO2e,-0.05,-0.198,0.362
+"Extra capacity (bought above the new benchmark size): carbon return, household view",ratio (avoided / manufacturing),3.06,0.511,7.352
+"Extra capacity (bought above the new benchmark size): carbon return, system view",ratio (avoided / manufacturing),0.655,-0.263,3.476
+"Extra capacity (bought above the new benchmark size): payback time, household view",years,4.046,1.714,23.84
+"Extra capacity (bought above the new benchmark size): payback time, system view",years (never repaid in 12% of draws),15.342,3.529,390.027
+"Extra capacity (bought above the new benchmark size): share of draws with net benefit, household view",% of draws,88.448,88.448,88.448
+"Extra capacity (bought above the new benchmark size): share of draws with net benefit, system view",% of draws,37.352,37.352,37.352
+Manufacturing carbon retiring in the peak year (circularity link),Mt CO2e,0.116,0.073,0.176

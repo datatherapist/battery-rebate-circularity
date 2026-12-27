@@ -1,0 +1,15 @@
+quantity,median,low_2.5,high_97.5
+Extra capacity GWh,2.382,1.88,2.881
+Extra share of Dec-Apr %,27.89,22.018,33.736
+Extra share of total %,15.58,12.3,18.846
+Extra MtCO2e,0.147,0.111,0.191
+Extra kt,29.412,22.004,37.882
+Fleet MtCO2e,0.948,0.82,1.097
+Fleet kt,189.644,167.777,211.352
+Peak GWh/yr,1.873,1.205,2.767
+Peak kt/yr,23.162,14.591,35.124
+Peak year,2038.0,2036.0,2041.0
+Rush vs even 15mo peak %,0.2,0.069,0.523
+Spread to 2029 peak change %,-6.926,-14.532,-2.709
+Spread peak delay yr,2.0,1.0,2.0
+Peak kt if extra removed,19.551,12.228,29.788

@@ -1,0 +1,4 @@
+version,total_GWh,extra_capacity_GWh,extra_MtCO2e,extra_kt,fleet_MtCO2e,fleet_kt,peak_kt_per_year,peak_year
+report as used in the manuscript (15 months to Sept 2026),15.288,2.382,0.147,29.412,0.948,189.644,23.162,2038.0
+"postcode files, same 15 months",15.827,2.395,0.148,29.57,0.981,196.339,23.972,2038.0
+"postcode files, 16 months to Oct 2026 (Oct incomplete)",16.241,2.395,0.148,29.57,1.007,201.463,24.587,2039.0

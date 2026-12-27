@@ -1,0 +1,176 @@
+{
+ "doc": "882c7ee0-e4c8-4fa9-b280-48c0ba956241",
+ "node": "1a0c1c2f-d872",
+ "doc_rev_when_exported": 45,
+ "sections": [
+  {
+   "section": 1,
+   "title": "Title, abstract and introduction",
+   "words": 521,
+   "blocks": [
+    "m18sxaj88mv.0",
+    "m18sxaj88mv.200",
+    "m18sxaj88mv.1086",
+    "m18sxaj88mv.1381",
+    "m18sxaj88mv.1816",
+    "m18sxaj88mv.2254",
+    "m18sxaj88mv.2567"
+   ],
+   "original": [
+    "Rebate tiers shaped the size of home batteries, and with it their carbon payback and waste",
+    "Governments subsidise home batteries to support solar power, but the waste these programs create is rarely considered when rebates are designed. Australia changed its national rebate on 1 May 2026, cutting support for each extra kilowatt-hour above 28 kWh by 88%. Using regulator data on 15.3 GWh of small-scale batteries, we show that average size fell by 15.7 kWh against its earlier trend. Systems above 28 kWh dropped from 75% to 20% of installations within a month. Buyers in the five months before the change installed about 2.4 GWh more than they would have at later sizes. That is 29,000 tonnes of future battery waste and 0.15 million tonnes of embodied carbon. The rush before the deadline barely alters when waste peaks, around 2038. Over their lives the batteries are likely to repay their manufacturing carbon, but the extra capacity returns only about 0.65 times its footprint once the grid effect of stored solar is counted. Rebate design therefore appears to affect how much battery waste a program creates far more than when it arrives.",
+    "Home batteries are being installed faster than the systems needed to retire them. Australia added 15.3 GWh through one national program between July 2025 and September 2026 (Clean Energy Regulator 2026a). Every battery bought with public support will need to be reused, recycled or disposed of.",
+    "Earlier work projects this waste from energy scenarios rather than from policy rules. Zhou et al. 2025 modelled Australia’s lithium-ion battery flows by state and left environmental impacts for later study. Ratul et al. 2026 covered electric vehicle batteries and excluded stationary storage. Salim et al. 2020 (not read in full) examined end-of-life management for residential solar and batteries before the national program existed.",
+    "There is good reason to expect subsidies to matter. In Australian rooftop solar, Chen et al. 2026 found that economic choices shorten system life well below the 30-year warranty, and that certificate rules affect when owners replace panels. Temporary incentives can also pull purchases forward. Mian and Sufi 2012 showed that almost all extra car purchases under a United States scrappage program were borrowed from the following months.",
+    "What has not been tested is whether the shape of a battery rebate changes the waste it leaves behind. Two effects need separating. A rebate paid per kilowatt-hour may lead households to buy larger batteries, which adds material. A deadline may bunch purchases together, which could concentrate later retirements.",
+    "Australia offers an unusually clear test. The department announced adjustments to the program on 15 December 2025 (Department of Climate Change, Energy, the Environment and Water 2025). Support per kilowatt-hour was cut in January 2026 and replaced by a tiered rate on 1 May 2026, whose details the regulator published on 17 February 2026 (Clean Energy Regulator 2026b). We use monthly regulator data from both sides of that date to ask three questions. How did battery size respond? How much extra capacity, carbon and waste is linked to the earlier rules? Did the rush before the deadline change when that waste will arrive?"
+   ]
+  },
+  {
+   "section": 2,
+   "title": "Results, part 1: rules, size and extra capacity",
+   "words": 522,
+   "blocks": [
+    "m18sxaj88mv.3030",
+    "m18sxaj88mv.3468",
+    "m18sxaj88mv.3696",
+    "m18sxaj88mv.17917",
+    "m18sxaj88mv.18245",
+    "m18sxaj88mv.3963",
+    "m18sxaj88mv.4377",
+    "m18sxaj88mv.4601",
+    "m18sxaj88mv.4870",
+    "m18sxaj88mv.5550"
+   ],
+   "original": [
+    "Each usable kilowatt-hour earned 9.3 certificates in 2025 and 8.4 from January to April 2026, whatever the battery’s size, up to 50 kWh. From 1 May 2026 the rate became 6.8 for the first 14 kWh, 4.08 for the next 14 kWh, and 1.02 from 28 to 50 kWh (Fig. 1a). Support for an extra kilowatt-hour therefore fell by 19%, 51% and 88% across the three bands. A 10 kWh battery lost 19% of its certificates, while a 40 kWh battery lost 51%.",
+    "Average size rose by 2.0 kWh a month from July 2025, reaching 36.8 kWh in April 2026. It dropped to 21.9 kWh in May (Fig. 1c). Measured against the earlier trend, the step was −15.7 kWh (95% confidence interval −17.4 to −14.0).",
+    "The share of systems above 28 kWh fell from 74.6% to 19.9% in the same month (Fig. 1d). Against trend, that is a drop of 57.9 percentage points (52.4 to 63.5). The size step stayed between −14.3 and −15.9 kWh when we left out April, September, or both April and May.",
+    "The January 2026 cut offers a useful comparison. It lowered support by 10% for every battery, with no size tiers. Installations fell by 37% from December to January, which may reflect a rush before the deadline and the holiday period. Average size, however, slipped only from 30.4 to 29.3 kWh.",
+    "Allowing for both dates, the January step was −3.4 kWh (−4.4 to −2.4) and the May step −16.4 kWh (−17.5 to −15.2). If size responded in proportion, May’s 19% cut to the base rate would explain about 6.6 kWh of that fall. The remainder is consistent with an added effect of the tiers. We made this comparison after seeing the data, so it needs independent testing.",
+    "Figure 1 | Battery installations before and after the rebate change. a, Certificates earned per extra usable kWh. b, Capacity installed each month; September 2026 is incomplete. c, Average battery size with separate fitted trends; the dotted line extends the earlier trend. d, Share of installations by size band. Dotted vertical lines mark 1 January 2026 and dashed lines 1 May 2026.",
+    "Monthly capacity fell by 84% from April to May, from 3.21 to 0.52 GWh (Fig. 1b). Installations fell by 73% and average size by 40%. On a log scale, smaller batteries explain 28% of the drop and fewer installations the rest.",
+    "Much of the fall in sales was probably a correction after a rush. Comparing calmer periods gives a better guide. From November–February to June–August, average size fell by 16% and monthly installations by 23%.",
+    "Batteries installed from December 2025 to April 2026 were larger than any monthly average seen since. If those buyers had chosen post-change sizes, they would have installed 2.4 GWh less (range 1.9–2.9). That is 28% of the capacity added in those five months and 16% of the program to date.",
+    "Table 1 | Carbon and waste from batteries installed July 2025 to September 2026. Ranges combine uncertainty in battery size without the earlier rules, cell carbon footprint, battery weight and lifetime. Battery weight follows one product; other products give a wider range (Methods)."
+   ]
+  },
+  {
+   "section": 3,
+   "title": "Results, part 2: waste timing, carbon payback, Western Australia, Germany",
+   "words": 628,
+   "blocks": [
+    "m18sxaj88mv.5796",
+    "m18sxaj88mv.6093",
+    "m18sxaj88mv.6331",
+    "m18sxaj88mv.23101",
+    "m18sxaj88mv.23675",
+    "m18sxaj88mv.24183",
+    "m18sxaj88mv.28259",
+    "m18sxaj88mv.6659",
+    "m18sxaj88mv.7000",
+    "m18sxaj88mv.7349",
+    "m18sxaj88mv.7506"
+   ],
+   "original": [
+    "We expected the April rush to create a sharper wave of waste. It does not. Spreading the same capacity evenly over the same 15 months changes the retirement peak by only 0.2% (0.1–0.5%; Fig. 2a). Differences in how long individual batteries last, measured in years, blur a rush that lasted weeks.",
+    "Spreading the same capacity to the end of 2029 would lower the peak by 7% (3–15%) and delay it by about two years. Removing the extra capacity would lower it by about 16%. The amount installed matters more than the month of installation.",
+    "Figure 2 | Modelled retirement of batteries installed by September 2026. a, Retirements with a 12-year mean life, as installed and with the same total spread evenly. The first two lines overlap. b, Annual waste with battery life, its spread and battery weight all varied.",
+    "We combined monthly capacity by state with the official grid emission factors (Department of Climate Change, Energy, the Environment and Water 2026) and an assumed pattern of use (Methods). Over a 10–15-year life, the 15.3 GWh avoids 8.8 Mt CO₂e (4.8–14.7) if each discharged kilowatt-hour replaces one bought from the grid. It avoids 2.4 Mt (−0.7 to 7.4) once we subtract the grid emissions that the stored solar power would otherwise have displaced. Both exceed the 0.95 Mt manufacturing footprint in most draws (100% and 73%), with typical paybacks of 1.3 and 4.2 years.",
+    "The extra 2.4 GWh behaves differently. It returns 3.1 times its 0.15 Mt manufacturing carbon in the first view and 0.65 times in the second, with a net benefit in 88% and 37% of draws. A household can shift only so much energy each day, so capacity above roughly 8–16 kWh is cycled little (Fig. 3a). If every kilowatt-hour were cycled like the first 10, the extra capacity would return about five times its footprint even in the second view. If homes could not use it at all, it would return almost nothing.",
+    "Returns are lowest where the grid is cleanest. In South Australia and Tasmania (0.21 kg CO₂e per kWh) the fleet returns 0.9 times its manufacturing carbon in the second view, against 3.2 in Victoria (0.74; Fig. 3b). In the mainland states a battery needs only about 9–15 full cycles a year to repay its cells in the first view, so what matters is whether capacity is used, not how often. The batteries retiring in the peak year, around 2038, carry about 0.12 Mt CO₂e (0.07–0.18) of manufacturing carbon that reuse or recycling could still capture.",
+    "Figure 3 | Carbon return of small-scale batteries. a, Avoided carbon over manufacturing carbon by battery size at the national grid factor; dashed lines mark 14 and 28 kWh; bands are 95% ranges. b, Fleet return by state. c, Manufacturing and avoided carbon over the batteries’ life for the fleet and the extra capacity (medians). The household view counts each discharged kilowatt-hour as an avoided grid import; the system view also subtracts the grid emissions displaced by the stored solar.",
+    "Western Australia had 65,733 subsidised batteries by 31 October 2026 (Clean Energy Regulator 2026c). Just 20 of its 310 postcodes hold 45% of the capacity. The area outside postcodes 6000–6199 holds 14%, spread across 188 postcodes, so regional collection will involve many small loads.",
+    "Germany removed sales tax on home storage in January 2023 (pv magazine 2022). New systems rose from 214,000 in 2022 to 594,000 in 2023, yet average size did not grow in the years for which we found figures.",
+    "Table 2 | Home batteries added in Germany. Estimates from the German Solar Association. Recent years include small balcony systems, which lower the average.",
+    "This is a comparison, not a controlled test. It does show that strong support for batteries can coincide with small ones."
+   ]
+  },
+  {
+   "section": 4,
+   "title": "Discussion",
+   "words": 411,
+   "blocks": [
+    "m18sxaj88mv.7639",
+    "m18sxaj88mv.7976",
+    "m18sxaj88mv.24731",
+    "m18sxaj88mv.8234",
+    "m18sxaj88mv.8583",
+    "m18sxaj88mv.8993"
+   ],
+   "original": [
+    "The rebate’s shape appears to matter more than its deadline for the waste Australia will have to manage. A flat payment per kilowatt-hour coincided with steadily growing batteries. When support for large systems was cut, average size fell within weeks. The rush before the deadline added capacity, but it did not create a distinct wave of waste. The rush is itself part of the response to the rules: buyers pulled purchases forward and, afterwards, sized batteries to the tier limits. Average size from February to April stayed at or below its earlier trend, so the rush does not explain the size step.",
+    "This matters because battery size is fixed at purchase. Collection and recycling policy acts a decade later, on whatever was installed. Rebate tiers act before the material exists. Governments that want storage with less waste could use tiers without spending more.",
+    "Carbon payback strengthens the case for acting on size. Capacity that a home cannot use adds manufacturing carbon but little avoided carbon, and the return is lowest where the grid is already clean. On our estimates the extra capacity bought before May 2026 roughly breaks even in the system view, with wide uncertainty that measured throughput data would narrow.",
+    "The finding also gives a testable prediction. Australia has announced that support for 14–28 kWh will fall from 60% to 30% on 1 March 2027, and that only the first 25 kWh will be eligible from 1 April 2027, subject to regulations (Clean Energy Regulator 2026e). If marginal support drives size, the 14–28 kWh share should fall after March. Demand should also rise beforehand.",
+    "Extra capacity is not automatically wasted. Larger batteries can store more solar power and support the grid, and the carbon-payback section above estimates the emissions they avoid in use. Benefits are not guaranteed either: in Texas, Fares and Webber 2017 (not read in full) found that home storage raised household electricity use and emissions. Whether the extra 2.4 GWh repays its footprint depends on how much of it homes actually cycle, which we assume rather than observe.",
+    "End-of-life options are harder for this fleet than for many vehicle batteries. Lithium iron phosphate cells contain no nickel or cobalt, so recyclers recover less value (Azimi and Mohammad Zadeh 2026, not read in full). In China, Xie et al. 2026 found that distance between retired batteries and demand limits 26–53% of the possible carbon savings. Australia’s concentrated suburbs and thinly spread regions may face a similar problem."
+   ]
+  },
+  {
+   "section": 5,
+   "title": "Limitations and what would strengthen the result",
+   "words": 267,
+   "blocks": [
+    "m18sxaj88mv.9443",
+    "m18sxaj88mv.9624",
+    "m18sxaj88mv.9799",
+    "m18sxaj88mv.9949",
+    "m18sxaj88mv.10108",
+    "m18sxaj88mv.10202",
+    "m18sxaj88mv.10307"
+   ],
+   "original": [
+    "Cause is not proven. Every state changed rules on the same day, so there is no untreated group. The base rate and the tiers also changed together, and battery prices were falling.",
+    "The series is short. Fifteen months support a clear step but not a detailed model. The 1.9–2.9 GWh range reflects the sizes seen since May, and those sizes are rising again.",
+    "Buyers changed as well as batteries. Retrofits fell from 54.7% of installations in April to 43.2% in May, which may explain part of the size change.",
+    "Battery type and lifetime are assumed. The regulator does not publish chemistry, weight or retirement data. Datasheets of three widely sold products state lithium iron phosphate and we treat all batteries as such, but the market mix and brand shares are unknown. Battery weight spans 8.5–17.6 kg per kWh across those products, so fleet mass is plausibly 133–265 thousand tonnes rather than the 168–211 in Table 1.",
+    "Carbon is understated. The footprint covers cells only, not casings, inverters or transport; adding 30–60% for these cuts the carbon return by 20–40%. Avoided carbon rests on assumed cycling, an assumed size beyond which capacity goes unused, and annual-average rather than hourly grid factors. We found no measured throughput by battery size.",
+    "No reuse is modelled. Second-life use would delay the waste shown here.",
+    "Germany’s public energy register has fields for battery technology, usable capacity, postcode, start date and final shutdown date (register documentation). Analysing it could replace our assumed lifetimes with observed ones. Unit-level Australian records would allow a direct test of clustering at the 14 and 28 kWh limits."
+   ]
+  },
+  {
+   "section": 6,
+   "title": "Methods, part 1: data, rebate rules and extra capacity",
+   "words": 301,
+   "blocks": [
+    "m18sxaj88mv.10644",
+    "m18sxaj88mv.11016",
+    "m18sxaj88mv.11233",
+    "m18sxaj88mv.25095",
+    "m18sxaj88mv.11380",
+    "m18sxaj88mv.12223"
+   ],
+   "original": [
+    "Monthly cumulative capacity by state, average size, size bands and retrofit shares come from the regulator’s September quarter 2026 carbon market report. State capacities sum to 15,288 MWh, matching the published 15.3 GWh. Installations were estimated as capacity divided by average size. For January to September 2026 this gives 339,320, against about 340,000 published.",
+    "Western Australian postcode totals come from the regulator’s postcode file, current to 31 October 2026. They sum to 1,424 MWh across 310 postcodes, compared with 1,323 MWh in the state series to the end of September.",
+    "Files were first read through a web reader and transcribed. On 20 December 2026 we compared the transcribed tables with the regulator’s downloaded files, and they agree.",
+    "The program covers households, small businesses and community organisations. Commercial systems are 1.4–3.2% of installations, so “home battery” here means a small-scale battery. The regulator revises recent months until about September 2027. Its later postcode files raise the fleet by 3.5% and leave the extra capacity at 2.4 GWh and the peak year at 2038.",
+    "Certificates per battery equal the certificate factor multiplied by usable capacity, up to 50 kWh. The factor was 9.3 in 2025, 8.4 from January to April 2026 and 6.8 from 1 May 2026 (Clean Energy Regulator 2026d). From May it applies at 100% to the first 14 kWh, 60% from 14 to 28 kWh, and 15% from 28 to 50 kWh. Extra support per kilowatt-hour is the slope of this schedule. Percentage changes in May are measured against the 8.4 rate.",
+    "For December 2025 to April 2026 we multiplied monthly installations by the gap between observed average size and a benchmark. The benchmark was drawn evenly from 21.9 to 26.0 kWh, the lowest and highest monthly averages from May to September 2026. This assumes the same number of buyers."
+   ]
+  },
+  {
+   "section": 7,
+   "title": "Methods, part 2: carbon, weight, retirement and uncertainty",
+   "words": 421,
+   "blocks": [
+    "m18sxaj88mv.12529",
+    "m18sxaj88mv.25454",
+    "m18sxaj88mv.26588",
+    "m18sxaj88mv.12860",
+    "m18sxaj88mv.13319",
+    "m18sxaj88mv.13479"
+   ],
+   "original": [
+    "Cell footprints for lithium iron phosphate follow Peiseler et al. 2024, who report a 90% interval of 54–69 kg CO₂e per kWh. We used a lognormal distribution with a median of 62. Battery weight was drawn evenly from 10.9 to 13.9 kg per kWh, the range across 6.4–25.6 kWh models of one widely sold product (Sungrow 2024).",
+    "Other widely sold products give 8.5–9.0 kg per kWh (Fox ESS 2025) and 14.9–17.6 (GoodWe 2022), so the plausible range is wider. Drawing evenly across 8.5–17.6 kg per kWh gives a fleet mass of 133–265 thousand tonnes (95% range) rather than 168–211. We report the narrower range in Table 1 because it follows one product, and treat the wider one as a sensitivity.",
+    "Discharged energy avoided grid imports at each state’s Scope 2 factor in the National Greenhouse Accounts Factors 2026: 0.60 kg CO₂e per kWh for New South Wales and the ACT, 0.74 for Victoria, 0.65 for Queensland, 0.21 for South Australia, 0.45 for Western Australia, 0.21 for Tasmania and 0.55 for the Northern Territory [values to be checked against the department’s workbook]. The factors fall by 2–8% a year over a battery’s life; the national factor fell 5% between the 2025 and 2026 editions. They are annual averages, not marginal factors. In the second view we subtracted the grid emissions that the stored solar would have displaced, taken as 0.3–1.0 times the factor and divided by a round-trip efficiency drawn from 0.88 to 0.95. Manufacturing carbon and extra capacity are as in Table 1. The operational effect of the extra capacity is the difference between discharge at observed sizes and at sizes with the extra removed.",
+    "Monthly cohorts retire following a Weibull distribution. Mean life was drawn evenly from 10 to 15 years and the shape parameter from 3 to 6. This shape range is close to the 3.1 and 6.3 used by Ratul et al. 2026. Field measurements support the lifetimes: Figgener et al. 2024 found that 21 German home systems lost about 2–3 percentage points of capacity a year, which implies roughly 7–10 years to reach 80%. Households may keep batteries beyond that point.",
+    "Two alternatives hold total capacity fixed. One spreads it evenly over the same 15 months. The other spreads it over 54 months, to the end of 2029.",
+    "We drew 50,000 samples for capacity, carbon and weight, and 10,000 for retirement, with a fixed random seed. Central estimates are medians and ranges are the 2.5th to 97.5th percentiles. The ranges reflect stated input assumptions, not sampling error."
+   ]
+  }
+ ]
+}

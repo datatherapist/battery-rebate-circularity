@@ -1,0 +1,11 @@
+month,fit_window,actual_kWh,pre_announcement_trend_kWh,gap_kWh,gap_lo,gap_hi
+2025-12,Jul-Nov 2025 (before 15 Dec 2025 signal),30.4,29.0,1.4,0.25,2.55
+2026-01,Jul-Nov 2025 (before 15 Dec 2025 signal),29.3,31.32,-2.02,-3.35,-0.69
+2026-02,Jul-Nov 2025 (before 15 Dec 2025 signal),31.0,33.64,-2.64,-4.17,-1.11
+2026-03,Jul-Nov 2025 (before 15 Dec 2025 signal),33.5,35.96,-2.46,-4.21,-0.71
+2026-04,Jul-Nov 2025 (before 15 Dec 2025 signal),36.8,38.28,-1.48,-3.45,0.49
+2026-05,Jul-Nov 2025 (before 15 Dec 2025 signal),21.9,40.6,-18.7,-20.9,-16.5
+2026-02,Jul 2025-Jan 2026 (before 17 Feb 2026 rules),31.0,33.09,-2.09,-5.71,1.54
+2026-03,Jul 2025-Jan 2026 (before 17 Feb 2026 rules),33.5,35.29,-1.79,-5.74,2.16
+2026-04,Jul 2025-Jan 2026 (before 17 Feb 2026 rules),36.8,37.49,-0.69,-5.01,3.62
+2026-05,Jul 2025-Jan 2026 (before 17 Feb 2026 rules),21.9,39.7,-17.8,-22.5,-13.09

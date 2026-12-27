@@ -1,0 +1,5 @@
+year,new_home_batteries,average_size_kWh,source_url,note
+2022,214000,9.0,https://www.solarwirtschaft.de/datawall/uploads/2022/08/bsw_faktenblatt_stromspeicher.pdf,"BSW-Solar fact sheet 2022: newly installed home storage systems and average capacity, rounded"
+2023,594000,,https://www.ess-news.com/2025/01/31/germanys-battery-storage-fleet-surges-to-19-gwh/,"ESS News, citing German Solar Association; preliminary; average size not found"
+2024,580000,8.5,https://www.solarwirtschaft.de/datawall/uploads/2020/08/2025_BSW_Solar_Fact_Sheet_solar_storage_and_e_mobility_25_03_03.pdf,BSW-Solar fact sheet 2024 edition: estimate; the sheet gives no 2023 figure
+2025,560000,7.9,https://www.solarwirtschaft.de/datawall/uploads/2025/10/BSW-Solar_Fact_Sheet_solar_storage_and_e_mobility.pdf,"BSW-Solar fact sheet 2025 edition: preliminary estimate, rounded"

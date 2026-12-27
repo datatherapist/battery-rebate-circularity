@@ -1,0 +1,110 @@
+# Assumptions
+
+Every assumption the analysis rests on, in one place. For each one: what we assume, why, whether it has been checked, and how much it matters.
+
+See also [`OFFICIAL_MAPPING.md`](OFFICIAL_MAPPING.md), which maps each rule and definition to the government or company page that states it.
+
+**Status codes**
+- **Verified:** checked against an official source (the regulator's files downloaded on 20 December 2026, or its web pages read the same day).
+- **Supported:** consistent with the evidence but not stated by the source.
+- **Assumed:** our own choice or an outside value. No direct check yet.
+
+Code locations are given as `file:step`. The numbers quoted here come from `results/` after running `python run_all.py`.
+
+---
+
+## 1. Data definitions
+
+| # | Assumption | Status | Evidence and effect |
+|---|---|---|---|
+| D1 | Figure 3.1 holds **cumulative usable capacity of approved installations by state and installation date, in MWh**. The file states no unit. | Verified | The report's own description matches ("cumulative installed capacity of approved small-scale battery installations by state… and installation date") and gives totals in GWh. The postcode file is labelled "usable capacity in kWh" and agrees within 0.3% to March 2026. |
+| D2 | **Average size** in Figure 3.2 is mean usable kWh per installation. | Verified | The report says "average usable battery capacity reached 36 kWh in April" and 22 kWh in May. Capacity ÷ installations from the postcode files reproduces the published average to within 0.2 kWh in every month. |
+| D3 | **Monthly installations = capacity ÷ average size** (the report publishes no monthly counts). | Verified for Dec–Apr | The official counts show our estimate is within 0.7% for December to April, the months used in the extra-capacity result. It drifts later (1.1% in May, 7.5% in August, 50% in September) because the report's latest months were incomplete (D4). |
+| D4 | The September-quarter report is a **snapshot that was later revised**. | Verified | The later postcode files (current to 31 October 2026) raise capacity by 8.6% for August and by **102% for September** (385 MWh in the report, 779 MWh later). Earlier months move by less than 1%. Average **size** hardly moves (26.0 against 26.2 kWh), so the size results are safe. The totals are not (see 6). |
+| D5 | The 15-month series covers **every approved** battery in the program, in every state. It includes **small commercial batteries** (1.4–3.2% of installations in the months the report cites) as well as households. | Verified | 15.29 GWh against 15.3 GWh published. The program covers "households, businesses and community organisations" (DCCEEW). We therefore call them small-scale batteries, not home batteries. |
+| D6 | **Western Australia = the 310 postcodes** in the regulator's WA file. | Verified | All 310 appear in the installations file. They hold 22,793 installations in July–December 2025 and 42,940 in January–October 2026, a total of 65,733. |
+| D7 | **Metro Perth = postcodes 6000 to 6199.** | Assumed | A rough rule, not an official boundary. It drives the "86% metro" figure only. |
+| D8 | German figures (manuscript Table 2) are **new home batteries per year from industry estimates**. | Assumed | Sources change in 2023 and don't say whether size is usable or nominal. Not used in any calculation. |
+
+## 2. Policy rules
+
+| # | Assumption | Status | Evidence and effect |
+|---|---|---|---|
+| P1 | The new tiers apply **from 1 May 2026**: certificate factor at 100% up to 14 kWh, 60% from 14 to 28 kWh, 15% from 28 to 50 kWh, borders inclusive. | Verified | DCCEEW and CER pages and the regulator's notice of 17 February 2026, all read on 20 December 2026. A 14 kWh battery sits in the lower band. |
+| P2 | Certificate factors per kWh: **8.4** (January–April 2026) and **6.8** (from May 2026) are **verified**. **9.3** (July–December 2025) is **not found** in any official source we could read. | Partly verified | CER solar batteries page. The 9.3 value only affects Figure 1a, the "flat January cut" (−9.7%) and the "proportional" May effect (6.6 kWh). Find it in the amending regulations before submission. |
+| P3 | **No certificates above 50 kWh.** Batteries up to 100 kWh are eligible but only the first 50 kWh counts. | Verified | DCCEEW and CER: "STCs will only be provided for the first 50 kWh of usable capacity". About 0.4–6% of installations are in the 50–100 kWh band. |
+| P4 | There were **two announcements**: the department said on **15 December 2025** that adjustments would start on 1 May 2026, and the regulator published the tiers on **17 February 2026**. The January 2026 factor cut started on 1 January 2026. | Verified | DCCEEW news (15 Dec 2025), CER notice, and the CER report ("the January 2026 reduction in the STC factor"). Step 9 now uses both dates. |
+| P5 | The stated aims are that "the discount is encouraging households to get the **right-sized battery** for their needs" and that "the program remains sustainable", keeping the discount at **about 30%** as costs fall. | Verified | DCCEEW news (15 Dec 2025) and CER notice. A smaller average size is therefore the policy's **intended** outcome. Part of the change is also cost alignment, which we can't separate from falling prices (`docs/ISSUES.md`, B4). |
+| P6 | **The policy clock is the installation date.** | Verified | "The discount… is determined by the STC Factor on the date the battery is installed" (DCCEEW). Our monthly data is also by installation date. |
+
+## 3. How we read consumer behaviour
+
+| # | Assumption | Status | Evidence and effect |
+|---|---|---|---|
+| C1 | The change in the rules is a **shift in consumer mindset, in two parts**: (a) between the announcement and the deadline, buyers *pulled purchases forward* to lock in the old rules, and (b) after the deadline, buyers *re-sized* to the new tier edges. | Supported | Both parts are visible in the data (next two rows). Motives are not observed, so this is an interpretation. |
+| C2 | Anticipation (a) is **part of the policy's effect**, not noise to be removed. | Assumed | It is a deliberate framing choice. The regulation caused it. |
+| C3 | Evidence for (a): **volume, not size.** The regulator says the same: "consumers and installers seek to complete installations before incentives are reduced" and "consumers installed more batteries ahead of the January 2026 reduction". March and April hold **25.3%** of all installations in the 15 months. April alone holds 15.5%, **2.3 times** the October–January monthly average. Average size in February–April did **not** rise above the trend from before the announcement: gaps of −2.1, −1.8 and −0.7 kWh, all with intervals that include zero. | Verified | `results/announcement_effect.csv`. The pre-announcement trend (July–January) is +2.2 kWh a month. |
+| C4 | Evidence for (b): batteries of **28 kWh or less** went from **25.4%** of installations in April to **80.2%** in May. | Verified | Figure 3.2 (checked against the download). |
+| C5 | The size step against the pre-announcement trend is **−17.8 kWh** (95% interval −22.5 to −13.1) using the 17 February date, and **−18.7 kWh** (−20.9 to −16.5) using the 15 December 2025 date (only five months to fit, so treat the interval with care). The manuscript's −15.7 kWh (−17.4 to −14.0) lies inside the first range. | Verified | Same file. The earlier worry that the rush steepened the trend and overstated the step is **not supported**: if anything the manuscript's step is slightly conservative. The wider interval is honest, because only seven months are available before the announcement. |
+
+## 4. Statistical model (steps 3 and 9)
+
+| # | Assumption | Status | Effect |
+|---|---|---|---|
+| M0 | **Pre-trend months.** We fit July 2025 to January 2026 (before 17 Feb) and, as a check, July to November 2025 (before 15 Dec). | Assumed | December 2025 sits above the earlier trend (+1.4 kWh), consistent with the rush before the 1 January cut. January to April are below it under both fits. |
+| M1 | **Linear trend in average size** before and after 1 May 2026, with a level step at the break. | Assumed | The "step" depends on how far the pre-trend is extended (B2 in the problems list). |
+| M2 | **No seasonality.** | Assumed | 15 months can't estimate it. The January comparison is exposed to it (B5). |
+| M3 | Standard errors: **Newey-West, 2 lags, t distribution.** | Assumed | Likely too narrow with 15 points. A placebo test is the planned check (B3). |
+| M4 | **The same linear structure fits the share above 28 kWh.** | Assumed | A share can't pass 100%; it is far from that boundary here. |
+
+## 5. Extra capacity, carbon, mass and retirement (step 4)
+
+| # | Assumption | Value | Status | Effect |
+|---|---|---|---|---|
+| W1 | The **number of installations is held fixed** in the counterfactual: the same buyers would have bought, only smaller batteries. | – | Assumed | Probably **understates** extra waste if some would not have bought at all (B8). |
+| W2 | **Benchmark size without the old rules** | Uniform 21.9 to 26.0 kWh (the lowest and highest monthly average from May to September 2026) | Assumed | Drives most of the 1.9–2.9 GWh range. Post-May sizes are still subsidised and still rising (B9). |
+| W3 | **Window for "extra"** | December 2025 to April 2026 | Assumed | An authors' judgment call. The window is the five months before the change. |
+| W4 | **Embodied carbon** | Lognormal, median 62 kg CO2e/kWh, 90% interval 54–69 | Assumed (Peiseler et al. 2024) | Cell level only. Packs, electronics and enclosures are left out, so total embodied carbon is understated (B10). |
+| W5 | **Battery mass** | Uniform 10.9–13.9 kg/kWh | Verified for one product (Sungrow SBR datasheet: 10.90 to 13.91 kg per usable kWh) | The top value is the 6.4 kWh stack with an empty module; full stacks run 10.9–11.9. One brand, LFP only. **Other leading brands fall outside this range** (read from datasheets on 20 Dec 2026): Fox ESS EQ4800 8.5–9.0, GoodWe Lynx Home F 14.9–17.6, Sigenergy about 9.0–10.6 (retailer weights). Fleet mass is then roughly 130–265 kt rather than 168–211 kt; see `results/mass_sensitivity.csv` and `docs/BATTERY_MARKET_AND_SPECS.md` (B11). |
+| W6 | **Mean life** | Uniform 10–15 years | Assumed | No Australian evidence yet. The lower bound equals the 10-year warranty on the leading products (Tesla, Sigenergy, GoodWe, Fox ESS; Tesla guarantees 70% of 13.5 kWh at 10 years). No early-failure tail is modelled. German shutdown dates could replace it (B12). |
+| W7 | **Retirement shape** | Weibull, shape uniform 3–6 | Assumed | Controls how sharp the peak is. |
+| W8 | **Cohorts** install at the **middle of each month.** | – | Assumed | Shifts timing by under a month. |
+| W9 | **Fleet = batteries installed by September 2026.** No installations after that. | – | Assumed | Understates future waste. The later data raises the fleet by 3.5% (section 6). |
+| W10 | **Retirement means waste.** No reuse, second life, export or warranty swaps. | – | Assumed | Better read as "end of first life" (B13). |
+| W11 | **No degradation or chemistry mix.** One mass and one carbon figure for all batteries. | – | Assumed | LFP and NMC differ (B14). |
+| W12 | **Monte Carlo covers parameter uncertainty only.** | Seed 20261217, 50,000 and 10,000 draws | Assumed | Regression and data uncertainty aren't included (B15). |
+
+## 6. How much do the data revisions matter?
+
+Step 8 reruns the Monte Carlo with the regulator's later numbers (`results/sensitivity_postcode_snapshot.csv`). Medians:
+
+| Version | Fleet (GWh) | Extra capacity (GWh) | Extra mass (kt) | Fleet mass (kt) | Peak waste (kt/yr) | Peak year |
+|---|---|---|---|---|---|---|
+| Manuscript (report, 15 months) | 15.29 | 2.38 | 29.4 | 189.6 | 23.2 | 2038 |
+| Later files, same 15 months | 15.83 | 2.39 | 29.6 | 196.3 | 24.0 | 2038 |
+| Later files, 16 months to October (October incomplete) | 16.24 | 2.39 | 29.6 | 201.5 | 24.6 | 2039 |
+
+**Reading:** the headline extra-capacity result barely moves (2.38 to 2.39 GWh). Using the same 15 months, the fleet total and the peak waste each rise by 3.5%, and the peak stays at 2038. Adding October (incomplete) raises them by about 6%, and the median peak year becomes 2039. Conclusions don't change, but the manuscript's totals should say they use the report's September snapshot, and the final version should be rerun on the latest data.
+
+## 7. What is still not checked
+
+- The 2025 certificate factor of 9.3 (P2), and the amending regulations themselves.
+- Battery life, the chemistry mix of the market and the carbon footprint (re-read of Peiseler 2024).
+- Whether the regulator's CC BY 4.0 licence covers its data files (probable; see `OFFICIAL_MAPPING.md`, row 27).
+- Everything in sections 4 and 5 is an assumption by design. The planned tests are in `docs/ISSUES.md`.
+
+## 8. Operational carbon and net outcome (step 12)
+
+| # | Assumption | Value | Status | Effect and note |
+|---|---|---|---|---|
+| N1 | **Grid factor by state** (Scope 2, location-based, annual average) | NSW/ACT 0.60, VIC 0.74, QLD 0.65, SA 0.21, WA SWIS 0.45, TAS 0.21, NT 0.55 kg CO2e/kWh (NGA Factors 2026) | Supported, **third-party transcription**; the DCCEEW file blocked automated reading and was not downloaded | Drives the state differences. Average, not marginal, factors. Verify against the workbook. |
+| N2 | **Grid factor falls each year** | 2–8% a year (observed national fall 0.62 to 0.59, about 5%) | Supported for the central value | No fall: returns about 35% higher. 8% fall: about 15% lower. |
+| N3 | **Cycling of usable capacity** | 0.4–0.8 full cycles a day | **Assumed.** Centred near what the Victorian C4NET smart-meter study of 4,400 homes implies (self-consumption 29% to 57%); AEMC models 1.0 | Linear effect on avoided carbon. |
+| N4 | **Saturation size** S* | Uniform 8–16 kWh | **Assumed**, no measured throughput by size found | **The biggest driver for the extra capacity.** |
+| N5 | **Use of capacity above S*** | 0–30% of normal cycling | **Assumed** | Same. |
+| N6 | **Round-trip efficiency** | 88–95% | Supported (Fox ESS datasheet: pack above 95%; system lower) | System view only. |
+| N7 | **Midday/evening grid-intensity ratio** | 0.3–1.0 | **Assumed** | System view only; at 1.0 shifting gives no benefit. |
+| N8 | **Same size mix in every state** | National band shares applied to each state | Assumed | State sizes are not published. |
+| N9 | **Band representative sizes** | 9, 21, 38, 62 kWh, rescaled each month so the mean equals the published average | Assumed | Only affects how saturation applies. |
+| N10 | **Manufacturing carbon** | Cells only, 62 kg CO2e/kWh as Table 1 | As W4 | Pack and enclosure at +30% or +60% lowers returns by 20–40%. |
+| N11 | **No end-of-life credit or burden** | – | Assumed | Recycling or reuse would change the net result. |

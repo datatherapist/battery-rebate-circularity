@@ -1,0 +1,12 @@
+year,WA_voluntary_batteries,WA_program_batteries,WA_new_solar_systems,Germany_home_batteries,Germany_source,note
+2016,70.0,,24199,,,Germany annual figure not found
+2017,212.0,,31404,31700.0,RWTH via Team Consult,
+2018,236.0,,33112,40000.0,"derived: RWTH cumulative 125,000 - 85,000",
+2019,316.0,,36654,60000.0,RWTH,
+2020,782.0,,48285,100000.0,"derived: RWTH 430,000 - 145,000 - 185,000",
+2021,1624.0,,48782,145000.0,RWTH,
+2022,2710.0,,38692,220000.0,"RWTH (BSW: 214,000)",
+2023,2957.0,,35213,594000.0,BSW-Solar,
+2024,3746.0,,35593,580000.0,BSW-Solar,
+2025,1152.0,22793.0,30307,560000.0,"BSW-Solar, preliminary","WA: voluntary Jan-Jun, program Jul-Dec"
+2026,,42940.0,35196,,,"WA to 31 Oct 2026, approvals lag; Germany not yet available"

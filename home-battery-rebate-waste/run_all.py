@@ -1,0 +1,43 @@
+"""Run the whole analysis in order.
+
+    python run_all.py                  # steps 1-6, 8-12 and the exploratory figure
+    python run_all.py --no-exploratory # without the exploratory figure
+
+Step 7 (building the postcode totals from the regulator's large downloads) is optional and run by hand.
+
+Stops at the first step that fails. Step 6 fails if any number quoted in the
+manuscript no longer matches what the code reproduces.
+"""
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PAPER_STEPS = [
+    "src/01_build_monthly_dataset.py",
+    "src/02_wa_postcodes.py",
+    "src/03_size_step_its.py",
+    "src/04_extra_capacity_and_waste.py",
+    "src/05_figures.py",
+    "src/06_check_paper_numbers.py",
+    "src/08_cross_check_and_sensitivity.py",   # supplementary: not part of the 81-number check
+    "src/09_announcement_effect.py",           # supplementary
+    "src/10_check_against_official_statements.py",   # supplementary
+    "src/11_battery_specs_and_mass.py",              # supplementary: mass-per-kWh by brand, mass sensitivity
+    "src/12_net_carbon_outcome.py",                  # supplementary: net carbon result, payback, by state and size
+]
+EXPLORATORY_STEPS = ["exploratory/wa_vs_germany.py"]
+
+
+def main(argv):
+    steps = PAPER_STEPS + ([] if "--no-exploratory" in argv else EXPLORATORY_STEPS)
+    start = time.time()
+    for step in steps:
+        print(f"\n==> {step}", flush=True)
+        subprocess.run([sys.executable, str(ROOT / step)], check=True, cwd=ROOT)
+    print(f"\nAll {len(steps)} steps finished in {time.time() - start:.0f} s. Outputs are in results/ and figures/.")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

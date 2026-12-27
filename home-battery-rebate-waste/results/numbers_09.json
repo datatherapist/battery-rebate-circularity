@@ -1,0 +1,22 @@
+{
+ "pre_trend_per_month": 2.203571428571426,
+ "gap_mar": -1.789285714285704,
+ "gap_apr": -0.692857142857136,
+ "pre_trend_per_month_dec_signal": 2.3200000000000016,
+ "gap_dec_signal_dec": 1.399999999999995,
+ "gap_dec_signal_jan": -2.020000000000003,
+ "gap_dec_signal_feb": -2.6400000000000077,
+ "gap_dec_signal_mar": -2.460000000000008,
+ "gap_dec_signal_apr": -1.480000000000011,
+ "step_vs_dec_signal_trend": -18.70000000000001,
+ "step_dec_lo": -20.896272270433233,
+ "step_dec_hi": -16.503727729566787,
+ "step_vs_pre_announcement_trend": -17.796428571428557,
+ "step_lo": -22.502911572159277,
+ "step_hi": -13.089945570697834,
+ "share_installs_mar_apr_pct": 25.278309416921708,
+ "share_installs_apr_pct": 15.482311851191998,
+ "april_installs_over_oct_jan_average": 2.343971157697957,
+ "share_up_to_28kwh_apr_pct": 25.4,
+ "share_up_to_28kwh_may_pct": 80.2
+}

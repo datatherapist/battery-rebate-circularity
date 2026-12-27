@@ -1,0 +1,23 @@
+brand,product,chemistry,usable_kWh,weight_kg,note,source,status
+Sungrow,SBR064,LFP,6.4,89,battery stack; SBR064 includes an empty module,"Sungrow SBR064-SBR256 datasheet v4 (2024), read 2026-12-20",datasheet read
+Sungrow,SBR096,LFP,9.6,114,battery stack,"Sungrow SBR064-SBR256 datasheet v4 (2024), read 2026-12-20",datasheet read
+Sungrow,SBR128,LFP,12.8,147,battery stack,"Sungrow SBR064-SBR256 datasheet v4 (2024), read 2026-12-20",datasheet read
+Sungrow,SBR160,LFP,16.0,180,battery stack,"Sungrow SBR064-SBR256 datasheet v4 (2024), read 2026-12-20",datasheet read
+Sungrow,SBR192,LFP,19.2,213,battery stack,"Sungrow SBR064-SBR256 datasheet v4 (2024), read 2026-12-20",datasheet read
+Sungrow,SBR224,LFP,22.4,246,battery stack,"Sungrow SBR064-SBR256 datasheet v4 (2024), read 2026-12-20",datasheet read
+Sungrow,SBR256,LFP,25.6,279,battery stack,"Sungrow SBR064-SBR256 datasheet v4 (2024), read 2026-12-20",datasheet read
+Fox ESS,EQ4800-L2,LFP,9.32,83.5,battery stack; datasheet lists usable = nominal energy,"Fox ESS EQ4800 datasheet (AU) v1.3 2025-09-15, read 2026-12-20",datasheet read
+Fox ESS,EQ4800-L3,LFP,13.98,122.5,battery stack; datasheet lists usable = nominal energy,"Fox ESS EQ4800 datasheet (AU) v1.3 2025-09-15, read 2026-12-20",datasheet read
+Fox ESS,EQ4800-L4,LFP,18.64,161.5,battery stack; datasheet lists usable = nominal energy,"Fox ESS EQ4800 datasheet (AU) v1.3 2025-09-15, read 2026-12-20",datasheet read
+Fox ESS,EQ4800-L5,LFP,23.3,200.5,battery stack; datasheet lists usable = nominal energy,"Fox ESS EQ4800 datasheet (AU) v1.3 2025-09-15, read 2026-12-20",datasheet read
+Fox ESS,EQ4800-L6,LFP,27.96,239.5,battery stack; datasheet lists usable = nominal energy,"Fox ESS EQ4800 datasheet (AU) v1.3 2025-09-15, read 2026-12-20",datasheet read
+Fox ESS,EQ4800-L7,LFP,32.61,278.5,battery stack; datasheet lists usable = nominal energy,"Fox ESS EQ4800 datasheet (AU) v1.3 2025-09-15, read 2026-12-20",datasheet read
+Fox ESS,EQ4800-L8,LFP,37.27,317.5,battery stack; datasheet lists usable = nominal energy,"Fox ESS EQ4800 datasheet (AU) v1.3 2025-09-15, read 2026-12-20",datasheet read
+Fox ESS,EQ4800-L9,LFP,41.93,356.5,battery stack; datasheet lists usable = nominal energy,"Fox ESS EQ4800 datasheet (AU) v1.3 2025-09-15, read 2026-12-20",datasheet read
+GoodWe,LX F6.6-H,LFP,6.55,115,battery stack (modules plus base and control unit),"GoodWe Lynx Home F Series datasheet (AU) V2.1, read 2026-12-20",datasheet read
+GoodWe,LX F9.8-H,LFP,9.83,158,battery stack (modules plus base and control unit),"GoodWe Lynx Home F Series datasheet (AU) V2.1, read 2026-12-20",datasheet read
+GoodWe,LX F13.1-H,LFP,13.1,201,battery stack (modules plus base and control unit),"GoodWe Lynx Home F Series datasheet (AU) V2.1, read 2026-12-20",datasheet read
+GoodWe,LX F16.4-H,LFP,16.38,244,battery stack (modules plus base and control unit),"GoodWe Lynx Home F Series datasheet (AU) V2.1, read 2026-12-20",datasheet read
+Sigenergy,Sigen Battery 5.0,LFP,5.2,55,single module,Retailer listing (Krannich) found by web search 2026-12-20; usable energy from Sigenergy datasheets as quoted by search; official weight not read,"retailer listing, not verified"
+Sigenergy,Sigen Battery 8.0,LFP,7.8,70,single module,Retailer listing (Krannich) found by web search 2026-12-20; usable energy from Sigenergy datasheets as quoted by search; official weight not read,"retailer listing, not verified"
+Tesla,Powerwall 3,not read,13.5,130,"integrated 11 kW inverter, so weight is not comparable; 130 kg is from a search summary of the AU datasheet and was not on the pages read",Tesla Powerwall 3 datasheet AU 2025 (usable energy read; weight not seen),weight not verified
