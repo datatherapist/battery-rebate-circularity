@@ -1,0 +1,7 @@
+design,postcodes,groups,policy_slope,placebo_slope,difference,permutation_p,null_sd,perm_2_5,perm_97_5
+step 16 design: baseline Jul-Nov 2025; placebo Jul-Sep vs Oct-Dec 2025; shuffled within state,990,7,-0.0874,0.0375,-0.1249,5e-05,0.01704,-0.03351,0.03349
+"step 16 design, shuffled within state and two-digit postcode block",979,38,-0.03983,-0.01149,-0.02833,0.138,0.01902,-0.03705,0.03731
+non-overlapping placebo: baseline Jul-Aug 2025; placebo Sep-Oct vs Nov-Dec 2025; shuffled within state,793,6,-0.06084,0.03024,-0.09108,0.0001,0.02158,-0.04216,0.04271
+"non-overlapping placebo, shuffled within state and two-digit postcode block",782,35,-0.0137,0.01047,-0.02417,0.28025,0.02239,-0.04427,0.04337
+"non-overlapping placebo, at least 10 installations in each window, shuffled within state",1127,8,-0.03682,0.01857,-0.0554,0.0029,0.01864,-0.03699,0.03643
+"non-overlapping placebo, at least 40 installations in each window, shuffled within state",433,6,-0.09814,0.03139,-0.12953,5e-05,0.02655,-0.05179,0.05223

@@ -270,16 +270,16 @@ chk("Methods, extra capacity", "extra capacity with the May-August benchmark (GW
 chk("Methods, extra capacity", "extra capacity with the May-August benchmark, lower (GWh)", mayaug.lo_2_5, 2.01, 2)
 chk("Methods, extra capacity", "extra capacity with the May-August benchmark, upper (GWh)", mayaug.hi_97_5, 2.88, 2)
 
-chk("Table 8", "31 October files: total (GWh)", snap.loc[V_OCT, "total_GWh"], 15.83, 2)
-chk("Table 8", "31 October files: extra capacity (GWh)", snap.loc[V_OCT, "extra_capacity_GWh"], 2.39, 2)
-chk("Table 8", "31 October files: peak annual waste (thousand tonnes)", snap.loc[V_OCT, "peak_kt_per_year"], 23.97, 2)
-chk("Table 8", "31 October files: peak year", snap.loc[V_OCT, "peak_year"], 2038, 0)
-chk("Table 8", "30 November capacity: total (GWh)", snap.loc[V_NOV, "total_GWh"], 15.96, 2)
-chk("Table 8", "30 November capacity: extra capacity (GWh)", snap.loc[V_NOV, "extra_capacity_GWh"], 2.42, 2)
-chk("Table 8", "30 November capacity: peak annual waste (thousand tonnes)", snap.loc[V_NOV, "peak_kt_per_year"], 24.18, 2)
-chk("Table 8", "30 November capacity: peak year", snap.loc[V_NOV, "peak_year"], 2038, 0)
-chk("Table 8", "30 November capacity: peak year, lower", snap.loc[V_NOV, "peak_year_2_5"], 2036, 0)
-chk("Table 8", "30 November capacity: peak year, upper", snap.loc[V_NOV, "peak_year_97_5"], 2041, 0)
+chk("Table 9", "31 October files: total (GWh)", snap.loc[V_OCT, "total_GWh"], 15.83, 2)
+chk("Table 9", "31 October files: extra capacity (GWh)", snap.loc[V_OCT, "extra_capacity_GWh"], 2.39, 2)
+chk("Table 9", "31 October files: peak annual waste (thousand tonnes)", snap.loc[V_OCT, "peak_kt_per_year"], 23.97, 2)
+chk("Table 9", "31 October files: peak year", snap.loc[V_OCT, "peak_year"], 2038, 0)
+chk("Table 9", "30 November capacity: total (GWh)", snap.loc[V_NOV, "total_GWh"], 15.96, 2)
+chk("Table 9", "30 November capacity: extra capacity (GWh)", snap.loc[V_NOV, "extra_capacity_GWh"], 2.42, 2)
+chk("Table 9", "30 November capacity: peak annual waste (thousand tonnes)", snap.loc[V_NOV, "peak_kt_per_year"], 24.18, 2)
+chk("Table 9", "30 November capacity: peak year", snap.loc[V_NOV, "peak_year"], 2038, 0)
+chk("Table 9", "30 November capacity: peak year, lower", snap.loc[V_NOV, "peak_year_2_5"], 2036, 0)
+chk("Table 9", "30 November capacity: peak year, upper", snap.loc[V_NOV, "peak_year_97_5"], 2041, 0)
 chk("Results, data versions", "extra capacity, 31 October files against the report (%)", (snap.loc[V_OCT, "extra_capacity_GWh"] / snap.loc[V_REP, "extra_capacity_GWh"] - 1) * 100, 0.4, 1)
 chk("Results, data versions", "extra capacity, 30 November file against the report (%)", (snap.loc[V_NOV, "extra_capacity_GWh"] / snap.loc[V_REP, "extra_capacity_GWh"] - 1) * 100, 1.6, 1)
 chk("Results, data versions", "peak annual waste, 31 October files against the report (%)", (snap.loc[V_OCT, "peak_kt_per_year"] / snap.loc[V_REP, "peak_kt_per_year"] - 1) * 100, 3.5, 1)
@@ -343,8 +343,8 @@ chk("Results, carbon", "extra capacity at 241 kg per kWh, system view (times)", 
 chk("Methods, carbon", "full-system footprint less one standard deviation (kg per kWh)", 210 - 31, 179, 0)
 chk("Methods, carbon", "full-system footprint plus one standard deviation (kg per kWh)", 210 + 31, 241, 0)
 chk("Methods, extra capacity", "September 2026 capacity in the 31 October files (MWh)", xc.loc["2026-09", "postcode_files_MWh"], 779, 0)
-chk("Table 8", "31 October files: peak year, lower", snap.loc[V_OCT, "peak_year_2_5"], 2036, 0)
-chk("Table 8", "31 October files: peak year, upper", snap.loc[V_OCT, "peak_year_97_5"], 2041, 0)
+chk("Table 9", "31 October files: peak year, lower", snap.loc[V_OCT, "peak_year_2_5"], 2036, 0)
+chk("Table 9", "31 October files: peak year, upper", snap.loc[V_OCT, "peak_year_97_5"], 2041, 0)
 
 # Table 2: reference values and thresholds
 chk("Table 2", "P1 ratio of May-Aug means", N["p1_ratio_of_means"], 3.6, 1)
@@ -365,6 +365,88 @@ chk("Conclusions", "28-50 kWh, smallest fall across baselines (%)", -N["band_28_
 chk("Conclusions", "28-50 kWh, largest fall across baselines (%)", -N["band_28_50_change_min_pct"], 75, 0)
 chk("Conclusions", "50 kWh or more, smallest fall across baselines (%)", -N["band_50plus_change_max_pct"], 88, 0)
 chk("Conclusions", "50 kWh or more, largest fall across baselines (%)", -N["band_50plus_change_min_pct"], 92, 0)
+
+# ---- Added after the main results: cause checks (step 18) and break-even rule (step 19) --------------------
+# Break dates, national series, step-only model with Newey-West errors (Results, size; Limitations)
+pb = pd.read_csv(RESULTS / "placebo_break_dates.csv")
+pbs = pb[(pb.outcome == "average size (kWh)") & (pb["sample"] == "all 15 months")].set_index("break_month")
+chk("Results, break dates", "May 2026 step, step-only model (kWh)", N["placebo_may_step"], -17.0, 1)
+chk("Results, break dates", "May 2026 t statistic", N["placebo_may_t"], -17.1, 1)
+chk("Results, break dates", "candidate break months", N["placebo_n_candidates"], 10, 0)
+chk("Results, break dates", "rank of May by absolute t (1 = largest)", N["placebo_rank_of_may_by_abs_t"], 1, 0)
+chk("Results, break dates", "June 2026 step (kWh)", pbs.loc["2026-06", "step"], -10.9, 1)
+chk("Results, break dates", "June 2026 t", pbs.loc["2026-06", "t"], -2.3, 1)
+chk("Results, break dates", "April 2026 step (kWh)", pbs.loc["2026-04", "step"], -8.9, 1)
+chk("Results, break dates", "April 2026 t", pbs.loc["2026-04", "t"], -1.8, 1)
+chk("Results, break dates", "mean step for breaks in Oct to Dec 2025 (kWh, about 10)", pbs.loc["2025-10":"2025-12", "step"].mean(), 10, 0)
+chk("Results, break dates", "largest step in the ten months before May (kWh, absolute)", N["placebo_pre_max_abs_step"], 3.4, 1)
+chk("Results, break dates", "largest step before May is the January 2026 break (1 = yes)",
+    float(pb[(pb.outcome == "average size (kWh)") & (pb["sample"] == "before May 2026 only")].set_index("break_month").step.abs().idxmax() == "2026-01"), 1, 0)
+shr = pb[(pb.outcome == "share above 28 kWh (pp)") & (pb["sample"] == "all 15 months")].set_index("break_month")
+chk("Results, break dates", "share above 28 kWh, May step (percentage points)", shr.loc["2026-05", "step"], -62.5, 1)
+chk("Results, break dates", "share above 28 kWh, May t", shr.loc["2026-05", "t"], -18.5, 1)
+chk("Results, break dates", "ten candidates give a smallest rank-based p of", 1 / N["placebo_n_candidates"], 0.1, 1)
+
+# Table 8: permutation checks on the postcode test
+pm = pd.read_csv(RESULTS / "postcode_permutation.csv")
+chk("Table 8", "shuffles of the regressor", N["perm_shuffles"], 19999, 0)
+chk("Table 8", "smallest possible permutation p", 1 / (1 + N["perm_shuffles"]), 0.00005, 5)
+for i, (lab, npc, grp, pol, pla, dif, pshown) in enumerate((
+        ("main design, within state", 990, 7, -0.087, 0.038, -0.125, None),
+        ("main design, state and two-digit block", 979, 38, -0.040, -0.011, -0.028, 0.14),
+        ("non-overlapping placebo, within state", 793, 6, -0.061, 0.030, -0.091, None),
+        ("non-overlapping placebo, state and block", 782, 35, -0.014, 0.010, -0.024, 0.28),
+        ("non-overlapping, at least 10 installations", 1127, 8, -0.037, 0.019, -0.055, 0.003),
+        ("non-overlapping, at least 40 installations", 433, 6, -0.098, 0.031, -0.130, None))):
+    r = pm.iloc[i]
+    chk("Table 8", f"{lab}: postcodes", r["postcodes"], npc, 0)
+    chk("Table 8", f"{lab}: groups", r["groups"], grp, 0)
+    chk("Table 8", f"{lab}: policy slope", r["policy_slope"], pol, 3)
+    chk("Table 8", f"{lab}: placebo slope", r["placebo_slope"], pla, 3)
+    chk("Table 8", f"{lab}: difference", r["difference"], dif, 3)
+    if pshown is None:
+        chk("Table 8", f"{lab}: permutation p below 0.001 (1 = yes)", float(r["permutation_p"] < 0.001), 1, 0)
+    else:
+        chk("Table 8", f"{lab}: permutation p", r["permutation_p"], pshown, 3 if pshown < 0.01 else 2)
+chk("Results, postcode test", "difference in the main design, permutation (abstract and text)", N["perm_diff_s16"], -0.125, 3)
+
+# Per-state slopes and leave-one-state-out range (Results, postcode test)
+ps = pd.read_csv(RESULTS / "postcode_by_state.csv")
+q16 = ps[ps.design == "step 16 design"].set_index("state")
+for st, shown, dd in (("NSW", -0.165, 3), ("VIC", -0.168, 3), ("WA", -0.230, 3), ("QLD", -0.021, 3), ("ACT", 0.072, 3), ("SA", 0.068, 3), ("TAS", 0.109, 3)):
+    chk("Results, postcode test", f"state slope of the difference, {st}", q16.loc[st, "slope_within_state"], shown, dd)
+for st, shown in (("NSW", -7.8), ("VIC", -4.3), ("WA", -2.3)):
+    chk("Results, postcode test", f"state t statistic, {st}", q16.loc[st, "t"], shown, 1)
+chk("Results, postcode test", "Tasmania postcodes", q16.loc["TAS", "postcodes"], 10, 0)
+chk("Results, postcode test", "states with a negative slope", N["state_neg_s16"], 4, 0)
+chk("Results, postcode test", "states in the comparison", N["state_n_s16"], 7, 0)
+chk("Results, postcode test", "exact sign test p", N["state_sign_p_s16"], 1.0, 1)
+chk("Results, postcode test", "non-overlapping placebo: states with a negative slope", N["state_neg_np"], 5, 0)
+chk("Results, postcode test", "non-overlapping placebo: states in the comparison", N["state_n_np"], 6, 0)
+chk("Results, postcode test", "non-overlapping placebo: exact sign test p", N["state_sign_p_np"], 0.22, 2)
+chk("Results, postcode test", "leave-one-state-out, most negative slope", N["loo_min_s16"], -0.142, 3)
+chk("Results, postcode test", "leave-one-state-out, least negative slope", N["loo_max_s16"], -0.079, 3)
+
+# Break-even footprints and the use of capacity above the usable size (Table 6, last four rows; Results, carbon)
+chk("Table 6", "break-even footprint, extra capacity, household view (kg CO2e per kWh)", N["half_footprint_extra_hh"], 190, -1)
+chk("Table 6", "break-even footprint, extra capacity, system view (kg CO2e per kWh)", N["half_footprint_extra_sys"], 41, 0)
+chk("Table 6", "break-even footprint, all batteries, household view (kg CO2e per kWh)", N["half_footprint_fleet_hh"], 570, -1)
+chk("Table 6", "break-even footprint, all batteries, system view (kg CO2e per kWh)", N["half_footprint_fleet_sys"], 160, -1)
+chk("Table 6", "phi for half of draws at 62 kg, household view", N["phi_half_62_hh"], 0.05, 2)
+chk("Table 6", "phi for half of draws at 62 kg, system view", N["phi_half_62_sys"], 0.18, 2)
+chk("Table 6", "phi for half of draws at 210 kg, household view", N["phi_half_210_hh"], 0.16, 2)
+chk("Table 6", "phi for half of draws at 210 kg, system view", N["phi_half_210_sys"], 0.64, 2)
+chk("Results, carbon", "break-even 190 lies within one standard deviation of 210 (1 = yes)", float(179 <= N["half_footprint_extra_hh"] <= 241), 1, 0)
+chk("Results, carbon", "phi of 0.64 against the top of the assumed range of 0.3 (times, more than 2)", float(N["phi_half_210_sys"] / 0.3 > 2), 1, 0)
+ut = pd.read_csv(RESULTS / "net_carbon_usefulness_threshold.csv")
+ut["phi"] = ut.phi.round(1)
+UT = ut.set_index(["phi", "footprint_kg_per_kWh", "view"]).sort_index()
+chk("Results, carbon", "phi 0.3 at 210 kg: household-view draws repaid (%)", UT.loc[(0.3, 210, "household view"), "share_of_draws_repaid_pct"], 99, 0)
+chk("Results, carbon", "phi 0.3 at 210 kg: system-view draws repaid (%)", UT.loc[(0.3, 210, "system view"), "share_of_draws_repaid_pct"], 15, 0)
+chk("Results, carbon", "no use above the usable size at 62 kg: household return (times)", UT.loc[(0.0, 62, "household view"), "return_median"], 0.41, 2)
+chk("Results, carbon", "no use above the usable size at 62 kg: system return (times)", UT.loc[(0.0, 62, "system view"), "return_median"], 0.11, 2)
+chk("Results, carbon", "full use above the usable size at 62 kg: system return (times, about five)", UT.loc[(1.0, 62, "system view"), "return_median"], 5, 0)
+chk("Results, carbon", "mean of the assumed usable size S* (kWh)", (8 + 16) / 2, 12, 0)
 
 T = pd.DataFrame(rows)
 T.to_csv(RESULTS / "paper_numbers_check.csv", index=False)

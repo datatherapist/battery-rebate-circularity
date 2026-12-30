@@ -1,0 +1,14 @@
+design,state,postcodes,slope_within_state,se,t,slope_leaving_this_state_out
+step 16 design,ACT,18,0.0719,0.1483,0.4845,-0.1272
+step 16 design,NSW,320,-0.1646,0.0211,-7.8118,-0.0791
+step 16 design,QLD,179,-0.0211,0.0444,-0.4749,-0.1422
+step 16 design,SA,137,0.0676,0.0654,1.0336,-0.1409
+step 16 design,TAS,10,0.1089,0.21,0.5188,-0.126
+step 16 design,VIC,228,-0.1683,0.0387,-4.349,-0.1141
+step 16 design,WA,98,-0.2296,0.101,-2.2742,-0.1218
+non-overlapping placebo,ACT,16,0.3924,0.1116,3.517,-0.1012
+non-overlapping placebo,NSW,256,-0.1073,0.0311,-3.4461,-0.0789
+non-overlapping placebo,QLD,144,-0.0386,0.0536,-0.721,-0.101
+non-overlapping placebo,SA,117,-0.0184,0.0549,-0.3349,-0.1036
+non-overlapping placebo,VIC,177,-0.1794,0.0495,-3.6246,-0.0671
+non-overlapping placebo,WA,83,-0.1874,0.1204,-1.5566,-0.0879

@@ -218,16 +218,16 @@ Table 6,"extra capacity: share of draws with a net benefit, system (%)",37.0,37.
 "Methods, extra capacity",extra capacity with the May-August benchmark (GWh),2.45,2.446,yes
 "Methods, extra capacity","extra capacity with the May-August benchmark, lower (GWh)",2.01,2.006,yes
 "Methods, extra capacity","extra capacity with the May-August benchmark, upper (GWh)",2.88,2.884,yes
-Table 8,31 October files: total (GWh),15.83,15.827,yes
-Table 8,31 October files: extra capacity (GWh),2.39,2.391,yes
-Table 8,31 October files: peak annual waste (thousand tonnes),23.97,23.972,yes
-Table 8,31 October files: peak year,2038.0,2038.0,yes
-Table 8,30 November capacity: total (GWh),15.96,15.963,yes
-Table 8,30 November capacity: extra capacity (GWh),2.42,2.419,yes
-Table 8,30 November capacity: peak annual waste (thousand tonnes),24.18,24.176,yes
-Table 8,30 November capacity: peak year,2038.0,2038.0,yes
-Table 8,"30 November capacity: peak year, lower",2036.0,2036.0,yes
-Table 8,"30 November capacity: peak year, upper",2041.0,2041.0,yes
+Table 9,31 October files: total (GWh),15.83,15.827,yes
+Table 9,31 October files: extra capacity (GWh),2.39,2.391,yes
+Table 9,31 October files: peak annual waste (thousand tonnes),23.97,23.972,yes
+Table 9,31 October files: peak year,2038.0,2038.0,yes
+Table 9,30 November capacity: total (GWh),15.96,15.963,yes
+Table 9,30 November capacity: extra capacity (GWh),2.42,2.419,yes
+Table 9,30 November capacity: peak annual waste (thousand tonnes),24.18,24.176,yes
+Table 9,30 November capacity: peak year,2038.0,2038.0,yes
+Table 9,"30 November capacity: peak year, lower",2036.0,2036.0,yes
+Table 9,"30 November capacity: peak year, upper",2041.0,2041.0,yes
 "Results, data versions","extra capacity, 31 October files against the report (%)",0.4,0.378,yes
 "Results, data versions","extra capacity, 30 November file against the report (%)",1.6,1.553,yes
 "Results, data versions","peak annual waste, 31 October files against the report (%)",3.5,3.497,yes
@@ -354,8 +354,8 @@ Limitations,extra capacity household return with 60% added to the footprint (tim
 "Methods, carbon",full-system footprint less one standard deviation (kg per kWh),179.0,179.0,yes
 "Methods, carbon",full-system footprint plus one standard deviation (kg per kWh),241.0,241.0,yes
 "Methods, extra capacity",September 2026 capacity in the 31 October files (MWh),779.0,778.5,yes
-Table 8,"31 October files: peak year, lower",2036.0,2036.0,yes
-Table 8,"31 October files: peak year, upper",2041.0,2041.0,yes
+Table 9,"31 October files: peak year, lower",2036.0,2036.0,yes
+Table 9,"31 October files: peak year, upper",2041.0,2041.0,yes
 Table 2,P1 ratio of May-Aug means,3.6,3.618,yes
 Table 2,P1 lowest monthly ratio,3.0,3.01,yes
 Table 2,P1 highest monthly ratio (threshold),4.0,3.985,yes
@@ -372,3 +372,91 @@ Conclusions,"28-50 kWh, smallest fall across baselines (%)",64.0,63.9,yes
 Conclusions,"28-50 kWh, largest fall across baselines (%)",75.0,74.7,yes
 Conclusions,"50 kWh or more, smallest fall across baselines (%)",88.0,88.2,yes
 Conclusions,"50 kWh or more, largest fall across baselines (%)",92.0,92.4,yes
+"Results, break dates","May 2026 step, step-only model (kWh)",-17.0,-16.967,yes
+"Results, break dates",May 2026 t statistic,-17.1,-17.099,yes
+"Results, break dates",candidate break months,10.0,10.0,yes
+"Results, break dates",rank of May by absolute t (1 = largest),1.0,1.0,yes
+"Results, break dates",June 2026 step (kWh),-10.9,-10.922,yes
+"Results, break dates",June 2026 t,-2.3,-2.282,yes
+"Results, break dates",April 2026 step (kWh),-8.9,-8.947,yes
+"Results, break dates",April 2026 t,-1.8,-1.79,yes
+"Results, break dates","mean step for breaks in Oct to Dec 2025 (kWh, about 10)",10.0,10.2,yes
+"Results, break dates","largest step in the ten months before May (kWh, absolute)",3.4,3.361,yes
+"Results, break dates",largest step before May is the January 2026 break (1 = yes),1.0,1.0,yes
+"Results, break dates","share above 28 kWh, May step (percentage points)",-62.5,-62.481,yes
+"Results, break dates","share above 28 kWh, May t",-18.5,-18.49,yes
+"Results, break dates",ten candidates give a smallest rank-based p of,0.1,0.1,yes
+Table 8,shuffles of the regressor,19999.0,19999.0,yes
+Table 8,smallest possible permutation p,5e-05,5e-05,yes
+Table 8,"main design, within state: postcodes",990.0,990.0,yes
+Table 8,"main design, within state: groups",7.0,7.0,yes
+Table 8,"main design, within state: policy slope",-0.087,-0.0874,yes
+Table 8,"main design, within state: placebo slope",0.038,0.0375,yes
+Table 8,"main design, within state: difference",-0.125,-0.1249,yes
+Table 8,"main design, within state: permutation p below 0.001 (1 = yes)",1.0,1.0,yes
+Table 8,"main design, state and two-digit block: postcodes",979.0,979.0,yes
+Table 8,"main design, state and two-digit block: groups",38.0,38.0,yes
+Table 8,"main design, state and two-digit block: policy slope",-0.04,-0.03983,yes
+Table 8,"main design, state and two-digit block: placebo slope",-0.011,-0.01149,yes
+Table 8,"main design, state and two-digit block: difference",-0.028,-0.02833,yes
+Table 8,"main design, state and two-digit block: permutation p",0.14,0.138,yes
+Table 8,"non-overlapping placebo, within state: postcodes",793.0,793.0,yes
+Table 8,"non-overlapping placebo, within state: groups",6.0,6.0,yes
+Table 8,"non-overlapping placebo, within state: policy slope",-0.061,-0.06084,yes
+Table 8,"non-overlapping placebo, within state: placebo slope",0.03,0.03024,yes
+Table 8,"non-overlapping placebo, within state: difference",-0.091,-0.09108,yes
+Table 8,"non-overlapping placebo, within state: permutation p below 0.001 (1 = yes)",1.0,1.0,yes
+Table 8,"non-overlapping placebo, state and block: postcodes",782.0,782.0,yes
+Table 8,"non-overlapping placebo, state and block: groups",35.0,35.0,yes
+Table 8,"non-overlapping placebo, state and block: policy slope",-0.014,-0.0137,yes
+Table 8,"non-overlapping placebo, state and block: placebo slope",0.01,0.01047,yes
+Table 8,"non-overlapping placebo, state and block: difference",-0.024,-0.02417,yes
+Table 8,"non-overlapping placebo, state and block: permutation p",0.28,0.2802,yes
+Table 8,"non-overlapping, at least 10 installations: postcodes",1127.0,1127.0,yes
+Table 8,"non-overlapping, at least 10 installations: groups",8.0,8.0,yes
+Table 8,"non-overlapping, at least 10 installations: policy slope",-0.037,-0.03682,yes
+Table 8,"non-overlapping, at least 10 installations: placebo slope",0.019,0.01857,yes
+Table 8,"non-overlapping, at least 10 installations: difference",-0.055,-0.0554,yes
+Table 8,"non-overlapping, at least 10 installations: permutation p",0.003,0.0029,yes
+Table 8,"non-overlapping, at least 40 installations: postcodes",433.0,433.0,yes
+Table 8,"non-overlapping, at least 40 installations: groups",6.0,6.0,yes
+Table 8,"non-overlapping, at least 40 installations: policy slope",-0.098,-0.09814,yes
+Table 8,"non-overlapping, at least 40 installations: placebo slope",0.031,0.03139,yes
+Table 8,"non-overlapping, at least 40 installations: difference",-0.13,-0.12953,yes
+Table 8,"non-overlapping, at least 40 installations: permutation p below 0.001 (1 = yes)",1.0,1.0,yes
+"Results, postcode test","difference in the main design, permutation (abstract and text)",-0.125,-0.1249,yes
+"Results, postcode test","state slope of the difference, NSW",-0.165,-0.1646,yes
+"Results, postcode test","state slope of the difference, VIC",-0.168,-0.1683,yes
+"Results, postcode test","state slope of the difference, WA",-0.23,-0.2296,yes
+"Results, postcode test","state slope of the difference, QLD",-0.021,-0.0211,yes
+"Results, postcode test","state slope of the difference, ACT",0.072,0.0719,yes
+"Results, postcode test","state slope of the difference, SA",0.068,0.0676,yes
+"Results, postcode test","state slope of the difference, TAS",0.109,0.1089,yes
+"Results, postcode test","state t statistic, NSW",-7.8,-7.812,yes
+"Results, postcode test","state t statistic, VIC",-4.3,-4.349,yes
+"Results, postcode test","state t statistic, WA",-2.3,-2.274,yes
+"Results, postcode test",Tasmania postcodes,10.0,10.0,yes
+"Results, postcode test",states with a negative slope,4.0,4.0,yes
+"Results, postcode test",states in the comparison,7.0,7.0,yes
+"Results, postcode test",exact sign test p,1.0,1.0,yes
+"Results, postcode test",non-overlapping placebo: states with a negative slope,5.0,5.0,yes
+"Results, postcode test",non-overlapping placebo: states in the comparison,6.0,6.0,yes
+"Results, postcode test",non-overlapping placebo: exact sign test p,0.22,0.2188,yes
+"Results, postcode test","leave-one-state-out, most negative slope",-0.142,-0.14225,yes
+"Results, postcode test","leave-one-state-out, least negative slope",-0.079,-0.07911,yes
+Table 6,"break-even footprint, extra capacity, household view (kg CO2e per kWh)",190.0,189.73,yes
+Table 6,"break-even footprint, extra capacity, system view (kg CO2e per kWh)",41.0,40.69,yes
+Table 6,"break-even footprint, all batteries, household view (kg CO2e per kWh)",570.0,573.04,yes
+Table 6,"break-even footprint, all batteries, system view (kg CO2e per kWh)",160.0,155.98,yes
+Table 6,"phi for half of draws at 62 kg, household view",0.05,0.0497,yes
+Table 6,"phi for half of draws at 62 kg, system view",0.18,0.183,yes
+Table 6,"phi for half of draws at 210 kg, household view",0.16,0.1635,yes
+Table 6,"phi for half of draws at 210 kg, system view",0.64,0.642,yes
+"Results, carbon",break-even 190 lies within one standard deviation of 210 (1 = yes),1.0,1.0,yes
+"Results, carbon","phi of 0.64 against the top of the assumed range of 0.3 (times, more than 2)",1.0,1.0,yes
+"Results, carbon",phi 0.3 at 210 kg: household-view draws repaid (%),99.0,99.11,yes
+"Results, carbon",phi 0.3 at 210 kg: system-view draws repaid (%),15.0,14.71,yes
+"Results, carbon",no use above the usable size at 62 kg: household return (times),0.41,0.406,yes
+"Results, carbon",no use above the usable size at 62 kg: system return (times),0.11,0.109,yes
+"Results, carbon","full use above the usable size at 62 kg: system return (times, about five)",5.0,5.24,yes
+"Results, carbon",mean of the assumed usable size S* (kWh),12.0,12.0,yes

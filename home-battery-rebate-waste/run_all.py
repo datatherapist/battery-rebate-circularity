@@ -1,6 +1,6 @@
 """Run the whole analysis in order.
 
-    python run_all.py                  # steps 1-4, 13, 14, 12, 16, 17, 8, 6, then 9-11 and the exploratory figure
+    python run_all.py                  # steps 1-4, 13, 14, 12, 16, 17, 8, 18, 19, 6, then 9-11 and the exploratory figure
     python run_all.py --no-exploratory # without the exploratory figure
 
 Steps 7 and 15 (building the postcode totals from the regulator's large downloads) and the folder form of step 16 are
@@ -25,7 +25,9 @@ PAPER_STEPS = [
     "src/12_net_carbon_outcome.py",                  # operational carbon (Table 6); before the number check
     "src/16_postcode_test.py",                       # postcode test (Table 7), from the committed postcode windows
     "src/17_prediction_thresholds.py",               # reference values and thresholds for Table 2
-    "src/08_cross_check_and_sensitivity.py",         # later data versions (Table 8), benchmark range; before the number check
+    "src/08_cross_check_and_sensitivity.py",         # later data versions (Table 9), benchmark range; before the number check
+    "src/18_cause_tests.py",                         # break-date, permutation and per-state checks (Table 8); before the number check
+    "src/19_carbon_breakeven.py",                    # break-even footprints and use of capacity (Table 6); needs step 12; before the number check
     "src/06_check_paper_numbers.py",
     "src/09_announcement_effect.py",           # supplementary
     "src/10_check_against_official_statements.py",   # supplementary

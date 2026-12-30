@@ -13,7 +13,7 @@ Authors: [to be completed]. Repository URL and archive DOI: [to be added on rele
 3. Estimates the change in average battery size and in the share of batteries above 28 kWh when the rebate tiers started on 1 May 2026 (interrupted time series, Newey-West standard errors, 2 lags, t distribution), plus a two-step model for January and May and a comparison of April with May.
 4. Estimates the extra capacity installed because of the earlier rules, its carbon and mass, and when it retires (Weibull cohorts, Monte Carlo).
 5. Counts installations by size band, tests how the timing result depends on the spread of battery lifetimes, and draws the manuscript's eight figures (steps 13 and 14).
-6. Compares every number quoted in the manuscript (373 of them, including every table) with what the code reproduces.
+6. Compares every number quoted in the manuscript (461 of them, including every table) with what the code reproduces.
 7. (Optional) builds national monthly totals from the regulator's two postcode files.
 8. Cross-checks the report against those later files and tests how much the results change.
 9. Measures the announcement effect: what buyers did between the first signal (15 December 2025), the published tiers (17 February 2026) and the rule change (1 May 2026), which we treat as a consumer mindset shift caused by the regulation.
@@ -21,8 +21,10 @@ Authors: [to be completed]. Repository URL and archive DOI: [to be added on rele
 11. Compares battery weight per kWh across brands (datasheets) and tests the mass assumption.
 12. Estimates the operational carbon of the batteries (household and system views), its payback by state and size, and its sensitivity (manuscript Table 6).
 13. Tests, across postcodes, whether those that bought larger systems before the announcement fell furthest, against a placebo period and with a wild cluster bootstrap (step 16, manuscript Table 7).
-14. Recomputes the extra capacity and the retirement peak with later versions of the regulator's data (steps 8 and 15, manuscript Table 8), and repeats the carbon result at the full-system manufacturing footprint (step 12, Table 6).
+14. Recomputes the extra capacity and the retirement peak with later versions of the regulator's data (steps 8 and 15, manuscript Table 9), and repeats the carbon result at the full-system manufacturing footprint (step 12, Table 6).
 15. Derives the reference values and thresholds of the 2027 predictions from the series (step 17, Table 2).
+16. Probes the cause of the size response (step 18, manuscript Table 8 and the break-date comparison): the step in average size with the break placed in each month; a permutation test of the postcode result within states and within two-digit postcode blocks; per-state slopes. These checks are exploratory and were added after the main results.
+17. Turns the carbon result into a rule (step 19, Table 6): the manufacturing footprint at which half of the draws repay their carbon, and how much capacity above the usable size households must cycle for that to happen.
 
 ## Quick start
 
@@ -69,9 +71,9 @@ Everything runs in 20 to 30 seconds on a laptop. Python 3.13 with the versions i
 | 2 | `src/02_wa_postcodes.py` | `data/raw/cer_wa_postcode_battery_capacity_kWh.csv`, Figure 3.1 file | `results/wa_postcode_summary.csv` |
 | 3 | `src/03_size_step_its.py` | step 1 table, `data/raw/qcmr-q3-2026-figure-3-6.csv` | `rebate_certificates.csv`, `its_size_step.csv`, `its_two_step.csv`, `state_ratios.csv`, `paper_monthly_data.csv` |
 | 4 | `src/04_extra_capacity_and_waste.py` | step 1 table | `paper_monte_carlo_results.csv` (Table 1 and the timing results), `retirement_scenarios_fixed.csv`, `retirement_curves_12y.csv`, `waste_kt_by_year.csv` |
-| 6 | `src/06_check_paper_numbers.py` | `results/numbers_*.json`, the tables from steps 8, 12, 13, 16 and 17, `data/raw/grid_emission_factors_nga.csv` | `results/paper_numbers_check.csv` |
+| 6 | `src/06_check_paper_numbers.py` | `results/numbers_*.json`, the tables from steps 8, 12, 13, 16, 17, 18 and 19, `data/raw/grid_emission_factors_nga.csv` | `results/paper_numbers_check.csv` |
 | 7 (optional) | `src/07_derive_postcode_totals.py <folder>` | the two national postcode CSV files from the regulator | `data/raw/cer_national_monthly_from_postcode_files.csv` |
-| 8 | `src/08_cross_check_and_sensitivity.py` | step 1 table, the step 7 and step 15 files | `cross_check_postcode_vs_report.csv`, `sensitivity_postcode_snapshot.csv` (manuscript Table 8), `sensitivity_benchmark_range.csv` |
+| 8 | `src/08_cross_check_and_sensitivity.py` | step 1 table, the step 7 and step 15 files | `cross_check_postcode_vs_report.csv`, `sensitivity_postcode_snapshot.csv` (manuscript Table 9), `sensitivity_benchmark_range.csv` |
 | 9 | `src/09_announcement_effect.py` | step 1 table, the step 7 file | `announcement_effect.csv`, `numbers_09.json` |
 | 10 | `src/10_check_against_official_statements.py` | step 1 table, the step 7 file, Figure 3.6 file | `official_benchmarks.csv` |
 | 11 | `src/11_battery_specs_and_mass.py` | `data/raw/battery_product_specs.csv` (typed from datasheets), step 1 table | `battery_kg_per_kwh_by_brand.csv`, `mass_sensitivity.csv` |
@@ -81,6 +83,8 @@ Everything runs in 20 to 30 seconds on a laptop. Python 3.13 with the versions i
 | 15 (optional) | `src/15_derive_later_postcode_capacity.py <workbook>` | the regulator's capacity workbook as at 30 November 2026 | `data/raw/cer_national_monthly_capacity_later_version.csv` |
 | 16 | `src/16_postcode_test.py [<folder>]` | `data/raw/cer_postcode_windows.csv` (built from the two 31 October postcode CSV files when a folder is given) | `results/postcode_test.csv`, `numbers_16.json` (manuscript Table 7) |
 | 17 | `src/17_prediction_thresholds.py` | step 1 table | `prediction_thresholds.csv`, `numbers_17.json` (manuscript Table 2) |
+| 18 | `src/18_cause_tests.py` | step 1 table, `data/raw/cer_postcode_windows.csv` | `placebo_break_dates.csv`, `postcode_permutation.csv`, `postcode_by_state.csv`, `numbers_18.json` (manuscript Table 8, size results, Limitations) |
+| 19 | `src/19_carbon_breakeven.py` | the model of step 12 (read from `src/12_net_carbon_outcome.py`), step 1 table, `data/raw/grid_emission_factors_nga.csv` | `net_carbon_breakeven_footprint.csv`, `net_carbon_breakeven_footprint_half.csv`, `net_carbon_usefulness_threshold.csv`, `numbers_19.json` (manuscript Table 6, last four rows) |
 | exploratory | `exploratory/wa_vs_germany.py` | `exploratory/inputs_wa_vs_germany.csv` | `results/exploratory_wa_vs_germany_home_batteries.csv`, `figures/exploratory_wa_vs_germany_home_batteries.png` |
 
 Files in `results/` and `figures/` are regenerated each run and can be deleted.

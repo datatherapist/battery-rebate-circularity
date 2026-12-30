@@ -76,13 +76,13 @@ Code locations are given as `file:step`. The numbers quoted here come from `resu
 
 ## 6. How much do the data revisions matter?
 
-Steps 8 and 15 rerun the Monte Carlo with the regulator's later numbers (`results/sensitivity_postcode_snapshot.csv`; manuscript Table 8). Medians:
+Steps 8 and 15 rerun the Monte Carlo with the regulator's later numbers (`results/sensitivity_postcode_snapshot.csv`; manuscript Table 9). Medians:
 
 | Version | Fleet (GWh) | Extra capacity (GWh) | Extra mass (kt) | Fleet mass (kt) | Peak waste (kt/yr) | Peak year (95% range) |
 |---|---|---|---|---|---|---|
 | Report, as used in the manuscript (15 months to September 2026) | 15.29 | 2.38 | 29.4 | 189.6 | 23.16 | 2038 (2036-2041) |
-| 31 Oct 2026 postcode files: size = capacity / installations (Table 8) | 15.83 | 2.39 | 29.5 | 196.3 | 23.97 | 2038 (2036-2041) |
-| 30 Nov 2026 capacity workbook, 31 Oct installations (Table 8) | 15.96 | 2.42 | 29.9 | 198.0 | 24.18 | 2038 (2036-2041) |
+| 31 Oct 2026 postcode files: size = capacity / installations (Table 9) | 15.83 | 2.39 | 29.5 | 196.3 | 23.97 | 2038 (2036-2041) |
+| 30 Nov 2026 capacity workbook, 31 Oct installations (Table 9) | 15.96 | 2.42 | 29.9 | 198.0 | 24.18 | 2038 (2036-2041) |
 | Exploratory: files with report sizes and file installations, same 15 months | 15.83 | 2.40 | 29.6 | 196.3 | 23.97 | 2038 (2036-2041) |
 | Exploratory: files, 16 months to October (October incomplete) | 16.24 | 2.40 | 29.6 | 201.5 | 24.59 | 2039 (2036-2041) |
 
@@ -120,3 +120,14 @@ Steps 8 and 15 rerun the Monte Carlo with the regulator's later numbers (`result
 | F3 | **Postcode test sample and rules** | Postcodes with at least 20 installations in every window (990), seven states, Northern Territory dropped (one qualifying postcode) | Assumed | The 20-installation rule was set before any slope was seen. The five-postcode rule for states was added after the first run. |
 | F4 | **Postcode test inference** | Stacked regression, state-by-period fixed effects, CR1 cluster errors, wild cluster bootstrap (Webb weights, null imposed, 9,999 draws) | Assumed | Only seven state clusters, so the bootstrap p (0.16) is the safer reading than the CR1 p (0.01). |
 | F5 | **Thresholds for the 2027 predictions** | P1 above 4.0, P2 below 24.8 kWh, P3 below 29.2%, P4 within 25% | Derived from the May to September 2026 series | A prediction counts as met only if the observed value lies beyond the whole range of the reference months. Written 27 December 2026; to be registered before the March 2027 data are published. |
+
+## 10. Added on 30 December 2026 (checks of cause, carbon break-even and the solar precedent)
+
+| # | Assumption or choice | Value | Status | Effect |
+|---|---|---|---|---|
+| G1 | **Break-date comparison** (step 18) | Step-only model with Newey-West errors (2 lags), break placed in each month from October 2025 to July 2026 | Exploratory, added after the main results | May 2026 gives the largest step (-17.0 kWh, t = -17.1). Months next to May also take in part of the May fall, and early breaks give positive steps because size rises until April. With ten candidates the smallest rank-based p is 0.1, so this describes the series and does not test it. It cannot separate the tiers from another change on 1 May. |
+| G2 | **Permutation test of the postcode result** (step 18) | 19,999 shuffles of the regressor among postcodes within a state, or within a state and two-digit postcode block; seed SEED + 18; two-sided; p = (1 + count) / (1 + shuffles) | Exploratory | Treats postcodes within a group as exchangeable and ignores clustering, so it is less conservative than the wild bootstrap (7 clusters) and is not a substitute for it. Within states the main difference (-0.125) lies beyond every shuffle; with state-by-block fixed effects it falls to -0.028 (p = 0.14). |
+| G3 | **Per-state slopes and leave-one-state-out** (step 18) | OLS slope of the difference within each state; sign test exact two-sided | Exploratory | Four of seven states are negative (p = 1.0); the pooled slope stays between -0.142 and -0.079 when any one state is left out, but New South Wales and Victoria carry most of it. |
+| G4 | **Break-even footprint** (step 19) | Footprint grid 20 to 750 kg CO2e per kWh with the 12% lognormal spread kept; same 50,000 draws as step 12; break-even = footprint at which half of the draws repay | Derived from the step 12 model | Extra capacity: about 190 (household view) and 41 (system view); fleet: about 570 and 160. The footprint is not observed, so the carbon sign is conditional on it. |
+| G5 | **Use of capacity above the usable size** (step 19) | phi fixed at 0, 0.1 ... 1.0 with all other inputs drawn as in step 12; assumed range in the main results 0 to 0.3 | Assumed, no measured throughput found | At 210 kg half of the draws repay at phi = 0.16 (household view) and 0.64 (system view). The system view needs more than twice the top of the assumed range. |
+| G6 | **Solar precedent for lifetimes** | Tan et al. 2022 (model) and Salim et al. 2023 (survey of 44 installers) | Read through a summary, not in full; figures to be checked against the texts | Suggests lifetimes shorter than the 25-year standard and spread over years. Neither concerns batteries, so the waste remains a scenario. |
