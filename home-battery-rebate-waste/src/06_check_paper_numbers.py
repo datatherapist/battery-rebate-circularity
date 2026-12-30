@@ -448,6 +448,63 @@ chk("Results, carbon", "no use above the usable size at 62 kg: system return (ti
 chk("Results, carbon", "full use above the usable size at 62 kg: system return (times, about five)", UT.loc[(1.0, 62, "system view"), "return_median"], 5, 0)
 chk("Results, carbon", "mean of the assumed usable size S* (kWh)", (8 + 16) / 2, 12, 0)
 
+# ---- Added for the outside evidence: published footprints (step 20) and field anchors (step 21) ------------
+# Extra capacity at published footprints (Results, carbon). 58 and 92 kg: Degen et al. 2025; 210: Fett et al. 2023;
+# 226: Jasper et al. 2022 as converted in step 20. The 62 kg rows are checked against Table 6 above.
+for kg, ret_hh, sh_hh, ret_sys, sh_sys in [(58, 3.3, 90, 0.70, 40), (92, 2.1, 79, 0.44, 24), (226, 0.84, 39, 0.18, 2)]:
+    chk("Results, published footprints", f"extra capacity at {kg} kg: household return (times)", N[f"extra_hh_{kg}_return"], ret_hh, 2 if ret_hh < 1 else 1)
+    chk("Results, published footprints", f"extra capacity at {kg} kg: household share of draws repaid (%)", N[f"extra_hh_{kg}_share"], sh_hh, 0)
+    chk("Results, published footprints", f"extra capacity at {kg} kg: system return (times)", N[f"extra_sys_{kg}_return"], ret_sys, 2)
+    chk("Results, published footprints", f"extra capacity at {kg} kg: system share of draws repaid (%)", N[f"extra_sys_{kg}_share"], sh_sys, 0)
+chk("Results, published footprints", "the 62 kg household return agrees with Table 6 (times)", N["extra_hh_62_return"], 3.1, 1)
+chk("Results, published footprints", "the 210 kg household return agrees with Table 6 (times)", N["extra_hh_210_return"], 0.90, 2)
+chk("Results, published footprints", "fleet at 58 kg: system return (times)", N["fleet_sys_58_return"], 2.7, 1)
+chk("Results, published footprints", "fleet at 58 kg: system share of draws repaid (%)", N["fleet_sys_58_share"], 74, 0)
+chk("Results, published footprints", "system-view break-even below the lowest published footprint (1 = yes)", N["system_view_breakeven_below_all_published"], 1, 0)
+chk("Results, published footprints", "household-view break-even inside the published range (1 = yes)", N["household_breakeven_inside_published_range"], 1, 0)
+chk("Results, published footprints", "lowest published footprint (kg CO2e per kWh)", N["lowest_published_footprint"], 58, 0)
+chk("Methods, carbon", "Jasper et al. 2022 converted: 31 g per delivered kWh x 7,300 cycles (kg per kWh)", 31 * 7300 / 1000, 226, 0)
+chk("Methods, carbon", "Jasper conversion in the repository (kg per kWh)", N["jasper_upper_bound_kg_per_kWh"], 226, 0)
+
+# Early-retirement scenario anchored on field ageing (Results, retirement; Discussion; Limitations)
+chk("Results, field anchor", "life lower bound: 20 points at 3 points a year (years)", N["life_lo_years"], 6.7, 1)
+chk("Results, field anchor", "life upper bound: 20 points at 2 points a year (years)", N["life_hi_years"], 10, 0)
+chk("Results, field anchor", "peak year, mean life 7 years, shape 4", N["peak_year_L7_k4"], 2033, 0)
+chk("Results, field anchor", "peak annual volume, mean life 7 years, shape 4 (GWh)", N["peak_GWh_L7_k4"], 2.95, 2)
+chk("Results, field anchor", "peak year, mean life 8 years, shape 4", N["peak_year_L8_k4"], 2034, 0)
+chk("Results, field anchor", "peak annual volume, mean life 8 years, shape 4 (GWh)", N["peak_GWh_L8_k4"], 2.59, 2)
+chk("Results, field anchor", "peak year, mean life 9 years, shape 4", N["peak_year_L9_k4"], 2035, 0)
+chk("Results, field anchor", "peak annual volume, mean life 9 years, shape 4 (GWh)", N["peak_GWh_L9_k4"], 2.31, 2)
+chk("Results, field anchor", "field-anchored peak, median (GWh a year)", N["mc_peak_GWh_median"], 2.77, 2)
+chk("Results, field anchor", "field-anchored peak, lower end (GWh a year)", N["mc_peak_GWh_lo"], 1.80, 2)
+chk("Results, field anchor", "field-anchored peak, upper end (GWh a year)", N["mc_peak_GWh_hi"], 4.05, 2)
+chk("Results, field anchor", "field-anchored peak year, median", N["mc_peak_year_median"], 2034, 0)
+chk("Results, field anchor", "field-anchored peak year, lower end", N["mc_peak_year_lo"], 2033, 0)
+chk("Results, field anchor", "field-anchored peak year, upper end", N["mc_peak_year_hi"], 2036, 0)
+chk("Results, field anchor", "main-model peak, median (GWh a year)", N["peak_gwh_yr_med"], 1.87, 2)
+chk("Results, field anchor", "main-model peak year, median", N["peak_year_med"], 2038, 0)
+chk("Results, field anchor", "field-anchored peak above the main model (%)", (N["mc_peak_GWh_median"] / N["peak_gwh_yr_med"] - 1) * 100, 48, 0)
+chk("Results, field anchor", "years earlier than the main model", N["peak_year_med"] - N["mc_peak_year_median"], 4, 0)
+
+# Outside size series (Results, cause): German level and the second Australian source
+chk("Results, outside series", "Germany, average new home battery, 2022 (kWh)", N["de_2022"], 8.8, 1)
+chk("Results, outside series", "Germany, average new home battery, 2025, derived (kWh)", N["de_2025"], 8.3, 1)
+chk("Results, outside series", "Australia July 2025 over Germany 2025 (times)", N["au_jul25_over_de"], 2.1, 1)
+chk("Results, outside series", "Australia April 2026 over Germany 2025 (times)", N["au_apr_over_de"], 4.4, 1)
+chk("Results, outside series", "Australia May 2026 over Germany 2025 (times)", N["au_may_over_de"], 2.6, 1)
+chk("Results, outside series", "SunWiz average size April 2026 (kWh)", N["sunwiz_apr"], 44, 0)
+chk("Results, outside series", "SunWiz average size May 2026 (kWh)", N["sunwiz_may"], 38, 0)
+chk("Results, outside series", "SunWiz average size June 2026 (kWh)", N["sunwiz_jun"], 26.2, 1)
+chk("Results, outside series", "SunWiz change April to June (kWh)", N["sunwiz_apr_to_jun"], -17.8, 1)
+chk("Results, outside series", "regulator change April to May (kWh)", N["cer_apr_to_may"], -14.9, 1)
+
+sw = pd.read_csv(RESULTS / "sunwiz_vs_cer_size.csv").dropna(subset=["difference"]).set_index("period")
+chk("Results, outside series", "SunWiz above the regulator's series, smallest of four months (kWh)", sw.drop("2026-05")["difference"].min(), 2.0, 1)
+chk("Results, outside series", "SunWiz above the regulator's series, largest of four months (kWh)", sw.drop("2026-05")["difference"].max(), 7.2, 1)
+chk("Results, outside series", "SunWiz above the regulator's series in May 2026 (kWh)", sw.loc["2026-05", "difference"], 16.1, 1)
+chk("Results, outside series", "months in which both series are reported", len(sw), 5, 0)
+chk("Results, outside series", "Germany 2025 derived: 4.57 GWh over about 550,000 systems (kWh)", 4.57e6 / 550000, 8.3, 1)
+
 T = pd.DataFrame(rows)
 T.to_csv(RESULTS / "paper_numbers_check.csv", index=False)
 bad = T[T.match != "yes"]

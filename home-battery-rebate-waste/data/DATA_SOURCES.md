@@ -127,3 +127,32 @@ See `docs/OFFICIAL_MAPPING.md` for how each is used.
 - **LEG-F2025L00765-ES**: [Explanatory Statement, Renewable Energy (Electricity) Amendment (Cheaper Home Batteries Program) Regulations 2025](https://www.legislation.gov.au/F2025L00765/asmade/2025-06-27/es/original/epub/OEBPS/document_1/document_1.html)
   - Publisher: Commonwealth of Australia (Federal Register of Legislation). Used for: worked examples with 9.3 (2025) and 8.4 (2026); the 50 kWh cap (paper reference Commonwealth of Australia 2025).
   - Last checked: 2026-12-27, read through the fetch tool's summary, not in full. The factors appear only as worked examples (10 x 9.3 = 93 certificates). The instrument is shown as no longer in force because it was folded into the principal regulations.
+
+## Added on 30 December 2026 (outside evidence for cause, lifetime and carbon)
+
+Figures from these sources are in `data/raw/field_anchors_published.csv` (field ageing, German averages, SunWiz sizes) or are inputs to steps 20 and 21. All were read through summaries, abstracts or search extracts, not in full; check each figure against its text before submission.
+
+- **FIGGENER-2024**: [Multi-year field measurements of home storage systems and their use in capacity estimation (Nature Energy 9, 1438-1447)](https://doi.org/10.1038/s41560-024-01620-9)
+  - Publisher: Figgener et al. (RWTH Aachen). Used for: Field capacity loss of about 2-3 percentage points a year (21 German home systems, up to 8 years); lifetime scenario in step 21 (paper reference Figgener et al. 2024).
+  - Last checked: 2026-12-30. The journal page could not be opened; values come from the abstract and press reports (ESS News, 18 September 2024). DOI resolves to this paper. Time to 80% of capacity is not retirement.
+- **FIGGENER-2022-MARKET**: [The development of battery storage systems in Germany: a market review (status 2023), arXiv 2203.06762](https://arxiv.org/abs/2203.06762)
+  - Publisher: Figgener et al.. Used for: German average new home battery, 8.8 kWh in 2022 (step 21; paper reference Figgener et al. 2022).
+  - Last checked: 2026-12-30. Read through an automatic summary of the PDF. Home storage defined as 30 kWh or less. The review has no decommissioning counts.
+- **JASPER-2022**: [Life cycle assessment (LCA) of a battery home storage system based on primary data (J. Cleaner Production 366, 132899)](https://doi.org/10.1016/j.jclepro.2022.132899)
+  - Publisher: Jasper et al.. Used for: Full-system footprint cross-check: 31 g CO2e per delivered kWh excluding use, 7,300 cycles over 20 years, converted to 226 kg CO2e per kWh of capacity in step 20 (paper reference Jasper et al. 2022).
+  - Last checked: 2026-12-30. Read through a summary. The conversion to kg per kWh of capacity is ours and treats each cycle as the full capacity. DOI resolves to this paper.
+- **DEGEN-2025**: [Comparative life cycle assessment of lithium-ion, sodium-ion, and solid-state battery cells for electric vehicles (J. Industrial Ecology 29, 113-128)](https://doi.org/10.1111/jiec.13594)
+  - Publisher: Degen, Mitterfellner and Kampker. Used for: Cell-level footprint range of 58-92 kg CO2e per kWh used in step 20 (paper reference Degen et al. 2025).
+  - Last checked: 2026-12-30. Read through a summary. DOI resolves to this paper (online 2024, issue 2025).
+- **PVMAG-AU-2026A**: [Home battery uptake continues to climb (pv magazine Australia, 7 January 2026)](https://www.pv-magazine-australia.com/2026/01/07/home-battery-uptake-continues-to-climb/)
+  - Publisher: pv magazine Australia. Used for: SunWiz average size, November and December 2025 (step 21; paper reference pv magazine Australia 2026a).
+  - Last checked: 2026-12-30. Seen as a search extract; the page redirected between http and https and could not be fetched. Title taken from the address.
+- **PVMAG-AU-2026B**: [Home battery install volumes ease as market shifts toward right-sized systems (pv magazine Australia, 13 July 2026)](https://www.pv-magazine-australia.com/2026/07/13/home-battery-install-volumes-ease-as-market-shifts-toward-right-sized-systems/)
+  - Publisher: pv magazine Australia. Used for: SunWiz average size, April to June 2026 (step 21; paper reference pv magazine Australia 2026b).
+  - Last checked: 2026-12-30. Seen as a search extract; could not be fetched. Title taken from the address. Month basis of SunWiz's figures not confirmed.
+- **PVMAG-DE-2026**: [Strukturwandel im Heimspeichermarkt 2025: Marktanteile der Hersteller zeigen hohe Dynamik (pv magazine Germany, 26 June 2026)](https://www.pv-magazine.de/2026/06/26/strukturwandel-im-heimspeichermarkt-2025-marktanteile-der-hersteller-zeigen-hohe-dynamik/)
+  - Publisher: pv magazine Germany. Used for: German home storage 2025: 4.57 GWh over about 550,000 systems, giving 8.31 kWh (step 21; paper reference pv magazine Germany 2026).
+  - Last checked: 2026-12-30. Seen as a search extract; could not be fetched. The count of systems is given as 'about'. Title taken from the address.
+- **ENERGYMATTERS-2026**: [Home Batteries Are Getting Bigger, but Is a 25 kWh System Right for You? (Energy Matters, 12-13 November 2026)](https://www.energymatters.com.au/renewable-news/home-battery-size-guide-25kwh/)
+  - Publisher: Energy Matters. Used for: SunWiz average size for October 2026 (26.74 kWh), kept in the data file; not used in the manuscript.
+  - Last checked: 2026-12-30. Read through the fetch tool's summary. It calls the October figure batteries 'installed' in October, which is one reason the month basis of SunWiz's series is left open.

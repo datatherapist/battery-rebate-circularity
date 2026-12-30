@@ -28,6 +28,8 @@ PAPER_STEPS = [
     "src/08_cross_check_and_sensitivity.py",         # later data versions (Table 9), benchmark range; before the number check
     "src/18_cause_tests.py",                         # break-date, permutation and per-state checks (Table 8); before the number check
     "src/19_carbon_breakeven.py",                    # break-even footprints and use of capacity (Table 6); needs step 12; before the number check
+    "src/20_carbon_published_footprints.py",         # break-even rule placed on published footprints (Results, carbon); needs step 12; before the number check
+    "src/21_field_anchors.py",                       # early-retirement scenario and outside size series; before the number check
     "src/06_check_paper_numbers.py",
     "src/09_announcement_effect.py",           # supplementary
     "src/10_check_against_official_statements.py",   # supplementary

@@ -13,7 +13,7 @@ Authors: [to be completed]. Repository URL and archive DOI: [to be added on rele
 3. Estimates the change in average battery size and in the share of batteries above 28 kWh when the rebate tiers started on 1 May 2026 (interrupted time series, Newey-West standard errors, 2 lags, t distribution), plus a two-step model for January and May and a comparison of April with May.
 4. Estimates the extra capacity installed because of the earlier rules, its carbon and mass, and when it retires (Weibull cohorts, Monte Carlo).
 5. Counts installations by size band, tests how the timing result depends on the spread of battery lifetimes, and draws the manuscript's eight figures (steps 13 and 14).
-6. Compares every number quoted in the manuscript (461 of them, including every table) with what the code reproduces.
+6. Compares every number quoted in the manuscript (515 of them, including every table) with what the code reproduces.
 7. (Optional) builds national monthly totals from the regulator's two postcode files.
 8. Cross-checks the report against those later files and tests how much the results change.
 9. Measures the announcement effect: what buyers did between the first signal (15 December 2025), the published tiers (17 February 2026) and the rule change (1 May 2026), which we treat as a consumer mindset shift caused by the regulation.
@@ -25,6 +25,8 @@ Authors: [to be completed]. Repository URL and archive DOI: [to be added on rele
 15. Derives the reference values and thresholds of the 2027 predictions from the series (step 17, Table 2).
 16. Probes the cause of the size response (step 18, manuscript Table 8 and the break-date comparison): the step in average size with the break placed in each month; a permutation test of the postcode result within states and within two-digit postcode blocks; per-state slopes. These checks are exploratory and were added after the main results.
 17. Turns the carbon result into a rule (step 19, Table 6): the manufacturing footprint at which half of the draws repay their carbon, and how much capacity above the usable size households must cycle for that to happen.
+18. Places that rule on footprints published by other studies (step 20): 58 and 92 kg (cells, Degen et al. 2025), 62 (Peiseler et al. 2024), 210 (Fett et al. 2023) and 226 kg (our conversion of Jasper et al. 2022), and checks on which side of the break-even each falls.
+19. Reruns the retirement model with lives at the early end of the field evidence on home-battery ageing (step 21), and sets Australian average sizes beside German averages and a second Australian source (SunWiz, as reported in the press).
 
 ## Quick start
 
@@ -85,6 +87,8 @@ Everything runs in 20 to 30 seconds on a laptop. Python 3.13 with the versions i
 | 17 | `src/17_prediction_thresholds.py` | step 1 table | `prediction_thresholds.csv`, `numbers_17.json` (manuscript Table 2) |
 | 18 | `src/18_cause_tests.py` | step 1 table, `data/raw/cer_postcode_windows.csv` | `placebo_break_dates.csv`, `postcode_permutation.csv`, `postcode_by_state.csv`, `numbers_18.json` (manuscript Table 8, size results, Limitations) |
 | 19 | `src/19_carbon_breakeven.py` | the model of step 12 (read from `src/12_net_carbon_outcome.py`), step 1 table, `data/raw/grid_emission_factors_nga.csv` | `net_carbon_breakeven_footprint.csv`, `net_carbon_breakeven_footprint_half.csv`, `net_carbon_usefulness_threshold.csv`, `numbers_19.json` (manuscript Table 6, last four rows) |
+| 20 | `src/20_carbon_published_footprints.py` | the model of step 12 (read from `src/12_net_carbon_outcome.py`), step 1 table, `data/raw/grid_emission_factors_nga.csv` | `net_carbon_published_footprints.csv`, `numbers_20.json` (manuscript Results, carbon; Limitations) |
+| 21 | `src/21_field_anchors.py` | step 1 table, `data/raw/field_anchors_published.csv` | `lifetime_field_anchor_scenarios.csv`, `lifetime_field_anchor_mc.csv`, `size_context.csv`, `sunwiz_vs_cer_size.csv`, `numbers_21.json` (manuscript Results, retirement and outside series; Limitations) |
 | exploratory | `exploratory/wa_vs_germany.py` | `exploratory/inputs_wa_vs_germany.csv` | `results/exploratory_wa_vs_germany_home_batteries.csv`, `figures/exploratory_wa_vs_germany_home_batteries.png` |
 
 Files in `results/` and `figures/` are regenerated each run and can be deleted.

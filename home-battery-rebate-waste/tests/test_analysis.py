@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from common import RAW, ols, prof  # noqa: E402
 
 
-CHECK_COUNT = 461  # number of manuscript values that step 6 compares (results/paper_numbers_check.csv)
+CHECK_COUNT = 515  # number of manuscript values that step 6 compares (results/paper_numbers_check.csv)
 
 
 class TestRawData(unittest.TestCase):

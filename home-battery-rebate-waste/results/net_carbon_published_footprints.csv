@@ -1,0 +1,21 @@
+footprint_kg_per_kWh,source,covers,group,view,return_median,share_of_draws_repaid_pct
+58,Degen et al. 2025,"cell, low end of the published range",extra capacity,household view,3.271481138857622,89.652
+58,Degen et al. 2025,"cell, low end of the published range",extra capacity,system view,0.7005651111869534,39.566
+58,Degen et al. 2025,"cell, low end of the published range",all batteries,household view,9.876435792259748,100.0
+58,Degen et al. 2025,"cell, low end of the published range",all batteries,system view,2.682703297768574,73.954
+62,Peiseler et al. 2024,"cell, main analysis",extra capacity,household view,3.060417839576485,88.44800000000001
+62,Peiseler et al. 2024,"cell, main analysis",extra capacity,system view,0.6553673620781175,37.352000000000004
+62,Peiseler et al. 2024,"cell, main analysis",all batteries,household view,9.239246386307505,100.0
+62,Peiseler et al. 2024,"cell, main analysis",all batteries,system view,2.509625665654472,72.98
+92,Degen et al. 2025,"cell, high end of the published range",extra capacity,household view,2.0624555005841527,79.036
+92,Degen et al. 2025,"cell, high end of the published range",extra capacity,system view,0.4416606135743836,24.488
+92,Degen et al. 2025,"cell, high end of the published range",all batteries,household view,6.2264486516420146,100.0
+92,Degen et al. 2025,"cell, high end of the published range",all batteries,system view,1.6912694703323616,65.44
+210,Fett et al. 2023,"full system, central value",extra capacity,household view,0.9035519335892479,44.128
+210,Fett et al. 2023,"full system, central value",extra capacity,system view,0.19348941166115852,2.782
+210,Fett et al. 2023,"full system, central value",all batteries,household view,2.7277775045288823,99.97200000000001
+210,Fett et al. 2023,"full system, central value",all batteries,system view,0.7409371012884631,37.19
+226,"Jasper et al. 2022, derived","full system, upper bound from 31 g per delivered kWh x 7,300 cycles",extra capacity,household view,0.8395836551050535,39.292
+226,"Jasper et al. 2022, derived","full system, upper bound from 31 g per delivered kWh x 7,300 cycles",extra capacity,system view,0.17979104623381986,1.864
+226,"Jasper et al. 2022, derived","full system, upper bound from 31 g per delivered kWh x 7,300 cycles",all batteries,household view,2.534660513057811,99.92
+226,"Jasper et al. 2022, derived","full system, upper bound from 31 g per delivered kWh x 7,300 cycles",all batteries,system view,0.6884813773034393,33.44
