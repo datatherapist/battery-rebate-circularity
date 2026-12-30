@@ -94,6 +94,7 @@ From `src/22_predictions_2027.py` (seed 20261217 + 22, 20,000 simulated six-mont
 - `src/23_test_2027.py` evaluates P1 to P6, T1, T2 and S and the decision rule on `data/raw/cer_monthly_2027.csv`, and writes `results/test_2027_result.csv`. Its demonstration mode (always run) shows that the code returns the intended verdict on series built to meet or fail each prediction (`results/test_2027_demo_verdicts.csv`).
 - The size step and the band responses will be re-estimated with the code in `src/03_size_step_its.py` and `src/13_size_bands_and_lifetime_spread.py`, with the break placed at the month the new limit applies, Newey-West errors (2 lags), and the same reporting of ranges.
 - The postcode test of `src/16_postcode_test.py` will be repeated on the 2027 windows and reported with the wild cluster bootstrap and the permutation checks of `src/18_cause_tests.py`, whatever the result.
+- `src/25_design_frontier.py` also extrapolates the announced March and April 2027 rules with a different response curve (fitted to the four bands of May 2026, under both readings). Its 2027 outputs are not the predictions registered here and do not replace them; they show that the power of the test to separate the two readings depends on how the response curve is drawn (`results/design_vs_step22.csv`).
 - The extra-capacity, waste, carbon and cost-per-tonne calculations will not be re-run for the decision. They will be reported afterwards, with the same seed, if the results warrant it.
 
 ## 8. What would not count as a test

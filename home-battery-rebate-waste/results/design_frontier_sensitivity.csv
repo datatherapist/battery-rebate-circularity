@@ -1,0 +1,89 @@
+scenario,design,reading,infeasible,installs_retained_per_100k_median,public_cost_A_million_median,net_household_Mt_median,net_system_Mt_median,A_per_net_t_hh,share_positive_hh,A_per_net_t_sys,share_positive_sys,net_t_per_A_million_hh,net_t_per_A_million_sys
+main (minimum downsizing),A,total support,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+main (minimum downsizing),A,marginal rate,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+main (minimum downsizing),B,total support,,58908.325,294.685,0.86,0.17,359.58,1.0,1205.538,0.749,2781.02,548.601
+main (minimum downsizing),B,marginal rate,,58908.325,297.944,0.869,0.168,359.839,1.0,1210.799,0.744,2779.024,537.953
+main (minimum downsizing),C,total support,,41850.66,166.896,0.597,0.124,298.751,1.0,990.579,0.764,3347.264,696.103
+main (minimum downsizing),C,marginal rate,,45222.595,194.863,0.677,0.131,308.742,1.0,1037.769,0.744,3238.953,627.533
+main (minimum downsizing),D,total support,,41149.883,159.095,0.584,0.121,290.089,1.0,961.495,0.765,3447.219,718.246
+main (minimum downsizing),D,marginal rate,,33009.818,124.786,0.468,0.097,286.915,1.0,949.926,0.764,3485.355,725.634
+main (minimum downsizing),E,total support,,33987.787,117.192,0.479,0.1,263.805,1.0,871.981,0.767,3790.683,797.158
+main (minimum downsizing),E,marginal rate,,23511.269,77.198,0.331,0.068,258.099,1.0,853.103,0.763,3874.477,804.371
+main (minimum downsizing),F,total support,,49782.912,232.592,0.714,0.145,342.657,1.0,1140.97,0.758,2918.366,594.018
+main (minimum downsizing),F,marginal rate,,34557.609,149.622,0.488,0.101,329.21,1.0,1091.67,0.763,3037.575,630.732
+main (minimum downsizing),G,total support,,73694.748,455.215,1.089,0.208,431.149,1.0,1455.848,0.74,2319.383,442.242
+main (minimum downsizing),G,marginal rate,,49286.061,269.087,0.701,0.142,401.529,1.0,1338.187,0.756,2490.479,503.628
+main (minimum downsizing),H,total support,,32039.238,95.435,0.409,0.081,228.577,1.0,751.547,0.768,4374.902,927.977
+main (minimum downsizing),H,marginal rate,,25352.326,71.479,0.312,0.062,226.526,1.0,746.657,0.762,4414.507,919.328
+downsizing halfway to the largest consistent share,A,total support,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+downsizing halfway to the largest consistent share,A,marginal rate,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+downsizing halfway to the largest consistent share,B,total support,,59478.018,300.617,0.871,0.171,361.42,1.0,1212.875,0.747,2766.864,543.096
+downsizing halfway to the largest consistent share,B,marginal rate,,59450.769,305.077,0.879,0.169,363.086,1.0,1222.958,0.742,2754.17,530.675
+downsizing halfway to the largest consistent share,C,total support,,45964.559,182.291,0.644,0.134,297.945,1.0,987.205,0.765,3356.33,701.062
+downsizing halfway to the largest consistent share,C,marginal rate,,49053.865,208.071,0.719,0.141,306.588,1.0,1027.611,0.747,3261.708,640.619
+downsizing halfway to the largest consistent share,D,total support,,44843.585,171.913,0.624,0.131,288.939,1.0,956.25,0.767,3460.937,726.464
+downsizing halfway to the largest consistent share,D,marginal rate,,38148.409,143.096,0.525,0.11,285.895,1.0,944.634,0.768,3497.793,736.459
+downsizing halfway to the largest consistent share,E,total support,,39181.77,136.157,0.538,0.114,265.696,1.0,876.569,0.77,3763.704,798.401
+downsizing halfway to the largest consistent share,E,marginal rate,,30308.189,102.156,0.41,0.086,262.581,1.0,864.727,0.768,3808.342,804.868
+downsizing halfway to the largest consistent share,F,total support,,53433.919,251.827,0.758,0.155,344.425,1.0,1146.784,0.758,2903.393,591.596
+downsizing halfway to the largest consistent share,F,marginal rate,,40372.931,180.466,0.558,0.116,335.595,1.0,1113.186,0.764,2979.78,618.926
+downsizing halfway to the largest consistent share,G,total support,,74492.644,460.937,1.1,0.209,431.325,1.0,1457.041,0.739,2318.439,441.488
+downsizing halfway to the largest consistent share,G,marginal rate,,53792.588,302.796,0.76,0.153,409.037,1.0,1366.5,0.754,2444.764,491.238
+downsizing halfway to the largest consistent share,H,total support,,36944.514,110.895,0.472,0.097,230.642,1.0,756.304,0.773,4335.728,934.803
+downsizing halfway to the largest consistent share,H,marginal rate,,30506.303,91.653,0.387,0.081,229.734,1.0,754.148,0.771,4352.862,931.474
+downsizing at the largest consistent share,A,total support,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+downsizing at the largest consistent share,A,marginal rate,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+downsizing at the largest consistent share,B,total support,,60643.204,311.81,0.887,0.173,364.66,1.0,1225.12,0.745,2742.282,534.072
+downsizing at the largest consistent share,B,marginal rate,,60596.747,315.83,0.894,0.172,366.635,1.0,1236.271,0.741,2727.505,523.241
+downsizing at the largest consistent share,C,total support,,50105.419,197.404,0.689,0.145,296.837,1.0,981.998,0.767,3368.848,707.626
+downsizing at the largest consistent share,C,marginal rate,,53079.012,221.992,0.761,0.151,304.697,1.0,1018.026,0.75,3281.949,652.244
+downsizing at the largest consistent share,D,total support,,48937.384,186.347,0.668,0.141,288.07,1.0,951.046,0.769,3471.379,734.03
+downsizing at the largest consistent share,D,marginal rate,,43435.076,161.95,0.583,0.124,285.209,1.0,940.209,0.771,3506.2,745.815
+downsizing at the largest consistent share,E,total support,,44374.847,155.097,0.595,0.127,267.202,1.0,880.498,0.773,3742.485,798.929
+downsizing at the largest consistent share,E,marginal rate,,37091.514,127.064,0.486,0.104,265.663,1.0,874.088,0.773,3764.165,804.493
+downsizing at the largest consistent share,F,total support,,56993.328,270.534,0.801,0.163,346.068,1.0,1152.21,0.758,2889.608,589.737
+downsizing at the largest consistent share,F,marginal rate,,46176.623,211.249,0.628,0.131,340.364,1.0,1130.273,0.764,2938.034,610.867
+downsizing at the largest consistent share,G,total support,,75351.154,467.072,1.109,0.211,431.693,1.0,1457.843,0.739,2316.462,441.309
+downsizing at the largest consistent share,G,marginal rate,,58435.365,337.549,0.82,0.164,415.415,1.0,1388.793,0.752,2407.23,480.894
+downsizing at the largest consistent share,H,total support,,41856.871,125.981,0.534,0.113,232.206,1.0,758.909,0.777,4306.515,938.651
+downsizing at the largest consistent share,H,marginal rate,,36074.257,109.126,0.461,0.098,231.964,1.0,758.489,0.777,4311.023,937.845
+response half as strong,A,total support,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+response half as strong,A,marginal rate,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+response half as strong,B,total support,,79454.163,432.303,1.187,0.218,370.923,1.0,1258.486,0.73,2695.976,497.151
+response half as strong,B,marginal rate,,79454.163,433.933,1.192,0.218,371.04,1.0,1260.835,0.728,2695.13,493.185
+response half as strong,C,total support,,70925.33,325.417,1.056,0.196,314.146,1.0,1065.464,0.732,3183.229,591.527
+response half as strong,C,marginal rate,,72611.298,339.4,1.096,0.199,316.794,1.0,1076.769,0.727,3156.627,574.922
+response half as strong,D,total support,,70574.941,299.39,1.049,0.195,290.768,1.0,985.772,0.732,3439.165,639.222
+response half as strong,D,marginal rate,,66504.909,282.235,0.991,0.182,290.056,1.0,984.582,0.73,3447.612,635.926
+response half as strong,E,total support,,66993.893,243.192,0.997,0.184,248.991,1.0,844.924,0.731,4016.205,743.03
+response half as strong,E,marginal rate,,61755.635,223.195,0.924,0.168,246.952,1.0,839.857,0.727,4049.37,739.46
+response half as strong,F,total support,,74891.456,369.421,1.114,0.206,337.535,1.0,1144.183,0.732,2962.653,549.666
+response half as strong,F,marginal rate,,67278.804,327.936,1.001,0.184,333.742,1.0,1132.766,0.73,2996.327,552.593
+response half as strong,G,total support,,86847.374,555.51,1.301,0.237,432.913,1.0,1471.044,0.728,2309.931,421.928
+response half as strong,G,marginal rate,,74643.031,462.446,1.107,0.204,423.818,1.0,1437.249,0.731,2359.503,436.417
+response half as strong,H,total support,,66019.619,207.632,0.963,0.176,213.926,1.0,716.67,0.73,4674.508,872.132
+response half as strong,H,marginal rate,,62676.163,196.248,0.913,0.166,212.861,1.0,714.203,0.727,4697.89,869.158
+response 1.5 times as strong,A,total support,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+response 1.5 times as strong,A,marginal rate,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+response 1.5 times as strong,B,total support,,51222.112,244.417,0.732,0.149,352.193,1.0,1171.559,0.759,2839.355,579.913
+response 1.5 times as strong,B,marginal rate,,43956.61,199.409,0.62,0.129,342.531,1.0,1135.28,0.764,2919.442,608.116
+response 1.5 times as strong,C,total support,,32843.63,119.752,0.451,0.099,288.345,1.0,946.015,0.784,3468.067,764.824
+response 1.5 times as strong,C,marginal rate,,23428.014,81.855,0.329,0.072,286.513,1.0,938.594,0.782,3490.248,767.873
+response 1.5 times as strong,D,total support,,32751.988,119.262,0.447,0.098,287.833,1.0,944.239,0.784,3474.235,767.091
+response 1.5 times as strong,D,marginal rate,,21723.408,73.444,0.295,0.066,281.255,1.0,917.457,0.789,3555.494,797.066
+response 1.5 times as strong,E,total support,,25712.405,85.6,0.345,0.077,273.14,1.0,891.013,0.792,3661.123,826.355
+response 1.5 times as strong,E,marginal rate,,15473.184,46.512,0.201,0.046,269.582,1.0,873.803,0.8,3709.45,856.781
+response 1.5 times as strong,F,total support,,42315.362,191.897,0.591,0.125,344.469,1.0,1138.421,0.77,2903.016,616.263
+response 1.5 times as strong,F,marginal rate,,27680.366,112.144,0.375,0.082,327.225,1.0,1072.817,0.784,3056.004,674.682
+response 1.5 times as strong,G,total support,,67732.899,409.753,0.987,0.192,428.882,1.0,1441.082,0.746,2331.641,454.96
+response 1.5 times as strong,G,marginal rate,,43956.61,228.447,0.612,0.128,393.016,1.0,1301.188,0.765,2544.427,531.388
+response 1.5 times as strong,H,total support,,23063.998,66.708,0.269,0.056,242.124,1.0,779.222,0.803,4130.107,961.018
+response 1.5 times as strong,H,marginal rate,,16650.199,44.455,0.178,0.039,243.953,1.0,782.923,0.807,4099.156,963.461
+marginal curve flat beyond the 28-50 band,A,marginal rate,,100000.0,847.548,1.509,0.267,561.679,1.0,1915.428,0.719,1780.376,314.585
+marginal curve flat beyond the 28-50 band,B,marginal rate,,58908.325,297.944,0.869,0.168,359.839,1.0,1210.799,0.744,2779.024,537.953
+marginal curve flat beyond the 28-50 band,C,marginal rate,,45222.595,194.863,0.677,0.131,308.742,1.0,1037.769,0.744,3238.953,627.533
+marginal curve flat beyond the 28-50 band,D,marginal rate,,43756.267,176.13,0.656,0.127,288.922,1.0,971.313,0.744,3461.144,670.857
+marginal curve flat beyond the 28-50 band,E,marginal rate,,38379.73,133.958,0.584,0.112,251.516,1.0,845.97,0.741,3975.897,763.555
+marginal curve flat beyond the 28-50 band,F,marginal rate,,47177.7,218.395,0.704,0.137,332.999,1.0,1117.984,0.745,3003.013,584.972
+marginal curve flat beyond the 28-50 band,G,marginal rate,,58908.325,342.461,0.869,0.168,414.435,1.0,1394.29,0.744,2412.923,467.152
+marginal curve flat beyond the 28-50 band,H,marginal rate,,41312.387,123.681,0.569,0.107,217.91,1.0,726.941,0.74,4589.046,888.776

@@ -1,0 +1,4 @@
+scenario,label,program_capacity_GWh,peak_kt_per_year_median,peak_kt_low,peak_kt_high,peak_year_median,peak_year_low,peak_year_high,kt_2036_median,kt_2036_low,kt_2036_high,cum_kt_to_2035_median,cum_kt_to_2040_median,cum_kt_to_2050_median,cum_kt_to_2040_low,cum_kt_to_2040_high,total_mass_kt_median,peak_over_csiro_3300_t,share_of_csiro_2036_projection_pct
+inst,Installed to September 2026 only,15.288,23.151,14.574,34.803,2038.0,2036.0,2041.0,16.816,8.629,33.327,40.557,142.441,188.94,88.369,198.012,189.15,7.016,12.365
+gov40,"Government target, 40 GWh by 2030",40.0,53.861,36.308,73.322,2040.0,2037.0,2043.0,30.414,13.32,59.543,61.871,280.737,491.958,157.355,433.621,494.904,16.321,22.363
+cec59,"Clean Energy Council trend, 59.2 GWh",59.2,80.081,53.932,108.964,2040.0,2038.0,2043.0,40.834,16.917,80.522,78.384,387.661,727.393,209.017,619.355,732.457,24.267,30.025

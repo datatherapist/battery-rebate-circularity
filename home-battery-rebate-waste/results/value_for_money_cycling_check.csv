@@ -1,0 +1,5 @@
+quantity,return_model_median,share_above_1_model_pct,return_scaled_to_observed_median,return_scaled_p5,return_scaled_p95,share_above_1_scaled_pct,model_daily_discharge_per_battery_kWh_median,observed_evening_kWh,scale_observed_over_model_median,scale_observed_over_model_p5,scale_observed_over_model_p95
+fleet household,9.239,100.0,3.917,3.096,5.1,100.0,8.227,3.5,0.425,0.29,0.671
+fleet system,2.51,72.98,1.117,-0.213,2.64,53.932,8.227,3.5,0.425,0.29,0.671
+extra capacity household,3.06,88.448,1.322,0.339,2.345,66.268,8.227,3.5,0.425,0.29,0.671
+extra capacity system,0.655,37.352,0.29,-0.063,1.102,7.544,8.227,3.5,0.425,0.29,0.671

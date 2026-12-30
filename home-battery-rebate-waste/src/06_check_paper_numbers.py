@@ -607,6 +607,127 @@ chk("Results, throughput", "AEMO June quarter 2026 reduction in evening-peak imp
 chk("Results, throughput", "AEMO September quarter 2026 reduction in evening-peak import (%)", float(tp.loc["aemo_evening_peak_import_reduction_percent_Q3_2026", "value"]), 74, 0)
 chk("Results, throughput", "evening-peak window (hours)", float(tp.loc["aemo_evening_peak_window_hours", "value"]), 5, 0)
 
+
+# ---- RQ4: alternative rebate shapes (step 25; Table 11 and the Results text) ----------------------------------------------------------
+fr = pd.read_csv(RESULTS / "design_frontier_sensitivity.csv")
+for tag, nm, a_, b_ in (("A", "old shape", 100, 848), ("B", "May 2026 tiers", 59, 295), ("D", "April 2027 shape at the 2026 factor", 41, 159),
+                         ("E", "cap at 14 kWh", 34, 117), ("H", "cap at the cycling limit", 32, 95), ("Dp", "April 2027 rule at its own factor 5.0", 41, 117)):
+    chk("Table 11", f"{nm}: buyers still buying per 100 reference installations (total-support reading)", N[f"d{tag}_T_installs_retained_per_100k_median"] / 1000, a_, 0)
+    chk("Table 11", f"{nm}: public cost per 100,000 reference installations (A$ million)", N[f"d{tag}_T_public_cost_A_million_median"], b_, 0)
+for tag, nm, hh, sy in (("A", "old shape", 562, 1900), ("B", "May 2026 tiers", 360, 1200), ("D", "April 2027 shape at the 2026 factor", 290, 960),
+                         ("E", "cap at 14 kWh", 264, 870), ("H", "cap at the cycling limit", 229, 750), ("Dp", "April 2027 rule at its own factor 5.0", 213, 710)):
+    chk("Table 11", f"{nm}: A$ per net tonne, household view", N[f"d{tag}_T_A_per_net_t_hh"], hh, 0)
+    chk("Table 11", f"{nm}: A$ per net tonne, system view", N[f"d{tag}_T_A_per_net_t_sys"], sy, -2 if sy >= 1000 else -1)
+chk("Results, RQ4", "marginal-rate reading: buyers still buying with a cap at 14 kWh (per 100)", N["dE_M_installs_retained_per_100k_median"] / 1000, 24, 0)
+chk("Results, RQ4", "marginal-rate reading: buyers still buying with a cap at the cycling limit (per 100)", N["dH_M_installs_retained_per_100k_median"] / 1000, 25, 0)
+chk("Results, RQ4", "marginal-rate reading: A$ per net tonne with a cap at 14 kWh, household view", N["dE_M_A_per_net_t_hh"], 258, 0)
+chk("Results, RQ4", "marginal-rate reading: A$ per net tonne with a cap at the cycling limit, household view", N["dH_M_A_per_net_t_hh"], 227, 0)
+chk("Results, RQ4", "cap at the cycling limit: net carbon per 100,000 installations (Mt)", N["dH_T_net_household_Mt_median"], 0.41, 2)
+chk("Results, RQ4", "old shape: net carbon per 100,000 installations (Mt)", N["dA_T_net_household_Mt_median"], 1.51, 2)
+chk("Results, RQ4", "cap at the cycling limit: share of the old shape's net carbon (%)", 100 * N["dH_T_net_household_Mt_median"] / N["dA_T_net_household_Mt_median"], 27, 0)
+chk("Results, RQ4", "cap at the cycling limit: share of the old shape's public cost (%)", 100 * N["dH_T_public_cost_A_million_median"] / N["dA_T_public_cost_A_million_median"], 11, 0)
+chk("Results, RQ4", "smallest share of lost large-battery buyers who must have bought a smaller one, February-March baseline (%)", 100 * N["downsizing_min_feb_mar"], 6.5, 1)
+chk("Results, RQ4", "largest share consistent with a monotone response, February-March baseline (%)", 100 * N["downsizing_max_feb_mar"], 23.1, 1)
+chk("Results, RQ4", "model share above 28 kWh under the May 2026 rule (%)", N["dB_T_share_above_28kWh_pct_median"], 27.3, 1)
+chk("Results, RQ4", "April 2027 rule, total-support reading: share above 28 kWh (%)", N["dDp_T_share_above_28kWh_pct_median"], 14.0, 1)
+chk("Results, RQ4", "April 2027 rule, marginal-rate reading: share above 28 kWh (%)", N["dDp_M_share_above_28kWh_pct_median"], 17.5, 1)
+chk("Results, RQ4", "March 2027 rule, marginal-rate reading: share above 28 kWh (%)", N["dCp_M_share_above_28kWh_pct_median"], 35.5, 1)
+order_main = None
+n_same = 0
+n_runs = 0
+for (sc, rd), g in fr[fr.design.isin(list("ABCDEFGH"))].groupby(["scenario", "reading"]):
+    for col in ("A_per_net_t_hh", "A_per_net_t_sys"):
+        o = "".join(g.sort_values(col).design)
+        if sc.startswith("main") and rd == "total support" and col == "A_per_net_t_hh":
+            order_main = o
+        rows_o = (sc, rd, col, o)
+        n_runs += 1
+        n_same += int(o == "HEDCFBGA")
+chk("Results, RQ4", "sensitivity runs (scenario x reading x view) with the main run's ranking HEDCFBGA, of 22", n_same, 22, 0)
+chk("Results, RQ4", "main ranking by A$ per net tonne is H, E, D, C, F, B, G, A (1 = yes)", float(order_main == "HEDCFBGA"), 1, 0)
+
+# ---- RQ5: end-of-life roadmap and stewardship levy (step 26; Table 12 and the Results text) --------------------------------------------
+for tag, nm, tot, pk, lo, hi, yr, ylo, yhi in (("inst", "installed to September 2026", 189, 23.15, 14.57, 34.80, 2038, 2036, 2041),
+                                                ("gov40", "40 GWh by 2030", 495, 53.86, 36.31, 73.32, 2040, 2037, 2043),
+                                                ("cec59", "59.2 GWh by 2029-30", 732, 80.08, 53.93, 108.96, 2040, 2038, 2043)):
+    chk("Table 12", f"{nm}: total battery mass (thousand tonnes)", N[f"{tag}_total_mass_kt_median"], tot, 0)
+    chk("Table 12", f"{nm}: peak annual waste, median (thousand tonnes)", N[f"{tag}_peak_kt_per_year_median"], pk, 2)
+    chk("Table 12", f"{nm}: peak annual waste, lower end (thousand tonnes)", N[f"{tag}_peak_kt_low"], lo, 2)
+    chk("Table 12", f"{nm}: peak annual waste, upper end (thousand tonnes)", N[f"{tag}_peak_kt_high"], hi, 2)
+    chk("Table 12", f"{nm}: peak year, median", N[f"{tag}_peak_year_median"], yr, 0)
+    chk("Table 12", f"{nm}: peak year, lower end", N[f"{tag}_peak_year_low"], ylo, 0)
+    chk("Table 12", f"{nm}: peak year, upper end", N[f"{tag}_peak_year_high"], yhi, 0)
+chk("Results, RQ5", "40 GWh case: waste in 2036 (thousand tonnes)", N["gov40_kt_2036_median"], 30.41, 2)
+chk("Results, RQ5", "40 GWh case: waste in 2036 as a share of CSIRO's all-lithium-ion projection for 2036 (%)", N["gov40_share_of_csiro_2036_projection_pct"], 22.4, 1)
+chk("Results, RQ5", "installed to September 2026: waste in 2036 as a share of CSIRO's projection (%)", N["inst_share_of_csiro_2036_projection_pct"], 12.4, 1)
+chk("Results, RQ5", "CSIRO projection for 2036 (thousand tonnes)", N["csiro_2036_t"] / 1000, 136, 0)
+chk("Results, RQ5", "40 GWh case: cumulative waste to 2040 (thousand tonnes)", N["gov40_cum_kt_to_2040_median"], 281, 0)
+chk("Results, RQ5", "purchase profile rising: 40 GWh peak (thousand tonnes)", N["timing_rising_peak_kt_median"], 51.8, 1)
+chk("Results, RQ5", "purchase profile declining: 40 GWh peak (thousand tonnes)", N["timing_declining_peak_kt_median"], 56.6, 1)
+chk("Results, RQ5", "purchase profile rising: peak year", N["timing_rising_peak_year_median"], 2040, 0)
+chk("Results, RQ5", "purchase profile declining: peak year", N["timing_declining_peak_year_median"], 2040, 0)
+for c, kg, v0, v3, v7, p3, l0, l3 in (("low", 4.50, 56, 39, 24, 14, 2.2, 1.5), ("mid", 8.50, 105, 73, 46, 27, 4.2, 2.9), ("high", 14.95, 185, 129, 81, 47, 7.4, 5.1)):
+    chk("Table 12", f"levy {c} case: cost per kilogram (A$)", N[f"cost_{c}_A_per_kg"], kg, 2)
+    chk("Table 12", f"levy {c} case: paid at retirement (A$ per kWh)", N[f"levy_{c}_0pct_levy_A_per_kWh_median"], v0, 0)
+    chk("Table 12", f"levy {c} case: prepaid at 3% a year real (A$ per kWh)", N[f"levy_{c}_3pct_levy_A_per_kWh_median"], v3, 0)
+    chk("Table 12", f"levy {c} case: prepaid at 7% a year real (A$ per kWh)", N[f"levy_{c}_7pct_levy_A_per_kWh_median"], v7, 0)
+    chk("Table 12", f"levy {c} case: prepaid at 3% as a share of first-tier support at factor 6.8 (%)", N[f"levy_{c}_3pct_pct_of_first_tier_support_now"], p3, 0)
+    chk("Table 12", f"levy {c} case: liability of a 40 GWh program, undiscounted (A$ billion)", N[f"levy_{c}_0pct_liability_A_bn_gov40_undiscounted"], l0, 1)
+    chk("Table 12", f"levy {c} case: liability of a 40 GWh program, prepaid at 3% (A$ billion)", N[f"levy_{c}_3pct_prepaid_A_bn_gov40"], l3, 1)
+chk("Results, RQ5", "first-tier support per kWh at factor 6.8 (A$)", N["support_per_kwh_now"], 272, 0)
+chk("Results, RQ5", "first-tier support per kWh at factor 5.0 (A$)", N["support_per_kwh_apr27"], 200, 0)
+chk("Results, RQ5", "extra capacity: mass (thousand tonnes)", N["extra_mid_mass_kt_median"], 29.38, 2)
+for c, m, lo_, hi_, pc in (("low", 132, 99, 171, 18), ("mid", 250, 186, 323, 33), ("high", 439, 328, 568, 59)):
+    chk("Results, RQ5", f"extra capacity, {c} cost case: end-of-life liability (A$ million)", N[f"extra_{c}_liability_A_million_median"], m, 0)
+    chk("Results, RQ5", f"extra capacity, {c} cost case: lower end (A$ million)", N[f"extra_{c}_liability_A_million_low"], lo_, 0)
+    chk("Results, RQ5", f"extra capacity, {c} cost case: upper end (A$ million)", N[f"extra_{c}_liability_A_million_high"], hi_, 0)
+    chk("Results, RQ5", f"extra capacity, {c} cost case: share of its public cost (%)", N[f"extra_{c}_liability_pct_of_public_cost"], pc, 0)
+chk("Results, RQ5", "extra capacity: public cost from certificates (A$ million)", N["extra_mid_public_cost_A_million"], 749, 0)
+
+# ---- RQ6: value for money (step 27; Table 13 and the Results text) --------------------------------------------------------------------
+chk("Results, RQ6", "GenCost utility battery, 2 hours: total cost (A$ per kWh)", N["utility_2h_per_kwh"], 525, 0)
+chk("Results, RQ6", "GenCost utility battery, 4 hours: total cost (A$ per kWh)", N["utility_4h_per_kwh"], 385, 0)
+chk("Results, RQ6", "GenCost utility battery, 8 hours: total cost (A$ per kWh)", N["utility_8h_per_kwh"], 308, 0)
+chk("Results, RQ6", "GenCost utility battery, 2 hours: total cost (A$ per kW)", N["utility_2h_per_kw"], 1050, 0)
+chk("Results, RQ6", "GenCost utility battery, 4 hours: total cost (A$ per kW)", N["utility_4h_per_kw"], 1540, 0)
+chk("Results, RQ6", "GenCost household battery, installed, excluding subsidies (A$ per kWh)", N["home_price_per_kwh"], 1100, 0)
+chk("Results, RQ6", "AEMO evening-peak import reduction (kW)", N["evening_kw"], 0.7, 1)
+chk("Results, RQ6", "AEMO window times reduction (kWh a day)", N["evening_kwh_per_day"], 3.5, 1)
+for tag, nm, size in (("old", "old rule", 32.24), ("may26", "May 2026 rule", 25.43), ("apr27", "April 2027 rule", 25.43)):
+    if tag != "apr27":
+        chk("Table 13", f"{nm}: average size of the mix priced (kWh)", N[f"{tag}_average_size_kWh"] if f"{tag}_average_size_kWh" in N else float(pd.read_csv(RESULTS / "value_for_money_by_rule.csv").set_index("rule").average_size_kWh.iloc[0]), size, 2)
+vm = pd.read_csv(RESULTS / "value_for_money_by_rule.csv").set_index("rule")
+VM = {"old": vm.iloc[0], "may26": vm.iloc[1], "apr27": vm.iloc[2]}
+for tag, nm, sup, cy, lo_, hi_, ev, be4, be2 in (("old", "old rule", 10633, 710, 566, 1030, 3038, 6.9, 10.1), ("may26", "May 2026 rule", 5163, 374, 305, 519, 1475, 3.4, 4.9),
+                                                 ("apr27", "April 2027 rule", 3124, 226, 185, 314, 893, 2.0, 3.0)):
+    r_ = VM[tag]
+    chk("Table 13", f"{nm}: support per installation (A$)", r_.support_per_install_A, sup, 0)
+    chk("Table 13", f"{nm}: support per modelled cycled kWh, median (A$)", r_.support_per_cycled_kWh_A_median, cy, 0)
+    chk("Table 13", f"{nm}: support per modelled cycled kWh, 5th percentile (A$)", r_.support_per_cycled_kWh_A_p5, lo_, 0)
+    chk("Table 13", f"{nm}: support per modelled cycled kWh, 95th percentile (A$)", r_.support_per_cycled_kWh_A_p95, hi_, 0)
+    chk("Table 13", f"{nm}: support per kWh moved into the evening each day (A$)", r_.support_per_observed_daily_evening_kWh_A, ev, 0)
+    chk("Table 13", f"{nm}: evening reduction at which support equals a 4-hour utility battery (kW)", r_.breakeven_evening_reduction_kW_4h, be4, 1)
+    chk("Table 13", f"{nm}: evening reduction at which support equals a 2-hour utility battery (kW)", r_.breakeven_evening_reduction_kW_2h, be2, 1)
+chk("Results, RQ6", "May 2026 rule: support per evening kWh as a multiple of the 4-hour utility cost", VM["may26"].ratio_per_observed_daily_kWh_to_utility_4h, 3.8, 1)
+chk("Results, RQ6", "April 2027 rule: support per evening kWh as a multiple of the 4-hour utility cost", VM["apr27"].ratio_per_observed_daily_kWh_to_utility_4h, 2.3, 1)
+chk("Results, RQ6", "May 2026 rule: support per cycled kWh as a share of the 4-hour utility cost", VM["may26"].ratio_per_cycled_kWh_to_utility_4h, 0.97, 2)
+chk("Results, RQ6", "May 2026 rule: observed 0.7 kW as a share of the 3.4 kW break-even (%)", 100 * 0.7 / VM["may26"].breakeven_evening_reduction_kW_4h, 21, 0)
+chk("Results, RQ6", "May 2026 rule: smallest size at which support per cycled kWh passes the 4-hour utility cost (kWh)", VM["may26"].first_size_above_utility_4h_per_cycled_kWh, 24, 0)
+chk("Results, RQ6", "May 2026 rule: support as a share of the installed household price (%)", VM["may26"].support_share_of_household_price_pct, 18, 0)
+ck = pd.read_csv(RESULTS / "value_for_money_cycling_check.csv").set_index("quantity")
+chk("Results, RQ6", "modelled discharge per installation, median (kWh a day)", ck.model_daily_discharge_per_battery_kWh_median.iloc[0], 8.2, 1)
+chk("Results, RQ6", "observed evening kWh as a share of modelled discharge, median", ck.scale_observed_over_model_median.iloc[0], 0.43, 2)
+chk("Results, RQ6", "observed evening kWh as a share of modelled discharge, 5th percentile", ck.scale_observed_over_model_p5.iloc[0], 0.29, 2)
+chk("Results, RQ6", "observed evening kWh as a share of modelled discharge, 95th percentile", ck.scale_observed_over_model_p95.iloc[0], 0.67, 2)
+for q, (m_, s_, lo_, hi_, sh_) in {"fleet household": (9.24, 3.92, 3.10, 5.10, 100), "fleet system": (2.51, 1.12, -0.21, 2.64, 54),
+                                   "extra capacity household": (3.06, 1.32, 0.34, 2.34, 66), "extra capacity system": (0.66, 0.29, -0.06, 1.10, 8)}.items():
+    r_ = ck.loc[q]
+    chk("Results, RQ6", f"{q}: carbon return in the model (times)", r_.return_model_median, m_, 2)
+    chk("Results, RQ6", f"{q}: carbon return if discharge is only the evening-window floor (times)", r_.return_scaled_to_observed_median, s_, 2)
+    chk("Results, RQ6", f"{q}: lower end at the floor (times)", r_.return_scaled_p5, lo_, 2)
+    chk("Results, RQ6", f"{q}: upper end at the floor (times)", r_.return_scaled_p95, hi_, 2)
+    chk("Results, RQ6", f"{q}: draws above 1 at the floor (%)", r_.share_above_1_scaled_pct, sh_, 0)
+
 T = pd.DataFrame(rows)
 T.to_csv(RESULTS / "paper_numbers_check.csv", index=False)
 bad = T[T.match != "yes"]

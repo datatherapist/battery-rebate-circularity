@@ -1,0 +1,4 @@
+case,cost_A_per_kg,extra_GWh_median,mass_kt_median,liability_A_million_median,liability_A_million_low,liability_A_million_high,public_cost_A_million,liability_pct_of_public_cost,liability_per_extra_kWh_A,support_per_extra_kWh_A,liability_pct_of_support_per_extra_kWh
+low,4.5,2.38,29.383,132.224,98.733,170.91,748.703,17.66,55.677,314.336,17.712
+mid,8.5,2.38,29.383,249.757,186.495,322.829,748.703,33.359,105.167,314.336,33.457
+high,14.95,2.38,29.383,439.278,328.012,567.799,748.703,58.672,184.97,314.336,58.845

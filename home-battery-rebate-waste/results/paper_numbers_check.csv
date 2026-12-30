@@ -599,3 +599,171 @@ Table 10,"one more kWh at 20 kWh or above, system view, draws positive (%)",33.0
 "Results, throughput",AEMO June quarter 2026 reduction in evening-peak import (kW),0.7,0.7,yes
 "Results, throughput",AEMO September quarter 2026 reduction in evening-peak import (%),74.0,74.0,yes
 "Results, throughput",evening-peak window (hours),5.0,5.0,yes
+Table 11,old shape: buyers still buying per 100 reference installations (total-support reading),100.0,100.0,yes
+Table 11,"old shape: public cost per 100,000 reference installations (A$ million)",848.0,847.55,yes
+Table 11,May 2026 tiers: buyers still buying per 100 reference installations (total-support reading),59.0,58.91,yes
+Table 11,"May 2026 tiers: public cost per 100,000 reference installations (A$ million)",295.0,294.68,yes
+Table 11,April 2027 shape at the 2026 factor: buyers still buying per 100 reference installations (total-support reading),41.0,41.15,yes
+Table 11,"April 2027 shape at the 2026 factor: public cost per 100,000 reference installations (A$ million)",159.0,159.09,yes
+Table 11,cap at 14 kWh: buyers still buying per 100 reference installations (total-support reading),34.0,33.99,yes
+Table 11,"cap at 14 kWh: public cost per 100,000 reference installations (A$ million)",117.0,117.19,yes
+Table 11,cap at the cycling limit: buyers still buying per 100 reference installations (total-support reading),32.0,32.04,yes
+Table 11,"cap at the cycling limit: public cost per 100,000 reference installations (A$ million)",95.0,95.43,yes
+Table 11,April 2027 rule at its own factor 5.0: buyers still buying per 100 reference installations (total-support reading),41.0,41.15,yes
+Table 11,"April 2027 rule at its own factor 5.0: public cost per 100,000 reference installations (A$ million)",117.0,116.98,yes
+Table 11,"old shape: A$ per net tonne, household view",562.0,561.68,yes
+Table 11,"old shape: A$ per net tonne, system view",1900.0,1915.43,yes
+Table 11,"May 2026 tiers: A$ per net tonne, household view",360.0,359.58,yes
+Table 11,"May 2026 tiers: A$ per net tonne, system view",1200.0,1205.54,yes
+Table 11,"April 2027 shape at the 2026 factor: A$ per net tonne, household view",290.0,290.09,yes
+Table 11,"April 2027 shape at the 2026 factor: A$ per net tonne, system view",960.0,961.49,yes
+Table 11,"cap at 14 kWh: A$ per net tonne, household view",264.0,263.8,yes
+Table 11,"cap at 14 kWh: A$ per net tonne, system view",870.0,871.98,yes
+Table 11,"cap at the cycling limit: A$ per net tonne, household view",229.0,228.58,yes
+Table 11,"cap at the cycling limit: A$ per net tonne, system view",750.0,751.55,yes
+Table 11,"April 2027 rule at its own factor 5.0: A$ per net tonne, household view",213.0,213.3,yes
+Table 11,"April 2027 rule at its own factor 5.0: A$ per net tonne, system view",710.0,706.98,yes
+"Results, RQ4",marginal-rate reading: buyers still buying with a cap at 14 kWh (per 100),24.0,23.51,yes
+"Results, RQ4",marginal-rate reading: buyers still buying with a cap at the cycling limit (per 100),25.0,25.35,yes
+"Results, RQ4","marginal-rate reading: A$ per net tonne with a cap at 14 kWh, household view",258.0,258.1,yes
+"Results, RQ4","marginal-rate reading: A$ per net tonne with a cap at the cycling limit, household view",227.0,226.53,yes
+"Results, RQ4","cap at the cycling limit: net carbon per 100,000 installations (Mt)",0.41,0.4092,yes
+"Results, RQ4","old shape: net carbon per 100,000 installations (Mt)",1.51,1.509,yes
+"Results, RQ4",cap at the cycling limit: share of the old shape's net carbon (%),27.0,27.12,yes
+"Results, RQ4",cap at the cycling limit: share of the old shape's public cost (%),11.0,11.26,yes
+"Results, RQ4","smallest share of lost large-battery buyers who must have bought a smaller one, February-March baseline (%)",6.5,6.524,yes
+"Results, RQ4","largest share consistent with a monotone response, February-March baseline (%)",23.1,23.137,yes
+"Results, RQ4",model share above 28 kWh under the May 2026 rule (%),27.3,27.255,yes
+"Results, RQ4","April 2027 rule, total-support reading: share above 28 kWh (%)",14.0,14.001,yes
+"Results, RQ4","April 2027 rule, marginal-rate reading: share above 28 kWh (%)",17.5,17.454,yes
+"Results, RQ4","March 2027 rule, marginal-rate reading: share above 28 kWh (%)",35.5,35.503,yes
+"Results, RQ4","sensitivity runs (scenario x reading x view) with the main run's ranking HEDCFBGA, of 22",22.0,22.0,yes
+"Results, RQ4","main ranking by A$ per net tonne is H, E, D, C, F, B, G, A (1 = yes)",1.0,1.0,yes
+Table 12,installed to September 2026: total battery mass (thousand tonnes),189.0,189.15,yes
+Table 12,"installed to September 2026: peak annual waste, median (thousand tonnes)",23.15,23.1513,yes
+Table 12,"installed to September 2026: peak annual waste, lower end (thousand tonnes)",14.57,14.5741,yes
+Table 12,"installed to September 2026: peak annual waste, upper end (thousand tonnes)",34.8,34.8033,yes
+Table 12,"installed to September 2026: peak year, median",2038.0,2038.0,yes
+Table 12,"installed to September 2026: peak year, lower end",2036.0,2036.0,yes
+Table 12,"installed to September 2026: peak year, upper end",2041.0,2041.0,yes
+Table 12,40 GWh by 2030: total battery mass (thousand tonnes),495.0,494.9,yes
+Table 12,"40 GWh by 2030: peak annual waste, median (thousand tonnes)",53.86,53.8609,yes
+Table 12,"40 GWh by 2030: peak annual waste, lower end (thousand tonnes)",36.31,36.308,yes
+Table 12,"40 GWh by 2030: peak annual waste, upper end (thousand tonnes)",73.32,73.3216,yes
+Table 12,"40 GWh by 2030: peak year, median",2040.0,2040.0,yes
+Table 12,"40 GWh by 2030: peak year, lower end",2037.0,2037.0,yes
+Table 12,"40 GWh by 2030: peak year, upper end",2043.0,2043.0,yes
+Table 12,59.2 GWh by 2029-30: total battery mass (thousand tonnes),732.0,732.46,yes
+Table 12,"59.2 GWh by 2029-30: peak annual waste, median (thousand tonnes)",80.08,80.0808,yes
+Table 12,"59.2 GWh by 2029-30: peak annual waste, lower end (thousand tonnes)",53.93,53.9318,yes
+Table 12,"59.2 GWh by 2029-30: peak annual waste, upper end (thousand tonnes)",108.96,108.9642,yes
+Table 12,"59.2 GWh by 2029-30: peak year, median",2040.0,2040.0,yes
+Table 12,"59.2 GWh by 2029-30: peak year, lower end",2038.0,2038.0,yes
+Table 12,"59.2 GWh by 2029-30: peak year, upper end",2043.0,2043.0,yes
+"Results, RQ5",40 GWh case: waste in 2036 (thousand tonnes),30.41,30.4135,yes
+"Results, RQ5",40 GWh case: waste in 2036 as a share of CSIRO's all-lithium-ion projection for 2036 (%),22.4,22.363,yes
+"Results, RQ5",installed to September 2026: waste in 2036 as a share of CSIRO's projection (%),12.4,12.365,yes
+"Results, RQ5",CSIRO projection for 2036 (thousand tonnes),136.0,136.0,yes
+"Results, RQ5",40 GWh case: cumulative waste to 2040 (thousand tonnes),281.0,280.74,yes
+"Results, RQ5",purchase profile rising: 40 GWh peak (thousand tonnes),51.8,51.839,yes
+"Results, RQ5",purchase profile declining: 40 GWh peak (thousand tonnes),56.6,56.587,yes
+"Results, RQ5",purchase profile rising: peak year,2040.0,2040.0,yes
+"Results, RQ5",purchase profile declining: peak year,2040.0,2040.0,yes
+Table 12,levy low case: cost per kilogram (A$),4.5,4.5,yes
+Table 12,levy low case: paid at retirement (A$ per kWh),56.0,55.68,yes
+Table 12,levy low case: prepaid at 3% a year real (A$ per kWh),39.0,38.68,yes
+Table 12,levy low case: prepaid at 7% a year real (A$ per kWh),24.0,24.48,yes
+Table 12,levy low case: prepaid at 3% as a share of first-tier support at factor 6.8 (%),14.0,14.22,yes
+Table 12,"levy low case: liability of a 40 GWh program, undiscounted (A$ billion)",2.2,2.227,yes
+Table 12,"levy low case: liability of a 40 GWh program, prepaid at 3% (A$ billion)",1.5,1.547,yes
+Table 12,levy mid case: cost per kilogram (A$),8.5,8.5,yes
+Table 12,levy mid case: paid at retirement (A$ per kWh),105.0,105.17,yes
+Table 12,levy mid case: prepaid at 3% a year real (A$ per kWh),73.0,73.06,yes
+Table 12,levy mid case: prepaid at 7% a year real (A$ per kWh),46.0,46.23,yes
+Table 12,levy mid case: prepaid at 3% as a share of first-tier support at factor 6.8 (%),27.0,26.86,yes
+Table 12,"levy mid case: liability of a 40 GWh program, undiscounted (A$ billion)",4.2,4.207,yes
+Table 12,"levy mid case: liability of a 40 GWh program, prepaid at 3% (A$ billion)",2.9,2.923,yes
+Table 12,levy high case: cost per kilogram (A$),14.95,14.95,yes
+Table 12,levy high case: paid at retirement (A$ per kWh),185.0,184.97,yes
+Table 12,levy high case: prepaid at 3% a year real (A$ per kWh),129.0,128.51,yes
+Table 12,levy high case: prepaid at 7% a year real (A$ per kWh),81.0,81.32,yes
+Table 12,levy high case: prepaid at 3% as a share of first-tier support at factor 6.8 (%),47.0,47.24,yes
+Table 12,"levy high case: liability of a 40 GWh program, undiscounted (A$ billion)",7.4,7.399,yes
+Table 12,"levy high case: liability of a 40 GWh program, prepaid at 3% (A$ billion)",5.1,5.14,yes
+"Results, RQ5",first-tier support per kWh at factor 6.8 (A$),272.0,272.0,yes
+"Results, RQ5",first-tier support per kWh at factor 5.0 (A$),200.0,200.0,yes
+"Results, RQ5",extra capacity: mass (thousand tonnes),29.38,29.3832,yes
+"Results, RQ5","extra capacity, low cost case: end-of-life liability (A$ million)",132.0,132.22,yes
+"Results, RQ5","extra capacity, low cost case: lower end (A$ million)",99.0,98.73,yes
+"Results, RQ5","extra capacity, low cost case: upper end (A$ million)",171.0,170.91,yes
+"Results, RQ5","extra capacity, low cost case: share of its public cost (%)",18.0,17.66,yes
+"Results, RQ5","extra capacity, mid cost case: end-of-life liability (A$ million)",250.0,249.76,yes
+"Results, RQ5","extra capacity, mid cost case: lower end (A$ million)",186.0,186.5,yes
+"Results, RQ5","extra capacity, mid cost case: upper end (A$ million)",323.0,322.83,yes
+"Results, RQ5","extra capacity, mid cost case: share of its public cost (%)",33.0,33.36,yes
+"Results, RQ5","extra capacity, high cost case: end-of-life liability (A$ million)",439.0,439.28,yes
+"Results, RQ5","extra capacity, high cost case: lower end (A$ million)",328.0,328.01,yes
+"Results, RQ5","extra capacity, high cost case: upper end (A$ million)",568.0,567.8,yes
+"Results, RQ5","extra capacity, high cost case: share of its public cost (%)",59.0,58.67,yes
+"Results, RQ5",extra capacity: public cost from certificates (A$ million),749.0,748.7,yes
+"Results, RQ6","GenCost utility battery, 2 hours: total cost (A$ per kWh)",525.0,525.0,yes
+"Results, RQ6","GenCost utility battery, 4 hours: total cost (A$ per kWh)",385.0,385.0,yes
+"Results, RQ6","GenCost utility battery, 8 hours: total cost (A$ per kWh)",308.0,308.0,yes
+"Results, RQ6","GenCost utility battery, 2 hours: total cost (A$ per kW)",1050.0,1050.0,yes
+"Results, RQ6","GenCost utility battery, 4 hours: total cost (A$ per kW)",1540.0,1540.0,yes
+"Results, RQ6","GenCost household battery, installed, excluding subsidies (A$ per kWh)",1100.0,1100.0,yes
+"Results, RQ6",AEMO evening-peak import reduction (kW),0.7,0.7,yes
+"Results, RQ6",AEMO window times reduction (kWh a day),3.5,3.5,yes
+Table 13,old rule: average size of the mix priced (kWh),32.24,32.2416,yes
+Table 13,May 2026 rule: average size of the mix priced (kWh),25.43,25.4315,yes
+Table 13,old rule: support per installation (A$),10633.0,10633.36,yes
+Table 13,"old rule: support per modelled cycled kWh, median (A$)",710.0,710.41,yes
+Table 13,"old rule: support per modelled cycled kWh, 5th percentile (A$)",566.0,566.42,yes
+Table 13,"old rule: support per modelled cycled kWh, 95th percentile (A$)",1030.0,1029.92,yes
+Table 13,old rule: support per kWh moved into the evening each day (A$),3038.0,3038.1,yes
+Table 13,old rule: evening reduction at which support equals a 4-hour utility battery (kW),6.9,6.905,yes
+Table 13,old rule: evening reduction at which support equals a 2-hour utility battery (kW),10.1,10.127,yes
+Table 13,May 2026 rule: support per installation (A$),5163.0,5162.51,yes
+Table 13,"May 2026 rule: support per modelled cycled kWh, median (A$)",374.0,373.72,yes
+Table 13,"May 2026 rule: support per modelled cycled kWh, 5th percentile (A$)",305.0,305.27,yes
+Table 13,"May 2026 rule: support per modelled cycled kWh, 95th percentile (A$)",519.0,518.89,yes
+Table 13,May 2026 rule: support per kWh moved into the evening each day (A$),1475.0,1475.0,yes
+Table 13,May 2026 rule: evening reduction at which support equals a 4-hour utility battery (kW),3.4,3.352,yes
+Table 13,May 2026 rule: evening reduction at which support equals a 2-hour utility battery (kW),4.9,4.917,yes
+Table 13,April 2027 rule: support per installation (A$),3124.0,3124.37,yes
+Table 13,"April 2027 rule: support per modelled cycled kWh, median (A$)",226.0,226.18,yes
+Table 13,"April 2027 rule: support per modelled cycled kWh, 5th percentile (A$)",185.0,184.75,yes
+Table 13,"April 2027 rule: support per modelled cycled kWh, 95th percentile (A$)",314.0,314.03,yes
+Table 13,April 2027 rule: support per kWh moved into the evening each day (A$),893.0,892.68,yes
+Table 13,April 2027 rule: evening reduction at which support equals a 4-hour utility battery (kW),2.0,2.029,yes
+Table 13,April 2027 rule: evening reduction at which support equals a 2-hour utility battery (kW),3.0,2.976,yes
+"Results, RQ6",May 2026 rule: support per evening kWh as a multiple of the 4-hour utility cost,3.8,3.831,yes
+"Results, RQ6",April 2027 rule: support per evening kWh as a multiple of the 4-hour utility cost,2.3,2.319,yes
+"Results, RQ6",May 2026 rule: support per cycled kWh as a share of the 4-hour utility cost,0.97,0.971,yes
+"Results, RQ6",May 2026 rule: observed 0.7 kW as a share of the 3.4 kW break-even (%),21.0,20.88,yes
+"Results, RQ6",May 2026 rule: smallest size at which support per cycled kWh passes the 4-hour utility cost (kWh),24.0,24.0,yes
+"Results, RQ6",May 2026 rule: support as a share of the installed household price (%),18.0,18.45,yes
+"Results, RQ6","modelled discharge per installation, median (kWh a day)",8.2,8.227,yes
+"Results, RQ6","observed evening kWh as a share of modelled discharge, median",0.43,0.425,yes
+"Results, RQ6","observed evening kWh as a share of modelled discharge, 5th percentile",0.29,0.29,yes
+"Results, RQ6","observed evening kWh as a share of modelled discharge, 95th percentile",0.67,0.671,yes
+"Results, RQ6",fleet household: carbon return in the model (times),9.24,9.239,yes
+"Results, RQ6",fleet household: carbon return if discharge is only the evening-window floor (times),3.92,3.917,yes
+"Results, RQ6",fleet household: lower end at the floor (times),3.1,3.096,yes
+"Results, RQ6",fleet household: upper end at the floor (times),5.1,5.1,yes
+"Results, RQ6",fleet household: draws above 1 at the floor (%),100.0,100.0,yes
+"Results, RQ6",fleet system: carbon return in the model (times),2.51,2.51,yes
+"Results, RQ6",fleet system: carbon return if discharge is only the evening-window floor (times),1.12,1.117,yes
+"Results, RQ6",fleet system: lower end at the floor (times),-0.21,-0.213,yes
+"Results, RQ6",fleet system: upper end at the floor (times),2.64,2.64,yes
+"Results, RQ6",fleet system: draws above 1 at the floor (%),54.0,53.93,yes
+"Results, RQ6",extra capacity household: carbon return in the model (times),3.06,3.06,yes
+"Results, RQ6",extra capacity household: carbon return if discharge is only the evening-window floor (times),1.32,1.322,yes
+"Results, RQ6",extra capacity household: lower end at the floor (times),0.34,0.339,yes
+"Results, RQ6",extra capacity household: upper end at the floor (times),2.34,2.345,yes
+"Results, RQ6",extra capacity household: draws above 1 at the floor (%),66.0,66.27,yes
+"Results, RQ6",extra capacity system: carbon return in the model (times),0.66,0.655,yes
+"Results, RQ6",extra capacity system: carbon return if discharge is only the evening-window floor (times),0.29,0.29,yes
+"Results, RQ6",extra capacity system: lower end at the floor (times),-0.06,-0.063,yes
+"Results, RQ6",extra capacity system: upper end at the floor (times),1.1,1.102,yes
+"Results, RQ6",extra capacity system: draws above 1 at the floor (%),8.0,7.54,yes

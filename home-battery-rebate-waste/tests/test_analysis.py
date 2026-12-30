@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from common import RAW, ols, prof  # noqa: E402
 
 
-CHECK_COUNT = 600  # number of manuscript values that step 6 compares (results/paper_numbers_check.csv)
+CHECK_COUNT = 768  # number of manuscript values that step 6 compares (results/paper_numbers_check.csv)
 
 
 class TestRawData(unittest.TestCase):
@@ -201,6 +201,61 @@ class TestTest2027(unittest.TestCase):
         self.assertLess(n["share_total_rule_pct"], n["ref_share_mean_pct"])
 
 
+class TestDesignRoadmapValue(unittest.TestCase):
+    """Raw files and committed results behind the rebate-design, end-of-life and value-for-money steps (25 to 27)."""
+
+    def test_new_raw_files_have_sources(self):
+        for f in ("end_of_life_costs_and_arisings_published.csv", "program_volume_scenarios_published.csv", "gencost_storage_costs_published.csv"):
+            d = pd.read_csv(RAW / f)
+            self.assertFalse(d[["series", "period", "value", "unit", "source", "how_obtained"]].isna().any().any(), f)
+
+    def test_gencost_per_kw_is_per_kwh_times_hours(self):
+        g = pd.read_csv(RAW / "gencost_storage_costs_published.csv").set_index("series")
+        for h in (1, 2, 4, 8):
+            self.assertAlmostEqual(float(g.loc[f"utility_storage_{h}h_total_cost", "value"]) * h, float(g.loc[f"utility_storage_{h}h_total_cost_per_kw", "value"]), delta=1.0)
+
+    def test_design_ranking_is_the_same_in_every_sensitivity_run(self):
+        s = pd.read_csv(ROOT / "results" / "design_frontier_sensitivity.csv")
+        s = s[s.design.isin(list("ABCDEFGH"))]
+        for (sc, rd), g in s.groupby(["scenario", "reading"]):
+            for col in ("A_per_net_t_hh", "A_per_net_t_sys"):
+                self.assertEqual("".join(g.sort_values(col).design), "HEDCFBGA", (sc, rd, col))
+
+    def test_design_model_reproduces_the_may_2026_bands_and_the_downsizing_bounds_are_ordered(self):
+        f = pd.read_csv(ROOT / "results" / "design_response_fit.csv")
+        for band in ("14-28", "28-50", "50+"):
+            r = f[f.band == band]
+            self.assertTrue(((r.observed_change_pct - r.model_change_pct).abs() < 0.5).all(), r.to_string())
+        b = pd.read_csv(ROOT / "results" / "design_downsizing_bounds.csv")
+        self.assertTrue((b.downsizing_min < b.downsizing_max_monotone).all())
+
+    def test_end_of_life_scenarios_are_ordered_and_the_levy_rises_with_cost_and_falls_with_discounting(self):
+        import json
+        n = json.loads((ROOT / "results" / "numbers_26.json").read_text())
+        self.assertAlmostEqual(n["observed_capacity_GWh"], 15.288, places=3)
+        self.assertLess(n["inst_peak_kt_per_year_median"], n["gov40_peak_kt_per_year_median"])
+        self.assertLess(n["gov40_peak_kt_per_year_median"], n["cec59_peak_kt_per_year_median"])
+        for r in (0, 3, 7):
+            self.assertLess(n[f"levy_low_{r}pct_levy_A_per_kWh_median"], n[f"levy_mid_{r}pct_levy_A_per_kWh_median"])
+            self.assertLess(n[f"levy_mid_{r}pct_levy_A_per_kWh_median"], n[f"levy_high_{r}pct_levy_A_per_kWh_median"])
+        for c in ("low", "mid", "high"):
+            self.assertLess(n[f"levy_{c}_7pct_levy_A_per_kWh_median"], n[f"levy_{c}_3pct_levy_A_per_kWh_median"])
+            self.assertLess(n[f"levy_{c}_3pct_levy_A_per_kWh_median"], n[f"levy_{c}_0pct_levy_A_per_kWh_median"])
+        # the installed-only peak equals the Weibull peak of step 4 times the median mass (23.15 kt is the figure of Table 4)
+        self.assertAlmostEqual(n["inst_peak_kt_per_year_median"], 23.15, places=1)
+
+    def test_value_for_money_break_even_is_far_above_the_observed_evening_reduction(self):
+        import json
+        n = json.loads((ROOT / "results" / "numbers_27.json").read_text())
+        for tag in ("old", "may26", "apr27"):
+            self.assertGreater(n[f"{tag}_breakeven_evening_reduction_kW_4h"], 2 * n["evening_kw"])
+        self.assertGreater(n["old_support_per_install_A"], n["may26_support_per_install_A"])
+        self.assertGreater(n["may26_support_per_install_A"], n["apr27_support_per_install_A"])
+        # the carbon return at the evening-window floor never exceeds the return in the model
+        for q in ("fleet_household", "fleet_system", "extra_capacity_household", "extra_capacity_system"):
+            self.assertLess(n[f"cycling_{q}_return_scaled_to_observed_median"], n[f"cycling_{q}_return_model_median"])
+
+
 @unittest.skipIf(os.environ.get("SKIP_SLOW") == "1", "SKIP_SLOW=1")
 class TestReproduction(unittest.TestCase):
     """Run the whole analysis from a clean copy and check every manuscript number."""
@@ -221,11 +276,13 @@ class TestReproduction(unittest.TestCase):
                 self.assertTrue((dst / "figures" / f).exists(), f)
             for f in ("size_band_installs_monthly.csv", "size_band_response_baselines.csv", "size_band_support_vs_installs.csv", "lifetime_spread_sensitivity.csv"):
                 self.assertTrue((dst / "results" / f).exists(), f)
-            for f in ("postcode_test.csv", "prediction_thresholds.csv", "predictions_2027_power.csv", "test_2027_demo_verdicts.csv", "public_cost_extra_capacity.csv", "numbers_22.json", "numbers_23.json", "numbers_24.json", "net_carbon_system_footprint.csv", "sensitivity_benchmark_range.csv", "numbers_16.json", "numbers_17.json"):
+            for f in ("postcode_test.csv", "prediction_thresholds.csv", "predictions_2027_power.csv", "test_2027_demo_verdicts.csv", "public_cost_extra_capacity.csv", "numbers_22.json", "numbers_23.json", "numbers_24.json", "net_carbon_system_footprint.csv", "sensitivity_benchmark_range.csv", "numbers_16.json", "numbers_17.json", "design_frontier.csv", "design_frontier_sensitivity.csv", "design_downsizing_bounds.csv", "eol_roadmap_summary.csv", "eol_levy_cases.csv", "value_for_money_by_rule.csv", "value_for_money_cycling_check.csv", "numbers_25.json", "numbers_26.json", "numbers_27.json"):
                 self.assertTrue((dst / "results" / f).exists(), f)
             for f in ("cross_check_postcode_vs_report.csv", "sensitivity_postcode_snapshot.csv", "announcement_effect.csv", "official_benchmarks.csv", "mass_sensitivity.csv", "battery_kg_per_kwh_by_brand.csv", "net_carbon_headline.csv", "net_carbon_by_state.csv", "net_carbon_sensitivity.csv"):
                 self.assertTrue((dst / "results" / f).exists(), f)
             self.assertTrue((dst / "figures" / "paper_fig3_net_carbon.png").exists())
+            for f in ("fig_design_frontier.png", "fig_eol_roadmap.png", "fig_value_for_money.png"):
+                self.assertTrue((dst / "figures" / f).exists(), f)
             h = pd.read_csv(dst / "results" / "net_carbon_headline.csv").set_index("quantity")["median"]
             fleet = "Fleet (all batteries installed July 2025 to September 2026)"
             self.assertAlmostEqual(h[fleet + ": manufacturing carbon (cells)"], 0.948, places=3)   # same as Table 1

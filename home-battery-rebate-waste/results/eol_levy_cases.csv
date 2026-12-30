@@ -1,0 +1,10 @@
+case,label,cost_A_per_kg,discount_rate_pct,levy_A_per_kWh_median,levy_A_per_kWh_low,levy_A_per_kWh_high,pct_of_first_tier_support_now,pct_of_first_tier_support_apr27,pct_of_household_battery_price,liability_A_bn_gov40_undiscounted,prepaid_A_bn_gov40,liability_A_bn_cec59_undiscounted,prepaid_A_bn_cec59
+low,"B-Cycle metro collection, sorting and processing",4.5,0.0,55.677,49.371,62.208,20.469,27.838,5.062,2.227,2.227,3.296,3.296
+low,"B-Cycle metro collection, sorting and processing",4.5,3.0,38.681,33.11,44.826,14.221,19.34,3.516,2.227,1.547,3.296,2.29
+low,"B-Cycle metro collection, sorting and processing",4.5,7.0,24.476,19.632,30.459,8.999,12.238,2.225,2.227,0.979,3.296,1.449
+mid,"Queensland pilot recycler price, lower",8.5,0.0,105.167,93.256,117.503,38.664,52.583,9.561,4.207,4.207,6.226,6.226
+mid,"Queensland pilot recycler price, lower",8.5,3.0,73.064,62.542,84.67,26.862,36.532,6.642,4.207,2.923,6.226,4.325
+mid,"Queensland pilot recycler price, lower",8.5,7.0,46.233,37.083,57.534,16.997,23.116,4.203,4.207,1.849,6.226,2.737
+high,"Queensland pilot recycler price, upper",14.95,0.0,184.97,164.02,206.668,68.004,92.485,16.815,7.399,7.399,10.95,10.95
+high,"Queensland pilot recycler price, upper",14.95,3.0,128.506,110.0,148.92,47.245,64.253,11.682,7.399,5.14,10.95,7.608
+high,"Queensland pilot recycler price, upper",14.95,7.0,81.315,65.222,101.192,29.895,40.658,7.392,7.399,3.253,10.95,4.814
