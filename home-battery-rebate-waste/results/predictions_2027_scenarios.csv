@@ -1,0 +1,5 @@
+scenario,fall_28_50_pct,fall_50plus_pct,share_0_14_pct,share_14_28_pct,share_28_50_pct,share_50plus_pct,share_above_28_pct,average_size_kWh,meets_P3,meets_P2
+no rule effect (reference mix),0.0,0.0,13.58,55.4,30.95,0.06,31.02,25.2,False,False
+total-support rule,33.85,90.44,15.17,61.88,22.87,0.07,22.94,23.61,True,True
+May 2026 analogue,71.97,90.44,17.48,71.28,11.16,0.08,11.24,21.29,True,True
+marginal-rate rule,81.92,90.44,18.2,74.22,7.5,0.09,7.58,20.57,True,True

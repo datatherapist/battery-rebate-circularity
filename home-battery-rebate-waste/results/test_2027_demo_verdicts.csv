@@ -1,0 +1,5 @@
+intended,verdict,P1,P2,P3,P4,T1,T2,share_aj,size_aj
+replicated at the date the rule applies,replicated at the date the rule applies,True,True,True,True,True,True,22.0,23.6
+"size response seen, timing does not match the rule","size response seen, timing does not match the rule",True,True,True,True,False,True,22.0,23.6
+not replicated: H1 narrowed to the bands above 28 kWh,not replicated: H1 narrowed to the bands above 28 kWh,True,False,False,True,True,False,32.0,25.5
+uninformative: the placebo moved,uninformative: the placebo moved,True,True,True,False,True,True,22.0,23.6

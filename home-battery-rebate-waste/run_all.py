@@ -1,6 +1,6 @@
 """Run the whole analysis in order.
 
-    python run_all.py                  # steps 1-4, 13, 14, 12, 16, 17, 8, 18, 19, 6, then 9-11 and the exploratory figure
+    python run_all.py                  # steps 1-4, 13, 14, 12, 16, 17, 8, 18-24, 6, then 9-11 and the exploratory figure
     python run_all.py --no-exploratory # without the exploratory figure
 
 Steps 7 and 15 (building the postcode totals from the regulator's large downloads) and the folder form of step 16 are
@@ -30,6 +30,9 @@ PAPER_STEPS = [
     "src/19_carbon_breakeven.py",                    # break-even footprints and use of capacity (Table 6); needs step 12; before the number check
     "src/20_carbon_published_footprints.py",         # break-even rule placed on published footprints (Results, carbon); needs step 12; before the number check
     "src/21_field_anchors.py",                       # early-retirement scenario and outside size series; before the number check
+    "src/22_predictions_2027.py",                    # support schedule, simulated operating characteristics of the 2027 test, band order; before the number check
+    "src/23_test_2027.py",                           # executable 2027 test (runs on data/raw/cer_monthly_2027.csv once it exists) and its demonstration; needs step 22
+    "src/24_cost_per_tonne.py",                      # public cost per net tonne, marginal cost by size, observed-cycling anchor; needs steps 12 and 22; before the number check
     "src/06_check_paper_numbers.py",
     "src/09_announcement_effect.py",           # supplementary
     "src/10_check_against_official_statements.py",   # supplementary

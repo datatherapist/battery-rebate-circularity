@@ -1,0 +1,7 @@
+tau_points,noise_multiplier,midpoint_share_pct,p_total_rule_called_total,p_marginal_rule_called_marginal
+0.0,1.0,15.2631,1.0,1.0
+0.0,2.0,15.2631,0.9997,0.9994
+2.5,1.0,15.2631,0.9976,0.9978
+2.5,2.0,15.2631,0.9883,0.9874
+5.0,1.0,15.2631,0.9324,0.9332
+5.0,2.0,15.2631,0.9187,0.9191

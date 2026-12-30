@@ -514,3 +514,88 @@ Table 6,"phi for half of draws at 210 kg, system view",0.64,0.642,yes
 "Results, outside series",SunWiz above the regulator's series in May 2026 (kWh),16.1,16.1,yes
 "Results, outside series",months in which both series are reported,5.0,5.0,yes
 "Results, outside series","Germany 2025 derived: 4.57 GWh over about 550,000 systems (kWh)",8.3,8.309,yes
+"Table 2, P5",factor before 1 January 2027 (certificates per kWh),6.8,6.8,yes
+"Table 2, P5",factor from 1 January 2027,5.7,5.7,yes
+"Table 2, P5",factor from 1 April 2027,5.0,5.0,yes
+"Table 2, P5",rise in the share above 28 kWh in April 2026 on February-March (points),15.2,15.2,yes
+"Table 2, P6","reference 14-28 kWh installations a month, May to August 2026 mean",16028.0,16028.4,yes
+"Table 2, P6",rise in the 14-28 kWh band in May 2026 (%),9.4,9.403,yes
+"Table 2, P6",fall in marginal support in the 14-28 kWh band in May 2026 (%),51.0,51.43,yes
+Decision rule,midpoint share above 28 kWh for reading S (%),15.3,15.263,yes
+Decision rule,share above 28 kWh under the marginal-rate reading (%),7.6,7.582,yes
+Decision rule,share above 28 kWh under the total-support reading (%),22.9,22.944,yes
+Decision rule,fall in the 28-50 kWh band under the marginal-rate reading (%),82.0,81.92,yes
+Decision rule,fall in the 28-50 kWh band under the total-support reading (%),34.0,33.85,yes
+"Results, band order",Spearman correlation with the cut in total support,0.8,0.8,yes
+"Results, band order","exact one-sided p, total support",0.17,0.1667,yes
+"Results, band order",Spearman correlation with the cut in marginal support,-0.4,-0.4,yes
+"Results, band order","exact one-sided p, marginal support",0.79,0.7917,yes
+"Results, band order",orderings of four bands,24.0,24.0,yes
+Decision rule,"P2 and P3 met with no effect, level drift 0 (%)",5.0,4.97,yes
+Decision rule,"P2 and P3 met with no effect, level drift 2.5 points (%)",24.3,24.27,yes
+Decision rule,"P2 and P3 met with no effect, level drift 5 points (%)",35.5,35.52,yes
+Decision rule,"replicated verdict with no effect, drift 0 (%)",2.8,2.8,yes
+Decision rule,"replicated verdict with no effect, drift 2.5 (%)",6.9,6.9,yes
+Decision rule,"replicated verdict with no effect, drift 5 (%)",5.2,5.24,yes
+Decision rule,"all four conditions met under the total-support rule, drift 0 (%)",99.0,99.04,yes
+Decision rule,"all four conditions met under the total-support rule, drift 2.5 (%)",94.1,94.06,yes
+Decision rule,"all four conditions met under the total-support rule, drift 5 (%)",77.9,77.9,yes
+Decision rule,"placebo passes, drift of 10% (%)",96.6,96.615,yes
+Decision rule,"placebo passes, drift of 25% (%)",67.6,67.57,yes
+Decision rule,"uninformative from drift, lower end (%)",3.0,3.39,yes
+Decision rule,"uninformative from drift, upper end (%)",32.0,32.43,yes
+Decision rule,"S names the true reading, shift of 2.5 points (%)",99.8,99.755,yes
+Decision rule,"S names the true reading, shift of 5 points (%)",93.2,93.24,yes
+Limitations,"P2 and P3 met with no effect, smallest of the settings (%)",5.0,4.97,yes
+Limitations,"P2 and P3 met with no effect, largest of the settings (%)",36.0,35.7,yes
+Limitations,"replicated verdict with no effect, smallest of the settings (%)",3.0,2.8,yes
+Limitations,"replicated verdict with no effect, largest of the settings (%)",10.0,9.72,yes
+"Discussion, marginal against total","fall in total support from April 2027, 7 kWh battery (%)",12.0,12.28,yes
+"Discussion, marginal against total","fall in total support from April 2027, 39 kWh battery (%)",24.0,23.55,yes
+"Discussion, marginal against total","share above 28 kWh, marginal-rate reading (%, to the nearest whole)",8.0,7.58,yes
+"Discussion, marginal against total","share above 28 kWh, total-support reading (%, to the nearest whole)",23.0,22.94,yes
+"Results, public cost",support for the extra capacity (A$ billion),0.75,0.7487,yes
+"Results, public cost","support for the extra capacity, lower end (A$ billion)",0.59,0.5922,yes
+"Results, public cost","support for the extra capacity, upper end (A$ billion)",0.91,0.9102,yes
+"Results, public cost",support per extra kWh (A$),314.0,314.34,yes
+"Results, public cost",support per kWh from January to April 2026 (A$),336.0,336.0,yes
+"Results, public cost",extra capacity in the months counted (GWh),2.38,2.3819,yes
+Table 10,household view: draws with a positive net (%),88.0,88.45,yes
+Table 10,"household view: cost per net tonne, median of positive draws (A$)",2100.0,2125.05,yes
+Table 10,"household view: interquartile range, lower (A$)",1400.0,1364.27,yes
+Table 10,"household view: interquartile range, upper (A$)",4300.0,4303.1,yes
+Table 10,system view: draws with a positive net (%),37.0,37.35,yes
+Table 10,"system view: cost per net tonne, median of positive draws (A$)",6700.0,6703.51,yes
+Table 10,"system view: interquartile range, lower (A$)",3600.0,3637.64,yes
+Table 10,"system view: interquartile range, upper (A$)",15200.0,15208.83,yes
+Table 10,"all batteries, household view (A$ per net tonne)",619.0,619.18,yes
+Table 10,"all batteries, system view (A$ per net tonne)",3400.0,3364.34,yes
+Table 10,"one more kWh at 10 kWh, household view (A$ per net tonne)",334.0,333.65,yes
+Table 10,"one more kWh at 10 kWh, household view, draws positive (%)",95.0,95.32,yes
+Table 10,"one more kWh at 10 kWh, system view (A$ per net tonne)",1100.0,1128.28,yes
+Table 10,"one more kWh at 10 kWh, system view, draws positive (%)",69.0,69.06,yes
+Table 10,"one more kWh at 20 kWh or above, household view (A$ per net tonne)",2400.0,2412.01,yes
+Table 10,"one more kWh at 20 kWh or above, household view, draws positive (%)",81.0,81.2,yes
+Table 10,"one more kWh at 20 kWh or above, system view (A$ per net tonne)",7700.0,7684.11,yes
+Table 10,"one more kWh at 20 kWh or above, system view, draws positive (%)",33.0,33.36,yes
+"Results, public cost",system view: draws with no net carbon above the usable size (%),67.0,66.64,yes
+"Results, public cost",support for one more kWh at 40 kWh from May 2026 (A$),41.0,40.8,yes
+"Results, public cost",cost per net tonne in times the ACCU price,57.0,56.67,yes
+"Results, public cost",ACCU price (A$ per tonne),37.5,37.5,yes
+"Results, public cost","cost containment price, 2026-27 (A$ per tonne)",87.72,87.72,yes
+"Results, public cost",cost per net tonne in times the cost containment price,24.0,24.23,yes
+"Results, public cost",system view: median net carbon of the extra capacity (Mt),-0.05,-0.0499,yes
+"Results, public cost",all batteries: modelled support (A$ billion),4.8,4.841,yes
+"Results, throughput","observed cycling, lower end (cycles a day)",0.55,0.5479,yes
+"Results, throughput","observed cycling, upper end (cycles a day)",0.68,0.6849,yes
+"Results, throughput","household view net carbon, main model (Mt)",0.3,0.3007,yes
+"Results, throughput","household view net carbon, observed cycling (Mt)",0.33,0.3279,yes
+"Results, throughput","system view net carbon, observed cycling (Mt)",-0.05,-0.0451,yes
+"Results, throughput","AEMO evening-peak window, reduction in import times five hours (kWh a day)",3.5,3.5,yes
+"Results, throughput","modelled discharge per installation, median (kWh a day)",8.2,8.227,yes
+"Results, throughput","modelled discharge per installation, lower end (kWh a day)",5.2,5.216,yes
+"Results, throughput","modelled discharge per installation, upper end (kWh a day)",12.1,12.052,yes
+"Results, throughput",draws below the AEMO window (%),0.02,0.024,yes
+"Results, throughput",AEMO June quarter 2026 reduction in evening-peak import (kW),0.7,0.7,yes
+"Results, throughput",AEMO September quarter 2026 reduction in evening-peak import (%),74.0,74.0,yes
+"Results, throughput",evening-peak window (hours),5.0,5.0,yes

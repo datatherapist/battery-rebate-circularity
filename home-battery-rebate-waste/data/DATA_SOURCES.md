@@ -156,3 +156,22 @@ Figures from these sources are in `data/raw/field_anchors_published.csv` (field 
 - **ENERGYMATTERS-2026**: [Home Batteries Are Getting Bigger, but Is a 25 kWh System Right for You? (Energy Matters, 12-13 November 2026)](https://www.energymatters.com.au/renewable-news/home-battery-size-guide-25kwh/)
   - Publisher: Energy Matters. Used for: SunWiz average size for October 2026 (26.74 kWh), kept in the data file; not used in the manuscript.
   - Last checked: 2026-12-30. Read through the fetch tool's summary. It calls the October figure batteries 'installed' in October, which is one reason the month basis of SunWiz's series is left open.
+
+## Added on 30 December 2026 (the 2027 test and the public cost)
+
+Figures from these sources are in `data/raw/carbon_price_reference.csv` and `data/raw/field_throughput_published.csv`. All were read through search extracts, not in full; check each figure against its text before submission.
+
+- **ARGUS-ACCU-2026**: [Australia's ACCU CAC deliveries near 400,000 in Dec (Argus Media, 23 January 2026)](https://www.argusmedia.com/en/news-and-insights/latest-market-news/2779533-australia-s-accu-cac-deliveries-near-400-000-in-dec)
+  - Publisher: Argus Media. Used for: ACCU generic spot A$37.50 (step 24; paper reference Argus Media 2026).
+  - Last checked: 2026-12-30, search extract only.
+- **CER-QCMR-Q3-2026-ENVMARKETS**: [Quarterly Carbon Market Report, September quarter 2026: Australian environmental markets](https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-september-quarter-2026/australian-environmental-markets)
+  - Publisher: Clean Energy Regulator. Used for: cost containment price of A$87.72 for 2026-27 (step 24; paper reference CER 2026d).
+  - Last checked: 2026-12-30, search extract only.
+- **AEMO-QED-Q3-2026**: [Quarterly Energy Dynamics, September quarter 2026: media release](https://www.aemo.com.au/newsroom/media-release/qed-q3-2026)
+  - Publisher: AEMO. Used for: homes with a battery imported 74% less in the evening peak (step 24 plausibility check; paper reference AEMO 2026).
+  - Last checked: 2026-12-30, search extract only. The report itself was not opened.
+- **ESN-AEMO-Q2-2026**: [NEM battery price spreads fall 85% in a year as Australia's grid-scale BESS fleet passes 9000MW (Energy-Storage.news)](https://www.energy-storage.news/nem-battery-price-spreads-fall-85-in-a-year-as-australias-grid-scale-bess-fleet-passes-9000mw/)
+  - Publisher: Energy-Storage.news. Used for: 0.7 kW less evening-peak import with a battery, June quarter 2026, samples of 10,000 homes each (step 24; paper reference Energy-Storage.news 2026). The evening peak of 1600 to 2100 comes from a RenewEconomy report on AEMO's first-quarter figures, also read as a search extract.
+  - Last checked: 2026-12-30, search extract only. Average battery size in the sample is not stated.
+- **Cycle count of German home storage**: 200 to 250 equivalent full cycles a year, quoted in the manuscript's methods from Fett et al. 2023 (J. Industrial Ecology 27, 182-195, https://doi.org/10.1111/jiec.13344). Not opened here. A check of Figgener et al. 2024 (FIGGENER-2024 above) found the 21 systems and the capacity loss but not this figure.
+

@@ -1,0 +1,20 @@
+{
+ "demo_no_replicated_pct": 1.35,
+ "demo_no_timing_mismatch_pct": 0.95,
+ "demo_no_uninformative_pct": 1.0,
+ "demo_no_not_replicated_pct": 94.89999999999999,
+ "demo_no_called_marginal_pct": 0.0,
+ "demo_no_called_total_pct": 2.3,
+ "demo_total-support_replicated_pct": 98.15,
+ "demo_total-support_timing_mismatch_pct": 0.95,
+ "demo_total-support_uninformative_pct": 0.8999999999999999,
+ "demo_total-support_not_replicated_pct": 0.0,
+ "demo_total-support_called_marginal_pct": 0.0,
+ "demo_total-support_called_total_pct": 100.0,
+ "demo_marginal-rate_replicated_pct": 98.1,
+ "demo_marginal-rate_timing_mismatch_pct": 0.65,
+ "demo_marginal-rate_uninformative_pct": 1.25,
+ "demo_marginal-rate_not_replicated_pct": 0.0,
+ "demo_marginal-rate_called_marginal_pct": 100.0,
+ "demo_marginal-rate_called_total_pct": 0.0
+}

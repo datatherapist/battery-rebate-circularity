@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from common import RAW, ols, prof  # noqa: E402
 
 
-CHECK_COUNT = 515  # number of manuscript values that step 6 compares (results/paper_numbers_check.csv)
+CHECK_COUNT = 600  # number of manuscript values that step 6 compares (results/paper_numbers_check.csv)
 
 
 class TestRawData(unittest.TestCase):
@@ -162,6 +162,45 @@ class TestHelpers(unittest.TestCase):
         self.assertAlmostEqual(L / gamma(1 + 1 / k) * gamma(1 + 1 / k), L)
 
 
+class TestTest2027(unittest.TestCase):
+    """Files and committed results behind the 2027 test (steps 22 to 24)."""
+
+    def test_new_raw_files_have_sources(self):
+        for f in ("field_throughput_published.csv", "carbon_price_reference.csv"):
+            d = pd.read_csv(RAW / f)
+            self.assertFalse(d[["series", "period", "value", "unit", "source", "how_obtained"]].isna().any().any(), f)
+        tp = pd.read_csv(RAW / "field_throughput_published.csv").set_index("series")
+        self.assertEqual(float(tp.loc["aemo_evening_peak_window_hours", "value"]), 5.0)
+        cp = pd.read_csv(RAW / "carbon_price_reference.csv").set_index("series")
+        self.assertAlmostEqual(float(cp.loc["accu_generic_spot_price", "value"]), 37.5)
+
+    def test_template_has_the_columns_that_step_23_reads(self):
+        t = pd.read_csv(RAW / "cer_monthly_2027_TEMPLATE.csv")
+        self.assertEqual(list(t.columns), ["month", "avg_size_kWh", "pct_0_14kWh", "pct_14_28kWh", "pct_28_50kWh", "pct_50_100kWh", "MWh_national"])
+        self.assertEqual(len(t), 6)                       # January to June 2027
+
+    def test_demonstration_series_return_the_verdict_they_were_built_for(self):
+        v = pd.read_csv(ROOT / "results" / "test_2027_demo_verdicts.csv")
+        self.assertEqual(len(v), 4)
+        self.assertTrue((v.intended == v.verdict).all(), v.to_string())
+
+    def test_support_schedule_matches_the_may_2026_changes_of_step_3(self):
+        import json
+        n = {}
+        for f in ("numbers_03.json", "numbers_22.json"):
+            n.update(json.loads((ROOT / "results" / f).read_text()))
+        self.assertAlmostEqual(n["may26_marginal_change_28_50_pct"], n["marginal_support_change_band3_pct"], places=6)
+        self.assertAlmostEqual(n["mar27_marginal_change_14_28_pct"], -50.0, places=6)
+        self.assertEqual(n["apr27_marginal_change_28_50_pct"], -100.0)
+
+    def test_scenarios_are_ordered_and_the_midpoint_lies_between_the_two_readings(self):
+        import json
+        n = json.loads((ROOT / "results" / "numbers_22.json").read_text())
+        self.assertLess(n["share_marginal_rule_pct"], n["share_midpoint_pct"])
+        self.assertLess(n["share_midpoint_pct"], n["share_total_rule_pct"])
+        self.assertLess(n["share_total_rule_pct"], n["ref_share_mean_pct"])
+
+
 @unittest.skipIf(os.environ.get("SKIP_SLOW") == "1", "SKIP_SLOW=1")
 class TestReproduction(unittest.TestCase):
     """Run the whole analysis from a clean copy and check every manuscript number."""
@@ -182,7 +221,7 @@ class TestReproduction(unittest.TestCase):
                 self.assertTrue((dst / "figures" / f).exists(), f)
             for f in ("size_band_installs_monthly.csv", "size_band_response_baselines.csv", "size_band_support_vs_installs.csv", "lifetime_spread_sensitivity.csv"):
                 self.assertTrue((dst / "results" / f).exists(), f)
-            for f in ("postcode_test.csv", "prediction_thresholds.csv", "net_carbon_system_footprint.csv", "sensitivity_benchmark_range.csv", "numbers_16.json", "numbers_17.json"):
+            for f in ("postcode_test.csv", "prediction_thresholds.csv", "predictions_2027_power.csv", "test_2027_demo_verdicts.csv", "public_cost_extra_capacity.csv", "numbers_22.json", "numbers_23.json", "numbers_24.json", "net_carbon_system_footprint.csv", "sensitivity_benchmark_range.csv", "numbers_16.json", "numbers_17.json"):
                 self.assertTrue((dst / "results" / f).exists(), f)
             for f in ("cross_check_postcode_vs_report.csv", "sensitivity_postcode_snapshot.csv", "announcement_effect.csv", "official_benchmarks.csv", "mass_sensitivity.csv", "battery_kg_per_kwh_by_brand.csv", "net_carbon_headline.csv", "net_carbon_by_state.csv", "net_carbon_sensitivity.csv"):
                 self.assertTrue((dst / "results" / f).exists(), f)

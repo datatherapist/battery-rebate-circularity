@@ -1,0 +1,5 @@
+run,view,net_Mt_median,net_Mt_p05,net_Mt_p95,share_positive,return_median,A_per_t_median_among_positive
+main (c 0.4 to 0.8),household view,0.301,-0.05,0.845,0.884,3.06,2125.054
+main (c 0.4 to 0.8),system view,-0.05,-0.178,0.286,0.374,0.655,6703.51
+observed cycling (c 0.55 to 0.68),household view,0.328,-0.044,0.815,0.897,3.26,1985.645
+observed cycling (c 0.55 to 0.68),system view,-0.045,-0.179,0.289,0.389,0.69,6407.31

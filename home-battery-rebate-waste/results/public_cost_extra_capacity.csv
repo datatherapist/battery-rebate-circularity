@@ -1,0 +1,7 @@
+quantity,unit,median,p05,p95
+Public cost of the extra capacity,A$ billion,0.7487,0.5922,0.9102
+Support per extra kWh,A$ per kWh,314.336,310.5061,318.7759
+Extra capacity,GWh,2.3819,1.9071,2.8552
+"Net carbon, household view",MtCO2e,0.3007,-0.0499,0.8447
+"Net carbon, system view",MtCO2e,-0.0499,-0.1785,0.2858
+"Avoided carbon, household view (gross)",MtCO2e,0.4457,0.095,1.0005
